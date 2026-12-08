@@ -46,8 +46,8 @@ def main():
         if (SRC / "MOCK").exists():
             (d / "MOCK").touch()
 
-    # 공통 로직: web/api/_panel.py 가 원본 → hf/src/panel.py 로 복사
-    shutil.copy(ROOT / "web" / "api" / "_panel.py", ROOT / "hf" / "src" / "panel.py")
+    # 공통 로직: web/panel_core.py 가 원본 → hf/src/panel.py 로 복사
+    shutil.copy(ROOT / "web" / "panel_core.py", ROOT / "hf" / "src" / "panel.py")
 
     # Streamlit 은 CSV 그대로, 웹은 JSON 으로
     for name in ("panel_summary.csv", "panel_topic_js.csv", "panel_eval_by_cell.csv"):

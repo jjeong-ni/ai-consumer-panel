@@ -12,7 +12,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-import panel  # 공통 로직 (web/api/_panel.py 와 같은 파일 — sync.py 가 복사)
+import panel  # 공통 로직 (web/panel_core.py 와 같은 파일 — sync.py 가 복사)
 from panel import DATA, list_runs, run_panel, save_run, storage_on
 CACHE = DATA / "demo_cache.json"
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import importlib.util
 
 ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("panel_src", ROOT / "web" / "api" / "_panel.py")
+_spec = importlib.util.spec_from_file_location("panel_src", ROOT / "web" / "panel_core.py")
 panel_core = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(panel_core)  # 공통 로직 원본에서 함수 소스를 그대로 읽는다
 NB_PANEL = ROOT / "03_가상패널_검증.ipynb"
@@ -95,7 +95,7 @@ STEPS = {
         "example": [('카드 항목', '예시 (건성)'), ('평균 평점 · 추천률', '4.31 · 84%'), ('자주 말하는 토픽', '보습 31%, 각질 12%'), ('실제 리뷰 3개', '긍정 1 · 중립 1 · 부정 1')],
         "what": "세그먼트 통계 + 실제 리뷰 3개(긍정·중립·부정)를 카드로 만들고, 그 카드를 AI의 시스템 프롬프트로 넣는다.",
         "why": "'건성 소비자처럼 말해줘'만으로는 AI의 상상일 뿐이다. 실제 숫자와 실제 문장을 근거로 주어 행동을 데이터에 묶는다.",
-        "where": "03_가상패널_검증.ipynb · api/_panel.py",
+        "where": "03_가상패널_검증.ipynb · panel_core.py",
         "ref": "11주차 페르소나 에이전트",
         "code": nb_cell(NB_PANEL, "def build_card") + "\n\n# ── 카드 → 시스템 프롬프트 (panel_core.py) ──\n" + inspect.getsource(panel_core.persona_system),
     },
@@ -104,7 +104,7 @@ STEPS = {
         "example": [('입력', '→ 출력 (JSON)'), ('제품명 · 브랜드 · 가격', '{rating: 4, recommend: true, review: "…"} × k명')],
         "what": "제품명·브랜드·가격만 주고, 가상 소비자 k명이 쓴 평점·추천·리뷰를 JSON으로 받는다.",
         "why": "제품의 실제 리뷰는 하나도 주지 않는다 → 출시 전 신제품 상황과 같다. JSON 스키마를 걸어 답 형식이 깨지지 않게 했다.",
-        "where": "api/_panel.py",
+        "where": "panel_core.py",
         "ref": "Claude API (구조화 출력)",
         "code": inspect.getsource(panel_core.ask_panel),
     },

@@ -1,7 +1,8 @@
 {
+  "framework": null,
   "functions": {
     "api/*.py": {
-      "includeFiles": "data/**",
+      "includeFiles": "{data/**,panel_core.py}",
       "maxDuration": 60
     }
   },

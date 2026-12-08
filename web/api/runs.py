@@ -4,8 +4,8 @@ import os
 import sys
 from http.server import BaseHTTPRequestHandler
 
-sys.path.insert(0, os.path.dirname(__file__))
-from _panel import list_runs, storage_on  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # web/ 폴더의 panel_core.py
+from panel_core import list_runs, storage_on  # noqa: E402
 
 
 class handler(BaseHTTPRequestHandler):
