@@ -173,7 +173,7 @@ def save_run(product: dict, results: dict, tester: str = "") -> str | None:
     if not storage_on():
         return None
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
-    record = {"time": ts, "tester": tester[:40], "market": product.get("market", "us"), "product": product, "summary": summarize(results), "results": results}
+    record = {"time": ts, "model": MODEL, "tester": tester[:40], "market": product.get("market", "us"), "product": product, "summary": summarize(results), "results": results}
     content = base64.b64encode(json.dumps(record, ensure_ascii=False, indent=1).encode()).decode()
     _ensure_branch()
     _gh("PUT", f"contents/runs/{ts}.json", {"message": f"panel test: {product['product_name'][:60]}", "content": content, "branch": RUNS_BRANCH})
