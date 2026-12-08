@@ -66,7 +66,21 @@ def main():
     for d in (HF, WEB):
         (d / "code_steps.json").write_text(js, encoding="utf-8")
 
+    sync_korea()
     print(f"OK {SRC} -> hf/src/data, web/data  (MOCK={'예' if (SRC / 'MOCK').exists() else '아니오'})")
+
+
+def sync_korea():
+    """한국판(원화 모드): results_ko/ → web/data/ (Vercel판만). 페르소나 + 03 한국판 토픽 거리(있으면)."""
+    KO = ROOT / "results_ko"
+    if (KO / "personas_ko.json").exists():
+        shutil.copy(KO / "personas_ko.json", WEB / "personas_ko.json")
+    for f in (KO / "panel_topic_js_ko.csv", ROOT / "panel_topic_js_ko.csv"):
+        if f.exists():
+            with open(f, encoding="utf-8-sig") as fh:
+                rows = [{k: (float(v) if k in ("persona", "control") else v) for k, v in r.items()} for r in csv.DictReader(fh)]
+            (WEB / "panel_topic_js_ko.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+            break
 
 
 if __name__ == "__main__":

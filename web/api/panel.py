@@ -6,7 +6,7 @@ import time
 from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # web/ 폴더의 panel_core.py
-from panel_core import passcode_ok, run_panel, save_run  # noqa: E402
+from panel_core import PERSONAS_KO, passcode_ok, run_panel, save_run  # noqa: E402
 
 
 class handler(BaseHTTPRequestHandler):
@@ -14,17 +14,24 @@ class handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         if not passcode_ok(str(body.get("passcode", ""))):
             return self._send(401, {"error": "시연 비밀번호가 맞지 않아요"})
+        market = "ko" if body.get("market") == "ko" else "us"   # 한국판(원화) / 세포라판(달러)
+        if market == "ko" and not PERSONAS_KO:
+            return self._send(400, {"error": "한국판 페르소나(data/personas_ko.json)가 아직 없어요"})
         product = {
+            "market": market,
             "product_name": str(body.get("product_name", ""))[:200],
             "brand_name": str(body.get("brand_name", ""))[:60],
-            "price_usd": float(body.get("price_usd", 0) or 0),
         }
+        if market == "ko":
+            product["price_krw"] = int(float(body.get("price_krw", 0) or 0))
+        else:
+            product["price_usd"] = float(body.get("price_usd", 0) or 0)
         if not product["product_name"]:
             return self._send(400, {"error": "제품 컨셉을 입력하세요"})
         k = max(1, min(5, int(body.get("k", 3))))
         t0 = time.time()
         try:
-            results = run_panel(product, k, bool(body.get("with_control", True)))
+            results = run_panel(product, k, bool(body.get("with_control", True)), market)
         except Exception as e:
             return self._send(502, {"error": f"AI 호출 실패: {type(e).__name__}"})
         saved = None
