@@ -1,0 +1,5 @@
+﻿,combination,dry,oily,sensitive
+combination,0.0,0.154,0.135,0.215
+dry,0.154,0.0,0.17,0.276
+oily,0.135,0.17,0.0,0.256
+sensitive,0.215,0.276,0.256,0.0

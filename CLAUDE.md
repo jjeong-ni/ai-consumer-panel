@@ -1,0 +1,44 @@
+# AI 소비자 패널 — Claude 작업 안내 (팀원 누구의 Claude든 이 파일을 먼저 읽는다)
+
+경희대 AI전략마케팅(장운덕 교수) 텀프로젝트, **주제 C: AI 소비자 패널**. 팀 3명: 정은(③ 가상 패널·검증·대시보드·발표), 나연(①② 리뷰 분석·세그먼트), 지민(PPT·디자인).
+15주차(12/12) 문서 제출, 16주차(12/19) 발표 7분(PPT + 라이브 시연 + **각자 만든 코드 설명**).
+
+## 꼭 지킬 것
+- 주제는 **화장품**. 호텔·TripAdvisor 예시는 쓰지 않는다(그건 교수님 실습 예제).
+- **API 키·토큰을 코드·문서·채팅에 쓰지 않는다.** Colab은 🔑 Secrets의 `ANTHROPIC_API_KEY`, 서버는 환경변수.
+- Claude API를 부르는 실행은 **돈이 든다** → 실행 전에 예상 호출 수·비용을 사람에게 말하고 확인받는다. 노트북마다 `cost_report()`가 있다.
+- 저장소는 **공개**다. 리뷰 원문 대량 파일(`raw_data/`, `results_ko/*.csv`)은 올리지 않는다(.gitignore). 개인정보도 쓰지 않는다.
+- 사이트 크롤링은 하지 않는다: 올리브영은 봇 차단, 화해·글로우픽은 robots.txt가 리뷰 API를 막는다. 데이터는 공개 데이터셋·AI Hub·팀이 직접 모은 설문으로.
+- 교수님 수업 방식에 맞춘다: 13주차(BERTopic + LLM 라벨링 + 코드 검증 + KPI PASS/FAIL), 14주차(Ch11 브랜드 보이스 임베딩 = 말투 유사도, 3계층 통제).
+
+## 두 가지 버전
+| | 세포라판 | 한국판 |
+|---|---|---|
+| 노트북 | `01_리뷰분석_세그먼트.ipynb` → `03_가상패널_검증.ipynb` | `01_리뷰분석_세그먼트_한국.ipynb` → `03_가상패널_검증_한국.ipynb` |
+| 데이터 | HF `eyachawechi/my-sephora-data`(Kaggle nadyinky 미러, CC BY 4.0) | HF `je1lee/aspect_with_reason_cosmetics_v0.1`(한국어 4.5만 건, 속성 라벨 O, 별점·제품명 X) 또는 `OWN_CSV` |
+| 피부 타입 | `skin_type` 열 | 본문에서 찾기(`tools/korea_prepare.py`의 규칙, 머리·면도 제품 제외) |
+| 검증 | 평점 MAE + 토픽 JS + 말투 유사도 | 토픽 JS + 말투 유사도 + 피부 타입 키워드 비율 |
+| 결과 | `results/` | `results_ko/` |
+
+한국판 노트북은 `tools/make_korea_notebooks.py`가 만든다 → **노트북을 고칠 땐 이 생성기를 고치고 다시 실행**(`python -X utf8 tools/make_korea_notebooks.py`)해야 두 곳이 어긋나지 않는다.
+
+## 이 PC 밖(나연 노트북·Colab)에서 처음 할 일
+1. `git clone https://github.com/jjeong-ni/ai-consumer-panel.git`
+2. 파이썬 3.10+ 에서 `pip install pandas scikit-learn scipy tabulate fastparquet huggingface_hub`
+3. 공개 데이터 받기 → 표준 형식:
+   ```
+   python -c "from huggingface_hub import hf_hub_download as d; [d('je1lee/aspect_with_reason_cosmetics_v0.1', f'data/{s}-00000-of-00001.parquet', repo_type='dataset', local_dir='raw_data/korea_hf') for s in ['train','validation']]"
+   python tools/korea_prepare.py --hf raw_data/korea_hf/data
+   python tools/review_analysis_ko.py        # API 없이 기준선 → results_ko/분석요약_한국.md
+   ```
+4. GPU·API가 필요한 본 분석은 Colab에서 `01_리뷰분석_세그먼트_한국.ipynb` (런타임 T4, Secrets에 키).
+
+## 새 한국 데이터를 넣을 때
+- CSV 열 이름만 맞추면 된다: `python tools/korea_prepare.py --csv 파일.csv --map "리뷰내용=review_text,별점=rating,피부타입=skin_type,상품명=product_name"`
+- 필수는 `review_text` 하나. `rating`이 있으면 노트북이 자동으로 별점 비교(정확도·MAE)까지 한다. `skin_type`이 있으면 본문 추정 대신 그걸 쓴다.
+- 팀 설문으로 모을 땐 `data_templates/korea_reviews_template.csv` 형식.
+
+## 파일 지도
+- `web/` Vercel 대시보드(https://ai-consumer-panel.vercel.app), `hf/src/` Streamlit(Community Cloud), `presenter/` 발표자 화면
+- `tools/sync.py` `results/` → 대시보드 데이터. ⚠️ 실데이터가 준비되기 전에 돌리면 MOCK 표시가 지워진다
+- `수정할점_신규강의.md` 13·14주차 수업 반영 목록, `WORKLOG.md` 작업 기록

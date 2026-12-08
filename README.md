@@ -2,14 +2,30 @@
 
 | 폴더/파일 | 담당 | 하는 일 |
 |---|---|---|
-| `01_리뷰분석_세그먼트.ipynb` | 나연 | 세포라 리뷰 → 80/20 분할 → 토픽·감성 → 피부 타입 세그먼트 → `reviews_labeled.csv` |
-| `03_가상패널_검증.ipynb` | 정은 | 페르소나 카드 → 가상 패널 → holdout 실제 리뷰와 비교(MAE·JS) → 결과 파일 |
+| `01_리뷰분석_세그먼트.ipynb` | 나연 | **세포라판** 리뷰 → 80/20 분할 → 토픽·감성 → 피부 타입 세그먼트 → `reviews_labeled.csv` |
+| `03_가상패널_검증.ipynb` | 정은 | **세포라판** 페르소나 카드 → 가상 패널 → holdout 실제 리뷰와 비교(MAE·JS·말투) → 결과 파일 |
+| `01_리뷰분석_세그먼트_한국.ipynb` | 나연 | **한국판** 한국어 화장품 리뷰 → 피부 타입(본문에서) → BERTopic(다국어) + Claude 라벨 + LLM 감성 → `personas_ko.json` |
+| `03_가상패널_검증_한국.ipynb` | 정은·나연 | **한국판** 카테고리 × 피부 타입 패널(한국어·원화) → JS·말투·키워드 검증 + 한국 제품 컨셉 시연 |
+| `tools/korea_prepare.py` | | 한국 리뷰(공개 데이터·우리가 모은 CSV)를 표준 형식으로 + 본문에서 피부 타입 찾기 |
+| `tools/review_analysis_ko.py` | | 한국판 기준선(이 PC에서, API 없이) → `results_ko/` |
+| `한국버전_가이드_나연.md` | 나연 | 한국판을 나연 + 나연의 Claude로 돌리는 순서 |
 | `results/` | | 노트북 03 결과물을 여기에 넣는다 (personas_auto.json, panel_*.csv) |
 | `web/` | 정은 | **Vercel 판** — HTML 대시보드 + 파이썬 서버 함수(`api/`) |
 | `hf/` | 정은 | **Hugging Face 판** — Streamlit (교수님 10주차 Dockerfile 템플릿) |
 | `presenter/presenter.html` | 정은 | 발표자 화면 (7분 타이머 · 대본 · 클릭 안내 · 플랜 B), 인터넷 불필요 |
 | `tools/sync.py` | | `results/` → `web/data`, `hf/src/data` 로 복사·변환 + 단계별 코드(code_steps.json) 생성 |
 | `tools/build_offline.py` | | `dist/` 에 USB용 파일 2개: 대시보드_오프라인.html, 발표자화면.html |
+
+## 세포라판 vs 한국판
+| | 세포라판 (메인 검증) | 한국판 (한국 적용) |
+|---|---|---|
+| 데이터 | 세포라 스킨케어 리뷰 80만 건, CC BY 4.0 | HF 공개 한국어 화장품 리뷰 4.5만 건(라이선스 표기 없음 → 수업 과제용) 또는 우리가 모은 CSV |
+| 피부 타입 | 리뷰어가 고른 칸 | 본문에 직접 쓴 사람만(약 7%, 3,284건) |
+| 정답(별점·제품) | 있음 → 평점 MAE까지 검증 | 없음 → 토픽 JS·말투·키워드로 검증 |
+| 쓰임 | "방법이 맞다"를 증명 | "한국 제품에도 같은 코드가 돈다"를 보여 줌 + 한국어 라이브 시연 |
+
+올리브영·화해·글로우픽 직접 크롤링은 하지 않았다: 올리브영은 봇 차단 화면, 화해·글로우픽은 robots.txt가 리뷰 API(`/api`)를 막는다.
+더 큰 공식 데이터가 필요하면 **AI Hub '속성기반 감정분석 데이터'**(화장품 도메인 포함, 회원가입·신청 필요)를 받아 `tools/korea_prepare.py --csv`로 넣는다.
 
 ## 순서
 1. 나연 노트북 → `reviews_labeled.csv` → 노트북 03을 Colab에서 실행 (Secrets에 `ANTHROPIC_API_KEY` 직접 등록)
@@ -21,7 +37,7 @@
 4. 발표 전: 라이브 결과 1~2개를 `web/data/demo_results.json`에 저장 → `python tools/build_offline.py` → `dist/`를 USB에 복사
 
 ## 배포 현황 (12-08)
-- 코드: GitHub `jjeong-ni/ai-consumer-panel` (비공개). `main`에 push하면 Vercel이 자동 배포
+- 코드: GitHub `jjeong-ni/ai-consumer-panel` (**공개**). `main`에 push하면 Vercel이 자동 배포
 - 테스트 기록: 같은 저장소의 **`runs` 브랜치**에 쌓인다 (이 브랜치는 배포 안 함 → 기록할 때마다 재배포되지 않음)
 - Vercel: 프로젝트 `ai-consumer-panel`, Root Directory = `web`, 공통 로직은 `web/panel_core.py`
 - Hugging Face: Docker Space는 이제 **PRO(유료) 구독**이 있어야 무료 CPU에 올라간다 → 현재 보류. `hf/`는 그대로 둠
