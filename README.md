@@ -10,8 +10,8 @@
 | `tools/review_analysis_ko.py` | | 한국판 기준선(이 PC에서, API 없이) → `results_ko/` |
 | `한국버전_가이드_나연.md` | 나연 | 한국판을 나연 + 나연의 Claude로 돌리는 순서 |
 | `results/` | | 노트북 03 결과물을 여기에 넣는다 (personas_auto.json, panel_*.csv) |
-| `web/` | 정은 | **Vercel 판** — HTML 대시보드 + 파이썬 서버 함수(`api/`) |
-| `hf/` | 정은 | **Hugging Face 판** — Streamlit (교수님 10주차 Dockerfile 템플릿) |
+| `web/` | 정은 | ✅ **Vercel 판 = 최종(발표·시연·제출)** — HTML 대시보드 + 파이썬 서버 함수(`api/`) · https://ai-consumer-panel.vercel.app |
+| `hf/` | 정은 | (참고용) **Hugging Face/Streamlit 판** — 10주차 방식으로도 구현해 봤다는 정도. Streamlit Community Cloud에 올라가 있음. 새 기능은 넣지 않음 |
 | `presenter/presenter.html` | 정은 | 발표자 화면 (7분 타이머 · 대본 · 클릭 안내 · 플랜 B), 인터넷 불필요 |
 | `tools/sync.py` | | `results/` → `web/data`, `hf/src/data` 로 복사·변환 + 단계별 코드(code_steps.json) 생성 |
 | `tools/build_offline.py` | | `dist/` 에 USB용 파일 2개: 대시보드_오프라인.html, 발표자화면.html |
@@ -30,7 +30,7 @@
 ## 순서
 1. 나연 노트북 → `reviews_labeled.csv` → 노트북 03을 Colab에서 실행 (Secrets에 `ANTHROPIC_API_KEY` 직접 등록)
 2. 노트북 03 결과물을 `results/`에 넣고: `python tools/sync.py`
-3. 배포: Vercel(`web/`) 또는 Hugging Face(`hf/`) — 환경변수/Secrets:
+3. 배포: **Vercel(`web/`)** — 환경변수:
    - `ANTHROPIC_API_KEY` (필수)
    - `DEMO_PASSCODE` (공개 주소에서 아무나 AI 요금을 못 쓰게)
    - `GITHUB_TOKEN`, `GITHUB_REPO` (테스트할 때마다 `runs/`에 기록 커밋 — 선택)
@@ -40,7 +40,7 @@
 - 코드: GitHub `jjeong-ni/ai-consumer-panel` (**공개**). `main`에 push하면 Vercel이 자동 배포
 - 테스트 기록: 같은 저장소의 **`runs` 브랜치**에 쌓인다 (이 브랜치는 배포 안 함 → 기록할 때마다 재배포되지 않음)
 - Vercel: 프로젝트 `ai-consumer-panel`, Root Directory = `web`, 공통 로직은 `web/panel_core.py`
-- Hugging Face: Docker Space는 이제 **PRO(유료) 구독**이 있어야 무료 CPU에 올라간다 → 현재 보류. `hf/`는 그대로 둠
+- **12-09 확정: 최종은 Vercel판.** Hugging Face/Streamlit판은 "HF 방식으로도 구현해 보았다" 참고용 (HF Docker Space는 PRO 유료라 Streamlit Community Cloud에 올림)
 
 ## 디자인
 - 팀 메인 컬러: `web/index.html`의 `--accent`, `hf/src/streamlit_app.py`의 `ACCENT`, `presenter.html`의 `--accent`

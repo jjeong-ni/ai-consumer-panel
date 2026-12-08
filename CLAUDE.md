@@ -39,6 +39,6 @@
 - 팀 설문으로 모을 땐 `data_templates/korea_reviews_template.csv` 형식.
 
 ## 파일 지도
-- `web/` Vercel 대시보드(https://ai-consumer-panel.vercel.app), `hf/src/` Streamlit(Community Cloud), `presenter/` 발표자 화면
+- ✅ **최종 = `web/` Vercel 대시보드**(https://ai-consumer-panel.vercel.app) — 새 기능은 여기에만. `hf/src/` Streamlit판은 "HF 방식으로도 구현해 봄" 참고용(손대지 않아도 됨). `presenter/` 발표자 화면
 - `tools/sync.py` `results/` → 대시보드 데이터. ⚠️ 실데이터가 준비되기 전에 돌리면 MOCK 표시가 지워진다
 - `수정할점_신규강의.md` 13·14주차 수업 반영 목록, `WORKLOG.md` 작업 기록
