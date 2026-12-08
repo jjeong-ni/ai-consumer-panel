@@ -2,13 +2,14 @@
 
 | 폴더/파일 | 담당 | 하는 일 |
 |---|---|---|
-| `01_리뷰분석_세그먼트.ipynb` | 나연 | **세포라판** 리뷰 → 80/20 분할 → 토픽·감성 → 피부 타입 세그먼트 → `reviews_labeled.csv` |
+| `01_리뷰분석_세그먼트.ipynb` | 정은 | **세포라판** 리뷰 → 80/20 분할 → 토픽·감성 → 피부 타입 세그먼트 → `reviews_labeled.csv` |
 | `03_가상패널_검증.ipynb` | 정은 | **세포라판** 페르소나 카드 → 가상 패널 → holdout 실제 리뷰와 비교(MAE·JS·말투) → 결과 파일 |
-| `01_리뷰분석_세그먼트_한국.ipynb` | 나연 | **한국판** 한국어 화장품 리뷰 → 피부 타입(본문에서) → BERTopic(다국어) + Claude 라벨 + LLM 감성 → `personas_ko.json` |
-| `03_가상패널_검증_한국.ipynb` | 정은·나연 | **한국판** 카테고리 × 피부 타입 패널(한국어·원화) → JS·말투·키워드 검증 + 한국 제품 컨셉 시연 |
+| `01_리뷰분석_세그먼트_한국.ipynb` | 정은 | **한국판** 한국어 화장품 리뷰 → 피부 타입(본문에서) → BERTopic(다국어) + Claude 라벨 + LLM 감성 → `personas_ko.json` |
+| `03_가상패널_검증_한국.ipynb` | 정은 | **한국판** 카테고리 × 피부 타입 패널(한국어·원화) → JS·말투·키워드 검증 + 한국 제품 컨셉 시연 |
 | `tools/korea_prepare.py` | | 한국 리뷰(공개 데이터·우리가 모은 CSV)를 표준 형식으로 + 본문에서 피부 타입 찾기 |
 | `tools/review_analysis_ko.py` | | 한국판 기준선(이 PC에서, API 없이) → `results_ko/` |
-| `한국버전_가이드_나연.md` | 나연 | 한국판을 나연 + 나연의 Claude로 돌리는 순서 |
+| `tools/rating_from_sephora.py` | | 한국 리뷰에 **세포라 기준 별점** 추정 (비슷한 세포라 리뷰 20개의 별점 평균) → `results_ko/별점추정_요약.md` |
+| `조사가이드_나연.md` · `조사/` | 나연 | **조사 담당** — 선행연구·한국 시장·업계 사례·데이터 근거·한계 (나연 + 나연의 Claude) |
 | `results/` | | 노트북 03 결과물을 여기에 넣는다 (personas_auto.json, panel_*.csv) |
 | `web/` | 정은 | ✅ **Vercel 판 = 최종(발표·시연·제출)** — HTML 대시보드 + 파이썬 서버 함수(`api/`) · https://ai-consumer-panel.vercel.app |
 | ↳ 한국판·원화 모드 | 정은 | 대시보드 오른쪽 위 **세포라판 · $ / 한국판 · ₩** 전환 (주소 `?m=ko`로 바로 열기). 한국 페르소나 `web/data/personas_ko.json` = `results_ko/personas_ko.json` 복사(`tools/sync.py`가 함께 복사) |
@@ -29,7 +30,7 @@
 더 큰 공식 데이터가 필요하면 **AI Hub '속성기반 감정분석 데이터'**(화장품 도메인 포함, 회원가입·신청 필요)를 받아 `tools/korea_prepare.py --csv`로 넣는다.
 
 ## 순서
-1. 나연 노트북 → `reviews_labeled.csv` → 노트북 03을 Colab에서 실행 (Secrets에 `ANTHROPIC_API_KEY` 직접 등록)
+1. 노트북 01 → `reviews_labeled.csv` → 노트북 03을 Colab에서 실행 (Secrets에 `ANTHROPIC_API_KEY` 직접 등록)
 2. 노트북 03 결과물을 `results/`에 넣고: `python tools/sync.py`
 3. 배포: **Vercel(`web/`)** — 환경변수:
    - `ANTHROPIC_API_KEY` (필수)

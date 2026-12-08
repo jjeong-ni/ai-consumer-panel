@@ -1,6 +1,8 @@
 # AI 소비자 패널 — Claude 작업 안내 (팀원 누구의 Claude든 이 파일을 먼저 읽는다)
 
-경희대 AI전략마케팅(장운덕 교수) 텀프로젝트, **주제 C: AI 소비자 패널**. 팀 3명: 정은(③ 가상 패널·검증·대시보드·발표), 나연(①② 리뷰 분석·세그먼트), 지민(PPT·디자인).
+경희대 AI전략마케팅(장운덕 교수) 텀프로젝트, **주제 C: AI 소비자 패널**. 팀 3명: **정은 = 코드 실행·대시보드·발표·시연 전부**, **나연 = 조사**(`조사가이드_나연.md` → `조사/` 폴더), 지민 = PPT·디자인.
+
+> 🔎 **나연의 Claude라면**: 조사만 한다. 노트북 실행·API 호출·코드 수정은 하지 않는다. `조사/README.md` 순서대로, 모든 숫자에 출처, 확인 못 한 건 "확인 못 함".
 15주차(12/12) 문서 제출, 16주차(12/19) 발표 7분(PPT + 라이브 시연 + **각자 만든 코드 설명**).
 
 ## 꼭 지킬 것
@@ -17,12 +19,13 @@
 | 노트북 | `01_리뷰분석_세그먼트.ipynb` → `03_가상패널_검증.ipynb` | `01_리뷰분석_세그먼트_한국.ipynb` → `03_가상패널_검증_한국.ipynb` |
 | 데이터 | HF `eyachawechi/my-sephora-data`(Kaggle nadyinky 미러, CC BY 4.0) | HF `je1lee/aspect_with_reason_cosmetics_v0.1`(한국어 4.5만 건, 속성 라벨 O, 별점·제품명 X) 또는 `OWN_CSV` |
 | 피부 타입 | `skin_type` 열 | 본문에서 찾기(`tools/korea_prepare.py`의 규칙, 머리·면도 제품 제외) |
+| 별점 | 리뷰어가 준 별점 | **세포라 기준 추정**: 의미가 가장 비슷한 세포라 리뷰 20개의 별점 평균(다국어 임베딩 kNN) — `tools/rating_from_sephora.py` |
 | 검증 | 평점 MAE + 토픽 JS + 말투 유사도 | 토픽 JS + 말투 유사도 + 피부 타입 키워드 비율 |
 | 결과 | `results/` | `results_ko/` |
 
 한국판 노트북은 `tools/make_korea_notebooks.py`가 만든다 → **노트북을 고칠 땐 이 생성기를 고치고 다시 실행**(`python -X utf8 tools/make_korea_notebooks.py`)해야 두 곳이 어긋나지 않는다.
 
-## 이 PC 밖(나연 노트북·Colab)에서 처음 할 일
+## 이 PC 밖(다른 노트북·Colab)에서 처음 할 일
 1. `git clone https://github.com/jjeong-ni/ai-consumer-panel.git`
 2. 파이썬 3.10+ 에서 `pip install pandas scikit-learn scipy tabulate fastparquet huggingface_hub`
 3. 공개 데이터 받기 → 표준 형식:
