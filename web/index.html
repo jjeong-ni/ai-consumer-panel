@@ -8,100 +8,117 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github.min.css">
 <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
 <style>
+  /* 디자인 토큰 — design-craft 기준: 굵기 2(400·700) · 글자 6단(14/16/18/22/32/40) · 색 = 배경+글자+민트 하나 · 모서리 12px + 알약 */
   :root {
-    --accent: #1b8574;            /* 🎨 팀 컬러 = 민트 (12/8 카톡 결정). 지민이 정확한 색코드 주면 이 한 줄만 바꾼다 */
-    --accent-soft: color-mix(in srgb, var(--accent) 10%, white);
-    --ink: #2a2522; --muted: #857d77; --line: #ebe6e1; --bg: #faf8f6; --chip: #f3efeb;
-    --dry: #c0846a; --oily: #b07d1e; --combination: #7d6ca8; --normal: #4f7cac; --sensitive: #c2607f; --control: #9a9a9a;
+    --accent: #1b8574;            /* 🎨 팀 컬러 = 민트 (12/8 카톡 결정). 지민이 정확한 색코드 주면 이 줄과 아래 두 줄만 */
+    --accent-ink: #146b5d;        /* 연한 바탕 위 민트 글자 (대비 5.5:1) */
+    --accent-soft: #e3f1ed;
+    --ink: #1d2724; --muted: #56625d; --line: #dfe6e3; --bg: #f5f7f6; --chip: #ebf0ee;
+    --dry: #c0846a; --oily: #b07d1e; --combination: #7d6ca8; --normal: #4f7cac; --sensitive: #c2607f; --control: #9aa3a0;
+    --r: 12px;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Pretendard, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
-  h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0; }
-  .sub { color: var(--muted); margin: 6px 0 22px; }
-  .mock { background: #fff4d6; border: 1px solid #f0d58a; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 13px; color: var(--muted); }
-  .kpi b { display: block; font-size: 26px; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; }
-  nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 22px; overflow-x: auto; }
-  nav button { border: 0; background: none; padding: 12px 14px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
-  nav button.on { color: var(--ink); border-color: var(--accent); }
-  section { display: none; animation: fade .25s ease; } section.on { display: block; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  h3 { font-size: 18px; margin: 0 0 14px; letter-spacing: -0.01em; }
-  .grid { display: grid; gap: 14px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .tag { display: inline-block; color: #fff; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
-  .big { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
-  .stars { color: #d4a24c; font-size: 16px; letter-spacing: 1px; }
-  .muted { color: var(--muted); font-size: 13px; }
-  .chip { display: inline-block; background: var(--chip); border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; font-size: 12.5px; }
-  .quote { border-left: 3px solid var(--line); padding: 3px 0 3px 10px; margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; }
+  body { margin: 0; font-family: Pretendard, system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  b, strong, th { font-weight: 700; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  h1 { font-size: 40px; line-height: 1.2; letter-spacing: -0.025em; margin: 0; font-weight: 700; }
+  h1 .dot { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 18px; margin: 8px 0 28px; }
+  .mock { background: #fff4d6; border: 1px solid #f0d58a; padding: 12px 16px; border-radius: var(--r); margin-bottom: 16px; font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; font-size: 14px; color: var(--muted); }
+  .kpi b { display: block; font-size: 32px; line-height: 1.2; color: var(--ink); margin-top: 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi.key { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .kpi.key b { color: var(--accent-ink); }
+  nav { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 32px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  nav button { border: 0; background: none; padding: 14px 16px; font: inherit; font-size: 18px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  nav button:hover { color: var(--ink); }
+  nav button.on { color: var(--accent-ink); border-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  section { display: none; } section.on { display: block; }
+  h3 { font-size: 22px; line-height: 1.4; margin: 0 0 18px; letter-spacing: -0.015em; font-weight: 700; }
+  .grid { display: grid; gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+  .card > .muted:first-child { margin-bottom: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .tag { display: inline-block; color: #fff; font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .big { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .stars { color: #c98f2e; font-size: 16px; letter-spacing: 1px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .chip { display: inline-block; background: var(--chip); color: var(--ink); border-radius: 999px; padding: 3px 12px; margin: 3px 6px 3px 0; font-size: 14px; }
+  .sec { font-size: 14px; font-weight: 700; color: var(--muted); margin: 16px 0 4px; }
+  .chip.lead { font-weight: 700; }
+  .quote { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin: 12px 0 0; font-size: 16px; line-height: 1.6; }
   /* 작동 원리 */
-  .flowrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; }
-  .flow { border: 0; padding: 10px 14px; border-radius: 10px; background: var(--chip); color: var(--muted); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: .15s; }
-  .flow:hover { color: var(--ink); } .flow.on { background: var(--accent); color: #fff; }
-  .arrow { color: #cdc5be; }
-  .two { display: grid; grid-template-columns: 1fr 1.55fr; gap: 18px; }
-  .easy { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; line-height: 1.6; }
-  .box { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.6; margin-top: 10px; }
-  .box b { display: block; margin-bottom: 2px; }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; }
-  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; } th { color: var(--muted); font-weight: 600; }
-  pre.code { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 0; font-size: 12.8px; line-height: 1.55; max-height: 620px; overflow: auto; counter-reset: ln; }
-  pre.code .l { display: block; padding: 0 14px 0 52px; position: relative; }
-  pre.code .l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 38px; text-align: right; color: #c9c1ba; }
+  .flowrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .flow { border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .flow:hover { border-color: var(--accent); } .flow.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .arrow { color: #b4bfba; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 24px; }
+  .easy { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; padding: 18px 20px; font-size: 18px; line-height: 1.6; }
+  .easy b { color: var(--accent-ink); }
+  .box { border: 1px solid var(--line); background: #fff; border-radius: var(--r); padding: 16px 18px; font-size: 16px; line-height: 1.65; margin-top: 12px; }
+  .box b { display: block; margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; } th { color: var(--muted); font-size: 14px; }
+  .codehead { font-weight: 700; margin-bottom: 10px; font-size: 16px; }
+  pre.code { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 0; font-size: 14px; line-height: 1.65; max-height: 640px; overflow: auto; counter-reset: ln; }
+  pre.code .l { display: block; padding: 0 16px 0 56px; position: relative; }
+  pre.code .l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 40px; text-align: right; color: #a3ada9; }
   /* 막대 */
-  .bars .row { display: grid; grid-template-columns: 170px 1fr 56px; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
-  .bar { height: 26px; border-radius: 0 6px 6px 0; transition: width .8s cubic-bezier(.2,.8,.2,1); width: 0; }
+  .bars .row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 64px; align-items: center; gap: 12px; margin: 10px 0; font-size: 16px; }
+  .bars .row b { font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 28px; border-radius: 0 6px 6px 0; transition: width .8s cubic-bezier(.2,.8,.2,1); width: 0; }
   /* 라이브 */
-  form.concept { display: grid; grid-template-columns: 3fr 1.2fr .8fr; gap: 10px; }
-  form.concept .opts { grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-  input[type=text], input[type=number], input[type=password] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
-  label.f { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 4px; }
-  .go { background: var(--accent); color: #fff; border: 0; padding: 12px 20px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  form.concept { display: grid; grid-template-columns: 3fr 1.2fr .8fr; gap: 12px; }
+  form.concept .opts { grid-column: 1 / -1; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+  input[type=text], input[type=number], input[type=password] { width: 100%; padding: 12px 14px; border: 1px solid #c9d3cf; border-radius: var(--r); font: inherit; font-size: 16px; background: #fff; }
+  input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  label.f { font-size: 14px; color: var(--muted); display: block; margin-bottom: 6px; font-weight: 700; }
+  .go { background: var(--accent); color: #fff; border: 0; padding: 14px 28px; min-height: 52px; border-radius: 999px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; margin-left: auto; }
+  .go:hover { background: var(--accent-ink); }
   .go:disabled { opacity: .5; cursor: wait; }
-  .panelgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; }
-  .pending { opacity: .55; } .pending .big { background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; color: transparent; border-radius: 6px; }
+  .panelgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .pending { opacity: .55; } .pending .big { background: linear-gradient(90deg, #e8edeb 25%, #f3f6f5 50%, #e8edeb 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; color: transparent; border-radius: 6px; }
   @keyframes shimmer { to { background-position: -200% 0; } }
   .pop { animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both; }
-  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
-  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .err { color: #b42318; font-size: 14px; margin-top: 10px; }
-  .ok { color: #2f7a4d; font-size: 14px; margin-top: 10px; }
-  .steps6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .steps6 .card { padding: 14px; font-size: 13.5px; line-height: 1.55; }
-  .steps6 .n { font-weight: 700; font-size: 15px; display: block; margin-bottom: 4px; }
-  .arch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; font-size: 14px; }
-  .arch .node { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
-  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-  .mode { display: inline-flex; background: var(--chip); border-radius: 12px; padding: 4px; }
-  .mode button { border: 0; background: none; padding: 9px 14px; border-radius: 9px; font: inherit; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
-  .mode button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .konote { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .err { color: #b42318; font-size: 16px; margin-top: 12px; }
+  .ok { color: var(--accent-ink); font-size: 16px; font-weight: 700; margin-top: 12px; }
+  .steps6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .steps6 .card { padding: 18px; font-size: 14px; line-height: 1.6; }
+  .steps6 .n { font-weight: 700; font-size: 16px; display: block; margin-bottom: 6px; }
+  .arch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; font-size: 16px; }
+  .arch .node { background: var(--chip); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .mode { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 4px; }
+  .mode button { border: 0; background: none; padding: 10px 18px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 16px; color: var(--muted); cursor: pointer; }
+  .mode button.on { background: var(--accent); color: #fff; }
+  .konote { background: var(--accent-soft); border-radius: var(--r); padding: 14px 18px; font-size: 16px; margin-bottom: 20px; }
+  input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; vertical-align: -3px; }
   [hidden] { display: none !important; }
-  @media (max-width: 900px) { .two, .kpis, .panelgrid, .steps6 { grid-template-columns: 1fr 1fr; } form.concept { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .wrap { padding: 24px 20px 64px; } h1 { font-size: 30px; } .sub { font-size: 16px; } .kpis { gap: 12px; } .kpi { padding: 14px 16px; font-size: 13px; } .kpi b { font-size: 22px; } nav button { font-size: 16px; padding: 12px; } h3 { font-size: 20px; } .two, .kpis, .panelgrid, .steps6 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } form.concept { grid-template-columns: minmax(0, 1fr); } .bars .row { grid-template-columns: 120px minmax(0, 1fr) 52px; font-size: 14px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="head">
-    <h1>🧴 AI 소비자 패널</h1>
+    <h1>AI 소비자 패널<span class="dot">.</span></h1>
     <div class="mode" id="mode" aria-label="데이터 버전">
       <button data-m="us">세포라판 · $</button><button data-m="ko">한국판 · ₩ 원화</button>
     </div>
   </div>
   <div class="sub" id="sub"></div>
-  <div id="mock" class="mock" hidden>⚠️ 화면 확인용 가짜 데이터입니다. 실제 분석 결과가 아닙니다.</div>
+  <div id="mock" class="mock" hidden>화면 확인용 가짜 데이터입니다. 실제 분석 결과가 아닙니다.</div>
   <div class="kpis" id="kpis"></div>
 
   <nav id="tabs">
-    <button data-t="how" class="on">⚙️ 작동 원리 · 코드</button>
-    <button data-t="panel">👥 패널 소개</button>
-    <button data-t="valid">📏 얼마나 맞나 (검증)</button>
-    <button data-t="live">🎬 라이브 테스트</button>
-    <button data-t="runs">📚 테스트 기록</button>
-    <button data-t="biz">🏢 회사에서 쓰는 법</button>
+    <button data-t="how" class="on">작동 원리 · 코드</button>
+    <button data-t="panel">패널 소개</button>
+    <button data-t="valid">얼마나 맞나 (검증)</button>
+    <button data-t="live">라이브 테스트</button>
+    <button data-t="runs">테스트 기록</button>
+    <button data-t="biz">회사에서 쓰는 법</button>
   </nav>
 
   <section id="how" class="on">
@@ -118,7 +135,7 @@
         <div id="s-ex"></div>
       </div>
       <div>
-        <div style="font-weight:700;margin-bottom:8px">실제 코드</div>
+        <div class="codehead">실제 코드</div>
         <pre class="code"><code id="s-code" class="language-python"></code></pre>
       </div>
     </div>
@@ -156,7 +173,7 @@
         <label><input type="checkbox" name="with_control" checked> 대조군 AI(리뷰 근거 없음)도 같이</label>
         <input type="text" name="tester" placeholder="테스터 이름(기록용)" style="width:180px">
         <input type="password" name="passcode" placeholder="시연 비밀번호" style="width:150px">
-        <button class="go" id="go">패널에게 묻기 ▶</button>
+        <button class="go" id="go">패널에게 묻기</button>
       </div>
     </form>
     <div id="live-msg"></div>
@@ -172,7 +189,7 @@
     <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px">
       <div class="card">
         <b>이 서비스는 이렇게 돌아간다</b>
-        <div class="arch"><span class="node">🖥 화면 (index.html)</span>→<span class="node">⚙️ 서버 함수 (api/panel.py)</span>→<span class="node">🤖 Claude</span>→<span class="node">📚 GitHub 기록</span></div>
+        <div class="arch"><span class="node">화면 (index.html)</span>→<span class="node">서버 함수 (api/panel.py)</span>→<span class="node">Claude</span>→<span class="node">GitHub 기록</span></div>
         <div class="muted" style="line-height:1.7">· 코드를 GitHub에 올리면 Vercel이 자동으로 다시 배포한다 (고친 게 바로 반영)<br>· API 키·저장소 토큰은 서버 환경변수에만 — 화면 코드에는 없다<br>· 공개 주소라도 시연 비밀번호가 있어야 AI를 부를 수 있다 (요금 보호)</div>
       </div>
       <div class="card">
@@ -249,13 +266,13 @@ function setMode(m) {
     $("kpis").innerHTML = [
       ["학습에 쓴 실제 리뷰", n.toLocaleString() + "건"], ["가상 패널", Object.keys(P).length + "개 피부 타입"],
       ["평점 오차 (패널 / 대조군)", S ? `${S[0]["평점 MAE"].toFixed(2)} / ${S[1]["평점 MAE"].toFixed(2)}` : "-"], ["검증한 제품×피부타입", cells + "칸"],
-    ].map(([t, v]) => `<div class="kpi">${t}<b>${v}</b></div>`).join("");
+    ].map(([t, v], i) => `<div class="kpi${i === 2 ? " key" : ""}">${t}<b>${v}</b></div>`).join("");
   } else {
     const best = Object.values(P).map(c => [c.segment_ko, ...(maxLift(c) || ["-", 0])]).sort((a, b) => b[2] - a[2])[0];
     $("kpis").innerHTML = [
       ["한국어 화장품 리뷰 (공개 데이터)", "45,050건"], ["피부 타입이 드러난 학습 리뷰", n.toLocaleString() + "건"],
-      ["별점 (세포라 기준 추정)", (() => { const r = Object.values(P).map(c => c.avg_rating).filter(x => x != null); return r.length ? `${Math.min(...r).toFixed(2)} ~ ${Math.max(...r).toFixed(2)}` : "-"; })()], ["가장 큰 차이", `${best[0]} · ${best[1]} ${best[2].toFixed(1)}배`],
-    ].map(([t, v]) => `<div class="kpi">${t}<b>${v}</b></div>`).join("");
+      ["별점 (세포라 기준 추정)", (() => { const r = Object.values(P).map(c => c.avg_rating).filter(x => x != null); return r.length ? `${Math.min(...r).toFixed(2)} ~ ${Math.max(...r).toFixed(2)}` : "-"; })()], [`가장 큰 차이 · ${best[0]}`, `${best[1]} ${best[2].toFixed(1)}배`],
+    ].map(([t, v], i) => `<div class="kpi${i === 3 ? " key" : ""}">${t}<b>${v}</b></div>`).join("");
   }
 
   // 패널 카드
@@ -267,10 +284,10 @@ function setMode(m) {
     const meta = m === "us"
       ? `추천률 ${Math.round(c.recommend_rate * 100)}% · 평균가 $${Math.round(c.avg_price_usd)} · 리뷰 ${c.n_reviews.toLocaleString()}건`
       : `${c.avg_rating != null ? "별점은 세포라 기준 추정" : "유독 많이 말하는 것"} · 리뷰 ${c.n_reviews.toLocaleString()}건`;
-    const dist = m === "ko" ? `<div style="margin-top:6px">${Object.entries(c.distinctive_aspects || c.distinctive_topics || {}).map(([t, v]) => `<span class="chip" style="background:color-mix(in srgb, ${color(seg)} 16%, white)">${esc(t)} ${v.toFixed(1)}배</span>`).join("")}</div>` : "";
+    const dist = m === "ko" ? `<div class="sec">다른 피부보다 유독 많이 말함</div><div>${Object.entries(c.distinctive_aspects || c.distinctive_topics || {}).map(([t, v], i) => `<span class="chip${i === 0 ? " lead" : ""}" style="${i === 0 ? `background:${color(seg)};color:#fff` : `background:color-mix(in srgb, ${color(seg)} 14%, white)`}">${esc(t)} ${v.toFixed(1)}배</span>`).join("")}</div>` : "";
     return `<div class="card"><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg} · ${seg}</span>${head}
       <div class="muted">${meta}</div>${dist}
-      <div style="margin-top:10px">${Object.entries(c.top_topics).slice(0, 4).map(([t, v]) => `<span class="chip">${esc(t)} ${Math.round(v * 100)}%</span>`).join("")}</div>
+      <div class="sec">자주 말하는 주제</div><div>${Object.entries(c.top_topics).slice(0, 4).map(([t, v]) => `<span class="chip">${esc(t)} ${Math.round(v * 100)}%</span>`).join("")}</div>
       <div class="quote">“${esc((c.sample_reviews[0] || "").slice(0, 220))}”</div></div>`; }).join("");
 
   // 검증 (한국판)
@@ -294,7 +311,7 @@ function setMode(m) {
 (async () => {
   D.mock = OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false);
   const demo = await get("data/demo_results.json");
-  if (demo && demo.length) $("live-msg").insertAdjacentHTML("afterend", `<div class="note">📦 인터넷이 안 되면: ${demo.map((d, i) => `<button class="flow" onclick="showDemo(${i})">${esc(d.product.product_name.slice(0, 30))}</button>`).join(" ")}</div>`);
+  if (demo && demo.length) $("live-msg").insertAdjacentHTML("afterend", `<div class="note">인터넷이 안 되면: ${demo.map((d, i) => `<button class="flow" onclick="showDemo(${i})">${esc(d.product.product_name.slice(0, 30))}</button>`).join(" ")}</div>`);
   window.showDemo = i => renderResult(demo[i], "미리 돌려 둔 결과");
   const [P, S, J, E, STEPS, PK, JK, RK] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "code_steps", "personas_ko", "panel_topic_js_ko", "rating_check_ko"].map(n => get(`data/${n}.json`)));
   Object.assign(D, { P, S, J, E, PK, JK, RK });
@@ -306,9 +323,9 @@ function setMode(m) {
     const s = STEPS[name];
     $("flow").innerHTML = names.map((x, i) => `<button class="flow ${x === name ? "on" : ""}" data-n="${esc(x)}">${esc(x)}</button>${i < names.length - 1 ? '<span class="arrow">→</span>' : ""}`).join("");
     document.querySelectorAll("#flow .flow").forEach(b => b.onclick = () => show(b.dataset.n));
-    $("s-easy").innerHTML = "💡 <b>쉽게 말하면</b><br>" + esc(s.easy);
+    $("s-easy").innerHTML = "<b>쉽게 말하면</b><br>" + esc(s.easy);
     $("s-what").textContent = s.what; $("s-why").textContent = s.why;
-    $("s-tags").innerHTML = `<span class="chip">📂 ${esc(s.where)}</span><span class="chip">🎓 ${esc(s.ref)}</span>`;
+    $("s-tags").innerHTML = `<span class="chip">${esc(s.where)}</span><span class="chip">${esc(s.ref)}</span>`;
     const [h, ...rows] = s.example;
     $("s-ex").innerHTML = `<table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
     const html = window.hljs ? hljs.highlight(s.code, { language: "python" }).value : esc(s.code);
@@ -367,7 +384,7 @@ $("concept").onsubmit = async e => {
     const r = await fetch("api/panel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const d = await r.json().catch(() => ({ error: "서버 함수가 없어요 (로컬 미리보기에서는 AI 호출이 안 됩니다)" }));
     if (!r.ok) throw new Error(d.error || r.status);
-    renderResult(d, `응답 ${d.seconds}초${d.saved && !String(d.saved).startsWith("error") ? ` · 📚 GitHub에 기록됨 (runs/${d.saved}.json)` : ""}`);
+    renderResult(d, `응답 ${d.seconds}초${d.saved && !String(d.saved).startsWith("error") ? ` · GitHub에 기록됨 (runs/${d.saved}.json)` : ""}`);
   } catch (err) {
     $("live-out").innerHTML = ""; $("live-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`;
   } finally { $("go").disabled = false; }
