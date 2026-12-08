@@ -131,7 +131,7 @@ with tab0:
                     unsafe_allow_html=True)
         ex = step["example"]
         st.caption("데이터가 이렇게 바뀐다 (모양 예시 — 실제 값 아님)")
-        st.dataframe(pd.DataFrame(ex[1:], columns=ex[0]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(ex[1:], columns=ex[0]), hide_index=True, width="stretch")
     with right:
         st.markdown("**실제 코드**")
         st.code(step["code"], language="python", line_numbers=True)
@@ -169,8 +169,8 @@ with tab2:
                     tooltip=["방식", alt.Tooltip(f"{col}:Q", format=".3f")])
             .properties(height=170)
         )
-        c1.altair_chart(bar("평점 MAE", "평점 오차 MAE (낮을수록 실제와 가까움)"), use_container_width=True)
-        c2.altair_chart(bar("추천률 오차", "추천률 오차 (낮을수록 좋음)"), use_container_width=True)
+        c1.altair_chart(bar("평점 MAE", "평점 오차 MAE (낮을수록 실제와 가까움)"), width="stretch")
+        c2.altair_chart(bar("추천률 오차", "추천률 오차 (낮을수록 좋음)"), width="stretch")
 
         if JS is not None:
             st.markdown("#### 무엇을 말하는가 — 토픽 분포 거리 (Jensen-Shannon, 0 = 실제와 같음)")
@@ -184,14 +184,14 @@ with tab2:
                         color=alt.Color("방식:N", scale=alt.Scale(range=[ACCENT, CONTROL_COLOR]), legend=alt.Legend(orient="top", title=None)),
                         tooltip=["피부타입", "방식", alt.Tooltip("JS:Q", format=".3f")])
                 .properties(height=260),
-                use_container_width=True,
+                width="stretch",
             )
         if EVAL is not None:
             with st.expander("칸별 상세 (제품 × 피부 타입)"):
                 show = EVAL.pivot_table(index=["product_name", "skin_type"], columns="mode", values="syn_rating").join(
                     EVAL.groupby(["product_name", "skin_type"]).real_rating.first())
                 st.dataframe(show.round(2).rename(columns={"persona": "패널 평점", "control": "대조군 평점", "real_rating": "실제 평점"}),
-                             use_container_width=True)
+                             width="stretch")
 
 # ---------- 탭 3: 라이브 ----------
 def show_results(product, res):
@@ -222,7 +222,7 @@ def show_results(product, res):
             .encode(x=alt.X("평균 평점:Q", scale=alt.Scale(domain=[1, 5])), y=alt.Y("패널:N", sort=None, title=None),
                     color=alt.Color("color:N", scale=None))
             .properties(height=40 * len(d)),
-            use_container_width=True,
+            width="stretch",
         )
 
 
@@ -292,11 +292,11 @@ with tab4:
                         color=alt.Color("패널:N", scale=alt.Scale(domain=[v[0] for v in SKIN.values()], range=[v[1] for v in SKIN.values()])),
                         tooltip=["컨셉", "패널", "평균 평점", "추천률", "시간"])
                 .properties(height=max(160, 34 * d["컨셉"].nunique())),
-                use_container_width=True,
+                width="stretch",
             )
             st.dataframe(pd.DataFrame([{"시간": r["time"], "컨셉": r["product"]["product_name"], "가격": r["product"]["price_usd"],
                                         "테스터": r["tester"], "GitHub": r["url"]} for r in runs]),
-                         hide_index=True, use_container_width=True, column_config={"GitHub": st.column_config.LinkColumn()})
+                         hide_index=True, width="stretch", column_config={"GitHub": st.column_config.LinkColumn()})
 
 # ---------- 탭 5: 회사에서 쓰는 법 ----------
 with tab5:
