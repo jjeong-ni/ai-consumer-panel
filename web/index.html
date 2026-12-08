@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 소비자 패널</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github.min.css">
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
+<style>
+  :root {
+    --accent: #b5543c;            /* 🎨 팀 메인 컬러가 정해지면 이 한 줄만 바꾼다 */
+    --accent-soft: color-mix(in srgb, var(--accent) 10%, white);
+    --ink: #2a2522; --muted: #857d77; --line: #ebe6e1; --bg: #faf8f6; --chip: #f3efeb;
+    --dry: #c0846a; --oily: #5b8a72; --combination: #7d6ca8; --normal: #4f7cac; --control: #9a9a9a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0; }
+  .sub { color: var(--muted); margin: 6px 0 22px; }
+  .mock { background: #fff4d6; border: 1px solid #f0d58a; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 13px; color: var(--muted); }
+  .kpi b { display: block; font-size: 26px; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; }
+  nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 22px; overflow-x: auto; }
+  nav button { border: 0; background: none; padding: 12px 14px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav button.on { color: var(--ink); border-color: var(--accent); }
+  section { display: none; animation: fade .25s ease; } section.on { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  h3 { font-size: 18px; margin: 0 0 14px; letter-spacing: -0.01em; }
+  .grid { display: grid; gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .tag { display: inline-block; color: #fff; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
+  .stars { color: #d4a24c; font-size: 16px; letter-spacing: 1px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .chip { display: inline-block; background: var(--chip); border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; font-size: 12.5px; }
+  .quote { border-left: 3px solid var(--line); padding: 3px 0 3px 10px; margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; }
+  /* 작동 원리 */
+  .flowrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; }
+  .flow { border: 0; padding: 10px 14px; border-radius: 10px; background: var(--chip); color: var(--muted); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: .15s; }
+  .flow:hover { color: var(--ink); } .flow.on { background: var(--accent); color: #fff; }
+  .arrow { color: #cdc5be; }
+  .two { display: grid; grid-template-columns: 1fr 1.55fr; gap: 18px; }
+  .easy { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; line-height: 1.6; }
+  .box { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.6; margin-top: 10px; }
+  .box b { display: block; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; } th { color: var(--muted); font-weight: 600; }
+  pre.code { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 0; font-size: 12.8px; line-height: 1.55; max-height: 620px; overflow: auto; counter-reset: ln; }
+  pre.code .l { display: block; padding: 0 14px 0 52px; position: relative; }
+  pre.code .l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 38px; text-align: right; color: #c9c1ba; }
+  /* 막대 */
+  .bars .row { display: grid; grid-template-columns: 170px 1fr 56px; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
+  .bar { height: 26px; border-radius: 0 6px 6px 0; transition: width .8s cubic-bezier(.2,.8,.2,1); width: 0; }
+  /* 라이브 */
+  form.concept { display: grid; grid-template-columns: 3fr 1.2fr .8fr; gap: 10px; }
+  form.concept .opts { grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+  input[type=text], input[type=number], input[type=password] { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
+  label.f { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .go { background: var(--accent); color: #fff; border: 0; padding: 12px 20px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .go:disabled { opacity: .5; cursor: wait; }
+  .panelgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; }
+  .pending { opacity: .55; } .pending .big { background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; color: transparent; border-radius: 6px; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .pop { animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .err { color: #b42318; font-size: 14px; margin-top: 10px; }
+  .ok { color: #2f7a4d; font-size: 14px; margin-top: 10px; }
+  .steps6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .steps6 .card { padding: 14px; font-size: 13.5px; line-height: 1.55; }
+  .steps6 .n { font-weight: 700; font-size: 15px; display: block; margin-bottom: 4px; }
+  .arch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; font-size: 14px; }
+  .arch .node { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+  @media (max-width: 900px) { .two, .kpis, .panelgrid, .steps6 { grid-template-columns: 1fr 1fr; } form.concept { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧴 AI 소비자 패널</h1>
+  <div class="sub">실제 세포라 스킨케어 리뷰로 만든 피부 타입별 가상 소비자에게, 출시 전 제품 반응을 미리 묻는다</div>
+  <div id="mock" class="mock" hidden>⚠️ 화면 확인용 가짜 데이터입니다. 실제 분석 결과가 아닙니다.</div>
+  <div class="kpis" id="kpis"></div>
+
+  <nav id="tabs">
+    <button data-t="how" class="on">⚙️ 작동 원리 · 코드</button>
+    <button data-t="panel">👥 패널 소개</button>
+    <button data-t="valid">📏 얼마나 맞나 (검증)</button>
+    <button data-t="live">🎬 라이브 테스트</button>
+    <button data-t="runs">📚 테스트 기록</button>
+    <button data-t="biz">🏢 회사에서 쓰는 법</button>
+  </nav>
+
+  <section id="how" class="on">
+    <h3>단계를 누르면, 그 단계에서 실제로 돌린 코드가 나옵니다</h3>
+    <div class="flowrow" id="flow"></div>
+    <div class="two">
+      <div>
+        <div class="easy" id="s-easy"></div>
+        <div class="box"><b>하는 일</b><span id="s-what"></span></div>
+        <div class="box"><b>왜 이렇게?</b><span id="s-why"></span></div>
+        <div style="margin-top:10px" id="s-tags"></div>
+        <div class="muted" style="margin:14px 0 6px">데이터가 이렇게 바뀐다 (모양 예시 — 실제 값 아님)</div>
+        <div id="s-ex"></div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">실제 코드</div>
+        <pre class="code"><code id="s-code" class="language-python"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel"><h3>피부 타입별 가상 소비자 — 실제 리뷰 통계로 만든 카드</h3><div class="grid" id="cards" style="grid-template-columns:repeat(4,1fr)"></div></section>
+
+  <section id="valid">
+    <h3>처음 보는 제품에 대해, 가상 패널의 평점은 실제 소비자와 얼마나 가까웠나</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card"><div class="muted">평점 오차 MAE (짧을수록 실제와 가까움)</div><div class="bars" id="bar-mae"></div></div>
+      <div class="card"><div class="muted">추천률 오차 (짧을수록 좋음)</div><div class="bars" id="bar-rec"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="muted">무엇을 말하는가 — 토픽 분포 거리 (Jensen-Shannon, 0 = 실제와 같음)</div><div class="bars" id="bar-js"></div></div>
+  </section>
+
+  <section id="live">
+    <h3>새 제품 컨셉을 넣으면, 피부 타입별 가상 소비자가 바로 반응합니다</h3>
+    <form class="concept" id="concept">
+      <div><label class="f">제품 컨셉 (영어 권장 — 리뷰 데이터가 영어)</label><input type="text" name="product_name" value="Ceramide Barrier Gel Cream – lightweight, fragrance-free, 50ml"></div>
+      <div><label class="f">브랜드</label><input type="text" name="brand_name" value="NewBrand"></div>
+      <div><label class="f">가격($)</label><input type="number" name="price_usd" value="38" min="1" max="500"></div>
+      <div class="opts">
+        <label>타입당 응답 <input type="number" name="k" value="3" min="1" max="5" style="width:64px"></label>
+        <label><input type="checkbox" name="with_control" checked> 대조군 AI(리뷰 근거 없음)도 같이</label>
+        <input type="text" name="tester" placeholder="테스터 이름(기록용)" style="width:180px">
+        <input type="password" name="passcode" placeholder="시연 비밀번호" style="width:150px">
+        <button class="go" id="go">패널에게 묻기 ▶</button>
+      </div>
+    </form>
+    <div id="live-msg"></div>
+    <div class="panelgrid" id="live-out"></div>
+    <div class="card bars" id="live-bars" style="margin-top:14px" hidden></div>
+  </section>
+
+  <section id="runs"><h3 id="runs-title">테스트 기록</h3><div id="runs-out"></div></section>
+
+  <section id="biz">
+    <h3>브랜드 팀은 이렇게 씁니다 — 설문·FGI 전에 '거를 컨셉'을 먼저 거른다</h3>
+    <div class="steps6" id="biz-flow"></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px">
+      <div class="card">
+        <b>이 서비스는 이렇게 돌아간다</b>
+        <div class="arch"><span class="node">🖥 화면 (index.html)</span>→<span class="node">⚙️ 서버 함수 (api/panel.py)</span>→<span class="node">🤖 Claude</span>→<span class="node">📚 GitHub 기록</span></div>
+        <div class="muted" style="line-height:1.7">· 코드를 GitHub에 올리면 Vercel이 자동으로 다시 배포한다 (고친 게 바로 반영)<br>· API 키·저장소 토큰은 서버 환경변수에만 — 화면 코드에는 없다<br>· 공개 주소라도 시연 비밀번호가 있어야 AI를 부를 수 있다 (요금 보호)</div>
+      </div>
+      <div class="card">
+        <b>왜 GitHub에 쌓나?</b>
+        <div class="muted" style="line-height:1.7">· "그 컨셉 누가 어떤 조건으로 테스트했지?" → 커밋이 곧 업무 기록<br>· AI 점수가 높았던 컨셉이 출시 후에도 잘 됐는지 비교 → 패널을 계속 검증<br>· 프롬프트를 바꾸면 언제 무엇이 바뀌었는지 남는다</div>
+        <b style="display:block;margin-top:12px">한계 (꼼꼼함 포인트)</b>
+        <div class="muted" style="line-height:1.7">· 세포라 <i>영어</i> 리뷰어를 닮은 패널 → 한국 시장은 올리브영·화해 리뷰로 다시 만들어야 한다<br>· 실제 조사를 <i>대체</i>하지 않고, 조사 전에 <i>거르는</i> 용도</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SKIN = { dry: "건성", oily: "지성", combination: "복합성", normal: "중성", control: "대조군 AI" };
+const color = s => `var(--${s})`;
+const stars = x => "★".repeat(Math.round(x)) + "☆".repeat(5 - Math.round(x));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 오프라인판(USB)은 데이터가 window.__DATA 에 들어 있다 → fetch 없이 연다
+const OFF = window.__DATA || null;
+const get = async f => { const k = f.replace(/^data\//, "").replace(/\.json$/, ""); if (OFF) return OFF[k] ?? null;
+  try { const r = await fetch(f); return r.ok ? r.json() : null; } catch { return null; } };
+const $ = id => document.getElementById(id);
+
+// 탭
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button, section").forEach(e => e.classList.remove("on"));
+  b.classList.add("on"); $(b.dataset.t).classList.add("on");
+  if (b.dataset.t === "valid") animateBars();
+  if (b.dataset.t === "runs") loadRuns();
+});
+
+function bars(el, rows, max, fmt = v => v.toFixed(2)) {
+  $(el).innerHTML = rows.map(r => `<div class="row"><span>${r.label}</span><div class="bar" data-w="${(r.v / max) * 100}" style="background:${r.c}"></div><b>${fmt(r.v)}</b></div>`).join("");
+}
+function animateBars() { requestAnimationFrame(() => document.querySelectorAll(".bar").forEach(b => b.style.width = b.dataset.w + "%")); }
+
+(async () => {
+  if (OFF ? OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false)) $("mock").hidden = false;
+  const demo = await get("data/demo_results.json");
+  if (demo && demo.length) $("live-msg").insertAdjacentHTML("afterend", `<div class="note">📦 인터넷이 안 되면: ${demo.map((d, i) => `<button class="flow" onclick="showDemo(${i})">${esc(d.product.product_name.slice(0, 30))}</button>`).join(" ")}</div>`);
+  window.showDemo = i => renderResult(demo[i], "미리 돌려 둔 결과");
+  const [P, S, J, E, STEPS] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "code_steps"].map(n => get(`data/${n}.json`)));
+
+  // KPI
+  const n = Object.values(P).reduce((a, p) => a + p.n_reviews, 0);
+  const cells = E ? new Set(E.map(r => r.product_id + r.skin_type)).size : "-";
+  $("kpis").innerHTML = [
+    ["학습에 쓴 실제 리뷰", n.toLocaleString() + "건"], ["가상 패널", Object.keys(P).length + "개 피부 타입"],
+    ["평점 오차 (패널 / 대조군)", S ? `${S[0]["평점 MAE"].toFixed(2)} / ${S[1]["평점 MAE"].toFixed(2)}` : "-"], ["검증한 제품×피부타입", cells + "칸"],
+  ].map(([t, v]) => `<div class="kpi">${t}<b>${v}</b></div>`).join("");
+
+  // 작동 원리
+  const names = Object.keys(STEPS);
+  const show = name => {
+    const s = STEPS[name];
+    $("flow").innerHTML = names.map((x, i) => `<button class="flow ${x === name ? "on" : ""}" data-n="${esc(x)}">${esc(x)}</button>${i < names.length - 1 ? '<span class="arrow">→</span>' : ""}`).join("");
+    document.querySelectorAll(".flow").forEach(b => b.onclick = () => show(b.dataset.n));
+    $("s-easy").innerHTML = "💡 <b>쉽게 말하면</b><br>" + esc(s.easy);
+    $("s-what").textContent = s.what; $("s-why").textContent = s.why;
+    $("s-tags").innerHTML = `<span class="chip">📂 ${esc(s.where)}</span><span class="chip">🎓 ${esc(s.ref)}</span>`;
+    const [h, ...rows] = s.example;
+    $("s-ex").innerHTML = `<table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
+    const html = window.hljs ? hljs.highlight(s.code, { language: "python" }).value : esc(s.code);
+    $("s-code").innerHTML = html.split("\n").map(l => `<span class="l">${l || " "}</span>`).join("");
+  };
+  show(names[0]);
+
+  // 패널 카드
+  $("cards").innerHTML = Object.entries(P).map(([seg, c]) => `
+    <div class="card"><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg} · ${seg}</span>
+      <div class="big">${c.avg_rating.toFixed(2)} <span class="stars">${stars(c.avg_rating)}</span></div>
+      <div class="muted">추천률 ${Math.round(c.recommend_rate * 100)}% · 평균가 $${Math.round(c.avg_price_usd)} · 리뷰 ${c.n_reviews.toLocaleString()}건</div>
+      <div style="margin-top:10px">${Object.entries(c.top_topics).slice(0, 4).map(([t, v]) => `<span class="chip">${esc(t)} ${Math.round(v * 100)}%</span>`).join("")}</div>
+      <div class="quote">“${esc((c.sample_reviews[0] || "").slice(0, 220))}”</div></div>`).join("");
+
+  // 검증
+  if (S) {
+    const lab = ["페르소나 패널", "대조군 AI (근거 없음)", "기준선 (평균값 찍기)"], col = ["var(--accent)", "var(--control)", "#d8d2cc"];
+    const m = k => Math.max(...S.map(r => r[k])) * 1.15;
+    bars("bar-mae", S.map((r, i) => ({ label: lab[i], v: r["평점 MAE"], c: col[i] })), m("평점 MAE"));
+    bars("bar-rec", S.map((r, i) => ({ label: lab[i], v: r["추천률 오차"], c: col[i] })), m("추천률 오차"));
+  }
+  if (J) {
+    const rows = J.filter(r => r.skin_type !== "평균").flatMap(r => [
+      { label: `${SKIN[r.skin_type]} · 패널`, v: r.persona, c: "var(--accent)" }, { label: `${SKIN[r.skin_type]} · 대조군`, v: r.control, c: "var(--control)" }]);
+    bars("bar-js", rows, 1);
+  }
+
+  // 회사 흐름
+  $("biz-flow").innerHTML = [
+    ["① 컨셉 작성", "기획자가 신제품 컨셉 문구·가격을 적는다", "브랜드 기획"], ["② 패널 테스트", "피부 타입 4개 패널이 30초 안에 반응", "이 대시보드"],
+    ["③ 자동 기록", "누가·언제·무엇을 돌렸는지 GitHub에 커밋", "테스트 기록 탭"], ["④ 컨셉 비교", "여러 안을 한 화면에서 비교, 약한 안 탈락", "회의"],
+    ["⑤ 실제 조사", "살아남은 1~2안만 설문·FGI (비용·시간 절감)", "리서치"], ["⑥ 재학습", "출시 후 실제 리뷰로 다시 검증·페르소나 갱신 (월 1회)", "12주차 월간 자동화"],
+  ].map(([t, d, w]) => `<div class="card"><span class="n">${t}</span>${d}<div style="margin-top:8px"><span class="chip">${w}</span></div></div>`).join("");
+})();
+
+// 라이브 테스트
+function panelCard(seg, revs, i) {
+  if (!revs || !revs.length) return `<div class="card">응답 없음</div>`;
+  const avg = revs.reduce((a, r) => a + r.rating, 0) / revs.length, rec = revs.filter(r => r.recommend).length / revs.length;
+  return `<div class="card pop" style="animation-delay:${i * 0.12}s"><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg}</span>
+    <div class="big">${avg.toFixed(1)} <span class="stars">${stars(avg)}</span></div><div class="muted">추천 ${Math.round(rec * 100)}% · ${revs.length}명</div>
+    ${revs.map(r => `<div class="quote"><span class="stars">${stars(r.rating)}</span><br>${esc(r.review)}</div>`).join("")}</div>`;
+}
+function renderResult(d, msg) {
+  const order = ["dry", "oily", "combination", "normal", "control"].filter(s => s in d.results);
+  $("live-out").innerHTML = order.map((s, i) => panelCard(s, d.results[s], i)).join("");
+  const rows = order.filter(s => d.results[s].length).map(s => ({ label: SKIN[s], v: d.results[s].reduce((a, x) => a + x.rating, 0) / d.results[s].length, c: color(s) }));
+  $("live-bars").hidden = false; $("live-bars").innerHTML = '<div class="muted">패널별 평균 평점</div><div id="lb"></div>';
+  bars("lb", rows, 5, v => v.toFixed(1)); setTimeout(animateBars, 300);
+  $("live-msg").innerHTML = `<div class="ok">${esc(d.product.product_name)} — ${msg}</div>`;
+}
+$("concept").onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), body = Object.fromEntries(f);
+  body.with_control = f.get("with_control") === "on";
+  const segs = ["dry", "oily", "combination", "normal", ...(body.with_control ? ["control"] : [])];
+  $("live-out").innerHTML = segs.map(s => `<div class="card pending"><span class="tag" style="background:${color(s)}">${SKIN[s]}</span><div class="big">0.0</div><div class="muted">제품을 써 보는 중…</div></div>`).join("");
+  $("live-msg").innerHTML = ""; $("live-bars").hidden = true; $("go").disabled = true;
+  try {
+    const r = await fetch("api/panel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({ error: "서버 함수가 없어요 (로컬 미리보기에서는 AI 호출이 안 됩니다)" }));
+    if (!r.ok) throw new Error(d.error || r.status);
+    renderResult(d, `응답 ${d.seconds}초${d.saved && !String(d.saved).startsWith("error") ? ` · 📚 GitHub에 기록됨 (runs/${d.saved}.json)` : ""}`);
+  } catch (err) {
+    $("live-out").innerHTML = ""; $("live-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`;
+  } finally { $("go").disabled = false; }
+};
+
+// 테스트 기록
+async function loadRuns() {
+  const d = await get("api/runs");
+  if (!d || !d.storage) { $("runs-out").innerHTML = '<div class="card muted">GitHub 저장소가 연결되면(환경변수 GITHUB_TOKEN · GITHUB_REPO) 테스트할 때마다 여기에 기록이 쌓입니다.</div>'; return; }
+  $("runs-title").textContent = `지금까지 테스트한 컨셉 ${d.runs.length}개 — 한 번 돌릴 때마다 GitHub에 커밋 1개`;
+  $("runs-out").innerHTML = `<table><tr><th>시간(UTC)</th><th>컨셉</th><th>가격</th>${["dry", "oily", "combination", "normal", "control"].map(s => `<th>${SKIN[s]}</th>`).join("")}<th>테스터</th><th></th></tr>
+    ${d.runs.map(r => `<tr><td>${esc(r.time)}</td><td>${esc(r.product.product_name)}</td><td>$${r.product.price_usd}</td>
+      ${["dry", "oily", "combination", "normal", "control"].map(s => `<td>${r.summary[s] ? `<b style="color:${color(s)}">${r.summary[s].avg_rating.toFixed(1)}</b> · ${Math.round(r.summary[s].recommend_rate * 100)}%` : "-"}</td>`).join("")}
+      <td>${esc(r.tester || "")}</td><td><a href="${r.url}" target="_blank">GitHub ↗</a></td></tr>`).join("")}</table>`;
+}
+</script>
+</body>
+</html>

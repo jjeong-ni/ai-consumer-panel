@@ -1,0 +1,102 @@
+{
+ "dry": {
+  "segment": "dry",
+  "n_reviews": 1000,
+  "avg_rating": 4.3,
+  "recommend_rate": 0.84,
+  "avg_price_usd": 45,
+  "rating_dist": {
+   "1": 0.05,
+   "2": 0.05,
+   "3": 0.1,
+   "4": 0.2,
+   "5": 0.6
+  },
+  "top_topics": {
+   "Hydration": 0.31,
+   "Flaking": 0.12,
+   "Irritation": 0.09,
+   "Texture": 0.08
+  },
+  "sample_reviews": [
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
+  ]
+ },
+ "oily": {
+  "segment": "oily",
+  "n_reviews": 1000,
+  "avg_rating": 4.1,
+  "recommend_rate": 0.79,
+  "avg_price_usd": 45,
+  "rating_dist": {
+   "1": 0.05,
+   "2": 0.05,
+   "3": 0.1,
+   "4": 0.2,
+   "5": 0.6
+  },
+  "top_topics": {
+   "Greasiness": 0.27,
+   "Breakouts": 0.18,
+   "Pores": 0.1,
+   "Texture": 0.08
+  },
+  "sample_reviews": [
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
+  ]
+ },
+ "combination": {
+  "segment": "combination",
+  "n_reviews": 1000,
+  "avg_rating": 4.2,
+  "recommend_rate": 0.81,
+  "avg_price_usd": 45,
+  "rating_dist": {
+   "1": 0.05,
+   "2": 0.05,
+   "3": 0.1,
+   "4": 0.2,
+   "5": 0.6
+  },
+  "top_topics": {
+   "Texture": 0.2,
+   "Breakouts": 0.14,
+   "Hydration": 0.13,
+   "Scent": 0.07
+  },
+  "sample_reviews": [
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
+  ]
+ },
+ "normal": {
+  "segment": "normal",
+  "n_reviews": 1000,
+  "avg_rating": 4.4,
+  "recommend_rate": 0.87,
+  "avg_price_usd": 45,
+  "rating_dist": {
+   "1": 0.05,
+   "2": 0.05,
+   "3": 0.1,
+   "4": 0.2,
+   "5": 0.6
+  },
+  "top_topics": {
+   "Texture": 0.22,
+   "Scent": 0.15,
+   "Hydration": 0.14,
+   "Price": 0.08
+  },
+  "sample_reviews": [
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
+   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
+  ]
+ }
+}

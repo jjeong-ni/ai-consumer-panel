@@ -1,0 +1,25 @@
+product_id,skin_type,mode,syn_rating,syn_rec,real_rating,real_rec,product_name
+P0,dry,persona,4.2,0.8,4.0,0.8,MOCK product 0
+P0,dry,control,4.7,0.8,4.0,0.8,MOCK product 0
+P0,oily,persona,4.2,0.8,4.0,0.8,MOCK product 0
+P0,oily,control,4.7,0.8,4.0,0.8,MOCK product 0
+P0,combination,persona,4.2,0.8,4.0,0.8,MOCK product 0
+P0,combination,control,4.7,0.8,4.0,0.8,MOCK product 0
+P0,normal,persona,4.2,0.8,4.0,0.8,MOCK product 0
+P0,normal,control,4.7,0.8,4.0,0.8,MOCK product 0
+P1,dry,persona,4.2,0.8,4.0,0.8,MOCK product 1
+P1,dry,control,4.7,0.8,4.0,0.8,MOCK product 1
+P1,oily,persona,4.2,0.8,4.0,0.8,MOCK product 1
+P1,oily,control,4.7,0.8,4.0,0.8,MOCK product 1
+P1,combination,persona,4.2,0.8,4.0,0.8,MOCK product 1
+P1,combination,control,4.7,0.8,4.0,0.8,MOCK product 1
+P1,normal,persona,4.2,0.8,4.0,0.8,MOCK product 1
+P1,normal,control,4.7,0.8,4.0,0.8,MOCK product 1
+P2,dry,persona,4.2,0.8,4.0,0.8,MOCK product 2
+P2,dry,control,4.7,0.8,4.0,0.8,MOCK product 2
+P2,oily,persona,4.2,0.8,4.0,0.8,MOCK product 2
+P2,oily,control,4.7,0.8,4.0,0.8,MOCK product 2
+P2,combination,persona,4.2,0.8,4.0,0.8,MOCK product 2
+P2,combination,control,4.7,0.8,4.0,0.8,MOCK product 2
+P2,normal,persona,4.2,0.8,4.0,0.8,MOCK product 2
+P2,normal,control,4.7,0.8,4.0,0.8,MOCK product 2

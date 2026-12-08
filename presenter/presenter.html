@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표자 화면 — AI 소비자 패널 (7분)</title>
+<style>
+  /* 인터넷 없이 열리게: 외부 폰트·스크립트 없음 */
+  :root { --accent: #b5543c; --ink: #f4efe9; --muted: #9d958e; --bg: #1d1a18; --card: #2a2623; --line: #3a3430; --warn: #e0a43a; --over: #e5533d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+  .top { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+  .clock { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .clock.warn { color: var(--warn); } .clock.over { color: var(--over); }
+  .track { position: relative; height: 34px; background: var(--card); border-radius: 8px; overflow: hidden; display: flex; }
+  .seg { height: 100%; border-right: 2px solid var(--bg); font-size: 12px; color: var(--muted); padding: 9px 8px; white-space: nowrap; overflow: hidden; cursor: pointer; }
+  .seg.done { background: #3b3430; } .seg.cur { background: var(--accent); color: #fff; font-weight: 700; }
+  .needle { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; transition: left .5s linear; }
+  .keys { color: var(--muted); font-size: 13px; text-align: right; line-height: 1.6; }
+  main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; padding: 24px 28px; }
+  .now h2 { margin: 0; font-size: 30px; letter-spacing: -0.01em; }
+  .now .range { color: var(--muted); margin: 4px 0 18px; font-size: 15px; }
+  .left { font-size: 15px; color: var(--muted); margin-left: 10px; }
+  .script li { font-size: 25px; line-height: 1.55; margin-bottom: 14px; }
+  .script li b { color: #ffd2c3; }
+  .side .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .side h4 { margin: 0 0 8px; font-size: 14px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  .cue { font-size: 21px; line-height: 1.5; } .cue .k { display: inline-block; background: var(--accent); color: #fff; padding: 1px 9px; border-radius: 6px; font-weight: 700; margin: 2px 2px; }
+  .next { font-size: 17px; color: #d8d0c8; line-height: 1.5; }
+  .plan { font-size: 15px; line-height: 1.6; color: #d8d0c8; }
+  ul { padding-left: 1.2em; margin: 0; }
+  .paused { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: var(--warn); color: #1d1a18; font-weight: 800; padding: 4px 14px; border-radius: 999px; font-size: 14px; }
+  .top > div { min-width: 0; }
+  @media (max-width: 1000px) { .top { grid-template-columns: auto 1fr; } .keys { display: none; } main { grid-template-columns: 1fr; } .clock { font-size: 48px; } .script li { font-size: 21px; } .seg { font-size: 11px; } }
+  .cls { border-color: #6b5a3a; background: #2f2a22; }
+  .clsrow { display: grid; grid-template-columns: 86px 1fr; gap: 8px; font-size: 16.5px; line-height: 1.5; margin-top: 6px; }
+  .clsrow b { color: #f3d9a4; }
+  .lab { font-size: 12px; font-weight: 700; color: #1d1a18; background: #c9b48a; border-radius: 6px; padding: 2px 6px; height: fit-content; text-align: center; white-space: nowrap; }
+  .lab.us { background: var(--accent); color: #fff; }
+  .edit { position: fixed; right: 16px; bottom: 12px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="clock" id="clock">0:00</div>
+  <div><div class="track" id="track"><div class="needle" id="needle"></div></div></div>
+  <div class="keys">스페이스: 시작/멈춤 · ←/→: 구간 이동<br>R: 처음부터 · F: 전체화면</div>
+</div>
+<div class="paused" id="paused">⏸ 멈춤 — 스페이스로 시작</div>
+<main>
+  <div class="now">
+    <h2 id="title"></h2>
+    <div class="range" id="range"></div>
+    <ol class="script" id="script"></ol>
+  </div>
+  <div class="side">
+    <div class="box cls"><h4>🎓 수업 연결 — <span id="cls-week"></span></h4><div class="clsrow"><span class="lab">교수님 수업</span><span id="cls-prof"></span></div><div class="clsrow"><span class="lab us">우리 적용</span><span id="cls-ours"></span></div></div>
+    <div class="box"><h4>🖱 지금 화면에서 할 일</h4><div class="cue" id="cue"></div></div>
+    <div class="box"><h4>⚠️ 안 되면 (플랜 B)</h4><div class="plan" id="planb"></div></div>
+    <div class="box"><h4>다음 구간</h4><div class="next" id="next"></div></div>
+  </div>
+</main>
+<div class="edit">대본 수정: 이 파일을 메모장으로 열어 SECTIONS 부분만 고치면 됩니다</div>
+
+<script>
+/* ====== 대본 — 여기만 고치면 된다 (초 단위 end = 그 구간이 끝나는 시각) ====== */
+const SECTIONS = [
+  { title: "① 문제 제기", end: 40,
+    script: ["신제품 컨셉, 소비자 반응은 <b>출시 전에</b> 알고 싶죠.", "그런데 설문·FGI는 <b>몇 주, 몇백만 원</b>이 듭니다.", "11주차에 하은 페르소나에게 ‘이 핏 어때?’ 물어봤던 것처럼, 우리는 <b>실제 리뷰로 만든 AI 소비자 패널</b>에게 먼저 물어봅니다."],
+    cls: { week: "11주차 · 12주차 Ch2", prof: "11주차 하은 페르소나에게 ‘이 핏 어때?’라고 물어 <b>타깃 적합성 1차 검증</b>", ours: "같은 목적(출시 전 1차 검증)을 <b>실제 리뷰 데이터</b>로 확장 — 페르소나 1명이 아니라 <b>피부 타입 4개 패널</b>" },
+    cue: "PPT 1장 (표지 → 문제)", planb: "—" },
+  { title: "② 데이터 · 리뷰 분석", end: 100,
+    script: ["세포라 스킨케어 리뷰를 썼고, <b>20%는 봉인</b>해 두고 80%로만 만들었습니다.", "13주차 BERTopic과 Gemma로 <b>무엇을 말하는지(토픽)·긍부정</b>을 뽑았고,", "피부 타입 <b>건성·지성·복합성·중성</b> 4개로 나눴습니다."],
+    cls: { week: "13주차 아이폰 리뷰 노트북 · 9주차", prof: "아이폰 리뷰에 <b>BERTopic(MiniLM→UMAP→HDBSCAN) + Gemma 감성</b>", ours: "같은 노트북을 <b>세포라 스킨케어 리뷰</b>로 — 감성 지시문·불용어만 화장품용으로 교체. 9주차 '비정형 데이터 = AX의 핵심'을 리뷰로 실천" },
+    cue: "대시보드 <span class='k'>⚙️ 작동 원리</span> → <span class='k'>①</span> <span class='k'>②</span> <span class='k'>③</span> 차례로 클릭", planb: "PPT 2장 캡처로 설명" },
+  { title: "③ 페르소나 · 패널", end: 160,
+    script: ["세그먼트 통계와 <b>실제 리뷰 3개</b>를 카드로 만들어 AI에게 줍니다. (11주차 페르소나)", "핵심은 '건성처럼 말해줘'가 아니라 <b>실제 숫자와 문장에 묶었다</b>는 것.", "제품 리뷰는 하나도 안 줍니다 — <b>출시 전 신제품</b>과 같은 조건."],
+    cls: { week: "11주차 haeun-proxy · 12주차 세그먼트", prof: "11주차: 상상으로 만든 <b>김하은 1명</b> / 12주차: 행동 데이터 → <b>K-means 세그먼트</b>", ours: "12주차처럼 <b>데이터로 세그먼트</b>를 만들고, 11주차처럼 <b>페르소나 에이전트</b>로 — 두 주차를 합침. 9·10주차대로 <b>JSON 스키마로 답 형식 고정</b>" },
+    cue: "<span class='k'>④</span> 클릭 → 코드 보여주기 → <span class='k'>👥 패널 소개</span> 탭", planb: "PPT 3장 (페르소나 카드)" },
+  { title: "④ 🎬 라이브 시연", end: 280,
+    script: ["지금 바로 새 컨셉을 넣어 보겠습니다.", "(결과가 뜨면) 피부 타입마다 <b>평점과 걱정거리가 다르게</b> 나옵니다.", "오른쪽 회색은 <b>근거 없는 AI</b> — 대부분 후하게 줍니다. 이 차이가 데이터의 효과입니다.", "방금 테스트는 12주차처럼 <b>GitHub에 JSON으로 자동 기록</b>됐고, 배포는 10주차 방식 그대로입니다."],
+    cls: { week: "10주차 Streamlit·HF 배포 · 12주차 GitHub", prof: "10주차: <b>HF Spaces + Secrets</b>로 배포 / 12주차: <b>push 한 번이 배포</b>, 결과를 JSON으로 커밋", ours: "[HF판] 10주차 <b>Dockerfile 템플릿 그대로</b> · [Vercel판] 10주차 '외부 서비스는 별도 화면+서버' 방식. 테스트할 때마다 <b>GitHub에 JSON 커밋</b> = 12주차 방식" },
+    cue: "<span class='k'>🎬 라이브 테스트</span> → 비밀번호 입력 → <span class='k'>패널에게 묻기</span> → 끝나면 <span class='k'>📚 테스트 기록</span>", planb: "인터넷 X → 오프라인판 '미리 돌려 둔 결과' 또는 PPT 4장 캡처" },
+  { title: "⑤ 검증 결과", end: 360,
+    script: ["11주차 한계가 ‘AI 페르소나 하나의 반응’이었죠. 그래서 <b>봉인했던 20%</b>로 채점했습니다.", "평점 오차: 패널 <b>[숫자]</b> vs 근거 없는 AI <b>[숫자]</b>.", "무엇을 말하는지(토픽)도 패널이 실제와 <b>더 가깝습니다</b>."],
+    cls: { week: "9주차 파인튜닝 평가 · 11주차 한계", prof: "9주차: 정확도 55% → 90.6%처럼 <b>숫자로 개선 확인</b> / 11주차 한계: ‘점수는 AI 페르소나 <b>하나의</b> 반응’", ours: "그 한계를 정면으로: <b>숨겨 둔 실제 리뷰 20%</b>로 채점 + <b>근거 없는 AI(대조군)</b>와 비교 — 우리 팀이 추가한 부분" },
+    cue: "<span class='k'>📏 검증</span> 탭 — 막대 2개 가리키기", planb: "PPT 4장 그래프" },
+  { title: "⑥ 회사에서 쓰는 법 · 한계", end: 405,
+    script: ["회사에서는 설문 <b>전에 약한 컨셉을 거르는</b> 용도로 씁니다.", "12주차 월간 자동화처럼, 출시 후 리뷰로 <b>매달 다시 검증</b>합니다.", "한계: 세포라 <b>영어 리뷰어</b>를 닮았다 → 한국은 올리브영·화해 리뷰로 다시."],
+    cls: { week: "12주차 월간 자동화 · Ch2 6레이어", prof: "12주차: <b>GitHub Actions가 매달</b> 세그먼트 재계산 / Ch2: 데이터→임베딩→LLM→에이전트→<b>실행·피드백</b> 루프", ours: "출시 후 실제 리뷰로 <b>월 1회 재검증·페르소나 갱신</b> = 6레이어의 피드백 루프를 우리 서비스에 적용" },
+    cue: "<span class='k'>🏢 회사에서 쓰는 법</span> 탭", planb: "PPT 5장" },
+  { title: "⑦ 마무리", end: 420,
+    script: ["정리하면, 9~13주차를 <b>실제 리뷰 → 페르소나 → 검증</b> 하나의 흐름으로 엮고, 숫자로 확인했습니다.", "감사합니다."],
+    cls: { week: "9~13주차 전체", prof: "9 방법론 · 10 배포 · 11 페르소나 · 12 세그먼트 · 13 토픽·감성", ours: "<b>다섯 주차를 하나의 흐름</b>으로 엮고, 검증 단계를 더했다" },
+    cue: "PPT 마지막 장", planb: "—" },
+];
+/* ============================================================================ */
+
+const TOTAL = SECTIONS[SECTIONS.length - 1].end;
+let t = 0, running = false, last = null, manual = null, base = 0;
+const $ = id => document.getElementById(id);
+const fmt = s => `${Math.floor(Math.abs(s) / 60)}:${String(Math.floor(Math.abs(s) % 60)).padStart(2, "0")}`;
+const idxAt = s => { const i = SECTIONS.findIndex(x => s < x.end); return i < 0 ? SECTIONS.length - 1 : i; };
+
+$("track").insertAdjacentHTML("afterbegin", SECTIONS.map((s, i) => {
+  const start = i ? SECTIONS[i - 1].end : 0;
+  return `<div class="seg" data-i="${i}" style="width:${(s.end - start) / TOTAL * 100}%">${s.title}</div>`;
+}).join(""));
+document.querySelectorAll(".seg").forEach(el => el.onclick = () => jump(+el.dataset.i));
+
+function render() {
+  const i = manual ?? idxAt(t), s = SECTIONS[i], start = i ? SECTIONS[i - 1].end : 0;
+  $("clock").textContent = (t > TOTAL ? "+" : "") + fmt(t > TOTAL ? t - TOTAL : t);
+  $("clock").className = "clock" + (t > TOTAL ? " over" : t > s.end ? " warn" : "");
+  $("needle").style.left = Math.min(100, t / TOTAL * 100) + "%";
+  document.querySelectorAll(".seg").forEach((el, j) => el.className = "seg" + (j < i ? " done" : j === i ? " cur" : ""));
+  $("title").textContent = s.title;
+  const left = s.end - t;
+  $("range").innerHTML = `${fmt(start)} – ${fmt(s.end)}<span class="left">${left >= 0 ? `이 구간 ${Math.ceil(left)}초 남음` : `⏰ ${Math.ceil(-left)}초 초과 — 다음으로`}</span>`;
+  $("script").innerHTML = s.script.map(x => `<li>${x}</li>`).join("");
+  $("cls-week").textContent = s.cls.week; $("cls-prof").innerHTML = s.cls.prof; $("cls-ours").innerHTML = s.cls.ours;
+  $("cue").innerHTML = s.cue; $("planb").innerHTML = s.planb;
+  const n = SECTIONS[i + 1];
+  $("next").innerHTML = n ? `<b>${n.title}</b><br>${n.script[0]}` : "끝";
+  $("paused").style.display = running ? "none" : "block";
+}
+function jump(i) { manual = i; base = idxAt(t); if (!running) { t = i ? SECTIONS[i - 1].end : 0; base = i; } render(); }
+function tick(now) {
+  if (running) { if (last != null) t += (now - last) / 1000; last = now; if (manual != null && idxAt(t) > Math.max(manual, base)) manual = null; render(); } else last = null;
+  requestAnimationFrame(tick);
+}
+document.addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); running = !running; render(); }
+  if (e.key === "ArrowRight") jump(Math.min(SECTIONS.length - 1, (manual ?? idxAt(t)) + 1));
+  if (e.key === "ArrowLeft") jump(Math.max(0, (manual ?? idxAt(t)) - 1));
+  if (e.key === "r" || e.key === "R") { t = 0; manual = null; running = false; render(); }
+  if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.();
+});
+render(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
