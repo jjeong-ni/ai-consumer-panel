@@ -71,7 +71,9 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
         fallbacks="default",  # 안전 필터에 걸리면 대체 모델이 이어서 답한다
         system=system,
         messages=[{"role": "user", "content": user}],
-        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
+        cache_control={"type": "ephemeral"},  # 같은 페르소나 설명 반복 → 캐시 단가
+        output_config={"effort": "low",  # 비용 절약
+                       "format": {"type": "json_schema", "schema": SCHEMA}},
     )
     if resp.stop_reason == "refusal":
         return []
