@@ -108,6 +108,17 @@ def _gh(method: str, path: str, body: dict | None = None):
         return json.loads(r.read())
 
 
+RUNS_BRANCH = "runs"  # 기록은 별도 브랜치에 쌓는다 → main 배포가 매번 다시 돌지 않음 (vercel.json git.deploymentEnabled)
+
+
+def _ensure_branch():
+    try:
+        _gh("GET", f"branches/{RUNS_BRANCH}")
+    except Exception:
+        sha = _gh("GET", "git/ref/heads/main")["object"]["sha"]
+        _gh("POST", "git/refs", {"ref": f"refs/heads/{RUNS_BRANCH}", "sha": sha})
+
+
 def storage_on() -> bool:
     return bool(os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPO"))
 
@@ -125,13 +136,14 @@ def summarize(results: dict) -> dict:
 
 
 def save_run(product: dict, results: dict, tester: str = "") -> str | None:
-    """runs/2026-12-19T13-05-12Z.json 으로 커밋. 저장소가 설정 안 됐으면 건너뜀."""
+    """runs 브랜치의 runs/2026-12-19T13-05-12Z.json 으로 커밋. 저장소가 설정 안 됐으면 건너뜀."""
     if not storage_on():
         return None
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
     record = {"time": ts, "tester": tester[:40], "product": product, "summary": summarize(results), "results": results}
     content = base64.b64encode(json.dumps(record, ensure_ascii=False, indent=1).encode()).decode()
-    _gh("PUT", f"contents/runs/{ts}.json", {"message": f"panel test: {product['product_name'][:60]}", "content": content})
+    _ensure_branch()
+    _gh("PUT", f"contents/runs/{ts}.json", {"message": f"panel test: {product['product_name'][:60]}", "content": content, "branch": RUNS_BRANCH})
     return ts
 
 
@@ -139,12 +151,18 @@ def list_runs(limit: int = 30) -> list[dict]:
     if not storage_on():
         return []
     try:
-        files = _gh("GET", "contents/runs")
+        files = _gh("GET", f"contents/runs?ref={RUNS_BRANCH}")
     except Exception:
         return []  # 아직 기록이 없으면 폴더가 없다
     files = sorted((f for f in files if f["name"].endswith(".json")), key=lambda f: f["name"], reverse=True)[:limit]
     runs = []
     for f in files:
-        rec = json.loads(base64.b64decode(_gh("GET", f"contents/{f['path']}")["content"]))
+        rec = json.loads(base64.b64decode(_gh("GET", f"contents/{f['path']}?ref={RUNS_BRANCH}")["content"]))
         runs.append({k: rec[k] for k in ("time", "tester", "product", "summary")} | {"url": f["html_url"]})
     return runs
+
+
+def passcode_ok(code: str) -> bool:
+    """공개 주소에서 아무나 API 요금을 쓰지 못하게: DEMO_PASSCODE 가 설정돼 있으면 맞아야 실행."""
+    expected = os.environ.get("DEMO_PASSCODE", "")
+    return not expected or code == expected

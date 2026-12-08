@@ -1,6 +1,13 @@
 {
   "functions": {
-    "api/*.py": { "includeFiles": "data/**", "maxDuration": 60 }
+    "api/*.py": {
+      "includeFiles": "data/**",
+      "maxDuration": 60
+    }
   },
-  "ignoreCommand": "git rev-parse -q --verify HEAD^ >/dev/null && git diff --quiet HEAD^ HEAD -- ."
+  "git": {
+    "deploymentEnabled": {
+      "runs": false
+    }
+  }
 }
