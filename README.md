@@ -42,7 +42,8 @@
 - 코드: GitHub `jjeong-ni/ai-consumer-panel` (**공개**). `main`에 push하면 Vercel이 자동 배포
 - 테스트 기록: 같은 저장소의 **`runs` 브랜치**에 쌓인다 (이 브랜치는 배포 안 함 → 기록할 때마다 재배포되지 않음)
 - Vercel: 프로젝트 `ai-consumer-panel`, Root Directory = `web`, 공통 로직은 `web/panel_core.py`
-- **12-09 확정: 최종은 Vercel판.** Hugging Face/Streamlit판은 "HF 방식으로도 구현해 보았다" 참고용 (HF Docker Space는 PRO 유료라 Streamlit Community Cloud에 올림)
+- **12-09 확정: 최종은 Vercel판.** 발표 표현(팀 카톡 12/8): "**교수님이 보여주신 HF 앱을 기반으로, 제약을 보완해 Vercel로 만든 것**" — HF 무료는 만든 사람 PC에서만 보이고 공유하려면 유료(Docker Space = PRO). Hugging Face/Streamlit판은 "HF 방식으로도 구현해 보았다" 참고용 (Streamlit Community Cloud에 올림)
+- 🎨 팀 컬러 = **민트**(12/8 카톡). 대시보드·발표자 화면 `--accent: #1b8574`(흰 글씨 대비 4.5:1) — 지민이 정확한 색코드를 주면 `web/index.html` 12번째 줄 한 줄만 바꾼다
 
 ## 디자인
 - 팀 메인 컬러: `web/index.html`의 `--accent`, `hf/src/streamlit_app.py`의 `ACCENT`, `presenter.html`의 `--accent`

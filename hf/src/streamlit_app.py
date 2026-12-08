@@ -18,11 +18,11 @@ CACHE = DATA / "demo_cache.json"
 
 SKIN = {  # 표시 이름 · 색
     "dry": ("건성", "#c0846a"),
-    "oily": ("지성", "#5b8a72"),
+    "oily": ("지성", "#b07d1e"),
     "combination": ("복합성", "#7d6ca8"),
     "normal": ("중성", "#4f7cac"),
 }
-ACCENT = "#b5543c"          # 🎨 팀 메인 컬러가 정해지면 여기 한 줄만 바꾼다
+ACCENT = "#1b8574"          # 🎨 팀 메인 컬러가 정해지면 여기 한 줄만 바꾼다
 CONTROL_COLOR = "#9a9a9a"
 
 st.set_page_config(page_title="AI 소비자 패널", page_icon="🧴", layout="wide")

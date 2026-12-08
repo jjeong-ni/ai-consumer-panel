@@ -9,10 +9,10 @@
 <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
 <style>
   :root {
-    --accent: #b5543c;            /* 🎨 팀 메인 컬러가 정해지면 이 한 줄만 바꾼다 */
+    --accent: #1b8574;            /* 🎨 팀 컬러 = 민트 (12/8 카톡 결정). 지민이 정확한 색코드 주면 이 한 줄만 바꾼다 */
     --accent-soft: color-mix(in srgb, var(--accent) 10%, white);
     --ink: #2a2522; --muted: #857d77; --line: #ebe6e1; --bg: #faf8f6; --chip: #f3efeb;
-    --dry: #c0846a; --oily: #5b8a72; --combination: #7d6ca8; --normal: #4f7cac; --sensitive: #c2607f; --control: #9a9a9a;
+    --dry: #c0846a; --oily: #b07d1e; --combination: #7d6ca8; --normal: #4f7cac; --sensitive: #c2607f; --control: #9a9a9a;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Pretendard, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
@@ -283,7 +283,7 @@ function setMode(m) {
     if (D.RK) {
       $("rk").textContent = D.RK.k;
       bars("bar-rate-val", [{ label: "세포라 이웃 별점", v: D.RK.mae_knn, c: "var(--accent)" }, { label: "평균값 찍기", v: D.RK.mae_mean, c: "#d8d2cc" }], Math.max(D.RK.mae_knn, D.RK.mae_mean) * 1.15);
-      bars("bar-rate-ko", [{ label: `인생템·재구매·강추 (${D.RK.n_pos}건)`, v: D.RK.pos, c: "var(--oily)" }, { label: `최악·환불·실망 (${D.RK.n_neg}건)`, v: D.RK.neg, c: "var(--dry)" }], 5, v => v.toFixed(2) + "점");
+      bars("bar-rate-ko", [{ label: `인생템·재구매·강추 (${D.RK.n_pos}건)`, v: D.RK.pos, c: "var(--accent)" }, { label: `최악·환불·실망 (${D.RK.n_neg}건)`, v: D.RK.neg, c: "var(--dry)" }], 5, v => v.toFixed(2) + "점");
     }
     if (D.JK) bars("bar-js-ko", D.JK.filter(r => r.skin_type !== "평균").flatMap(r => [
       { label: `${SKIN[r.skin_type]} · 패널`, v: r.persona, c: "var(--accent)" }, { label: `${SKIN[r.skin_type]} · 대조군`, v: r.control, c: "var(--control)" }]), 1);
