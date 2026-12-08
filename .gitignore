@@ -6,3 +6,4 @@ __pycache__/
 .vercel/
 results/*.csv
 !results/panel_*.csv
+raw_data/

@@ -1,0 +1,254 @@
+{
+  "0": {
+    "label": "T00 수분크림 사용감(가벼움·번들거림)",
+    "top_words": [
+      "moisturizer",
+      "oily",
+      "light",
+      "doesn",
+      "nice",
+      "greasy",
+      "smell",
+      "scent",
+      "sunscreen",
+      "does"
+    ],
+    "examples": [
+      "This product doesn’t moisturizer my skin very well.",
+      "Very good moisturizer, love it",
+      "Seems to be a good moisturizer."
+    ],
+    "share": 0.081
+  },
+  "1": {
+    "label": "T01 아이크림",
+    "top_words": [
+      "eye",
+      "cream",
+      "eye cream",
+      "area",
+      "eye area",
+      "creams",
+      "eye creams",
+      "eyes",
+      "night",
+      "moisturizing"
+    ],
+    "examples": [
+      "This is the only eye cream I will ever use!",
+      "Its the best and easiest eye cream ever...",
+      "Made me break out :( only use it as an eye cream nowadays:"
+    ],
+    "share": 0.067
+  },
+  "2": {
+    "label": "T02 립밤·립마스크",
+    "top_words": [
+      "lips",
+      "lip",
+      "balm",
+      "lip balm",
+      "mask",
+      "lip mask",
+      "chapped",
+      "lips soft",
+      "balms",
+      "best"
+    ],
+    "examples": [
+      "This is a great lip balm! Love the way it makes my lips feel!",
+      "I love! A pricey lip balm but definitely kissable lips.",
+      "It’s a big lip balm and didn’t keep my lips unchapped all day."
+    ],
+    "share": 0.041
+  },
+  "3": {
+    "label": "T03 적은 양으로 오래 씀(가성비)",
+    "top_words": [
+      "way",
+      "long",
+      "goes",
+      "long way",
+      "goes long",
+      "lasts",
+      "smooth",
+      "small",
+      "goes smooth",
+      "small goes"
+    ],
+    "examples": [
+      "Love this product!! Only use a little it goes a long way!",
+      "LOVE LOVE LOVE!!!Just a little goes a very long way!",
+      "Great product! A little goes a long way."
+    ],
+    "share": 0.051
+  },
+  "4": {
+    "label": "T04 효과 체감 여부(세럼·변화·가격)",
+    "top_words": [
+      "ve",
+      "serum",
+      "didn",
+      "products",
+      "difference",
+      "did",
+      "don",
+      "results",
+      "sample",
+      "price"
+    ],
+    "examples": [
+      "I was hesitant on trying this serum out but I heard Inkey List and specifically this serum too was really good. I thought why not, it’s under 10 $. Plus I’ve been adding more niacinamide into my skincare routine and it’s",
+      "I was unimpressed. Didn’t like texture of it. I also do not see any difference from using it. There are so many other good products out there for less money.",
+      "I’ll be honest,I did not have high expectations of this product. Its rare for me to find what I feel to be a game changing product but this definitely felt like one. Having given my skincare routine a complete overhaul s"
+    ],
+    "share": 0.214
+  },
+  "5": {
+    "label": "T05 클렌저 순함·당김",
+    "top_words": [
+      "cleanser",
+      "clean",
+      "gentle",
+      "does",
+      "oil",
+      "wash",
+      "doesn",
+      "cleansers",
+      "job",
+      "drying"
+    ],
+    "examples": [
+      "Love it! First time using a cleanser to my face and this is now my only go too.",
+      "My face feels really clean after using the cleanser",
+      "I am in love with this cleanser; my face feels so smooth after used"
+    ],
+    "share": 0.058
+  },
+  "6": {
+    "label": "T06 사용 후 부드러움·촉촉함",
+    "top_words": [
+      "feeling",
+      "soft",
+      "leaves",
+      "leaves feeling",
+      "smooth",
+      "hydrated",
+      "clean",
+      "feeling soft",
+      "left",
+      "left feeling"
+    ],
+    "examples": [
+      "Leaves my face feeling so soft and hydrated.",
+      "Love the feel of this, it leaves my face feeling so soft. I’ll never go back to anything else.",
+      "I love that I can use this everyday. It leaves my skin feeling so soft and smooth."
+    ],
+    "share": 0.086
+  },
+  "7": {
+    "label": "T07 건조·민감 피부(겨울·각질)",
+    "top_words": [
+      "dry",
+      "sensitive",
+      "winter",
+      "dry sensitive",
+      "patches",
+      "dry patches",
+      "super",
+      "super dry",
+      "normal",
+      "doesn dry"
+    ],
+    "examples": [
+      "I love this so much it makes my skin feel so great and not dry after",
+      "Love this product it’s not only great for your skin but also great to use for tattoos and dry skin",
+      "This product makes my face really dry. I believe it’s but good for dry sensitive skin."
+    ],
+    "share": 0.076
+  },
+  "8": {
+    "label": "T08 메이크업 리무버·프라이머",
+    "top_words": [
+      "makeup",
+      "wear",
+      "remove",
+      "primer",
+      "sunscreen",
+      "works",
+      "remover",
+      "makeup remover",
+      "eye makeup",
+      "removes"
+    ],
+    "examples": [
+      "this is a must have. it leaves a good feel on my skin. it’s great to use before makeup",
+      "Great makeup remover for some makeup. Sometimes I find it doesn’t take it all off.",
+      "I like this sunscreen but it’s not good under makeup. It feels too thick and a bit greasy under makeup. I will keep it to use on my neck or areas I don’t use makeup or on non makeup days."
+    ],
+    "share": 0.073
+  },
+  "9": {
+    "label": "T09 향·전반적 만족",
+    "top_words": [
+      "amazing",
+      "smells",
+      "smells amazing",
+      "absolutely",
+      "stuff",
+      "looks",
+      "stuff amazing",
+      "absolutely amazing",
+      "glow",
+      "looks amazing"
+    ],
+    "examples": [
+      "THESE ARE AMAZING just get them.",
+      "This product is amazing I love it to you race all of my make up off of my face.",
+      "Amazing product for beginners. I would definitely recommend."
+    ],
+    "share": 0.071
+  },
+  "10": {
+    "label": "T10 여드름·트러블",
+    "top_words": [
+      "acne",
+      "prone",
+      "acne prone",
+      "oily",
+      "oily acne",
+      "scars",
+      "helped",
+      "acne scars",
+      "breakouts",
+      "clear"
+    ],
+    "examples": [
+      "Great product for acne! Definitely recommend to try",
+      "Great for oily/acne prone skin. Would definitely recommend!",
+      "Too oily and not for acne prone skin!"
+    ],
+    "share": 0.074
+  },
+  "11": {
+    "label": "T11 다크서클·주름·잡티",
+    "top_words": [
+      "eyes",
+      "dark",
+      "circles",
+      "lines",
+      "dark circles",
+      "fine",
+      "fine lines",
+      "difference",
+      "noticed",
+      "puffiness"
+    ],
+    "examples": [
+      "I love this product I had baggy dark circles under my eyes until I used this product it really improved the dark circles so much.",
+      "The fine lines around my eyes look less pronounced and my dark circles seem lighter as well.",
+      "Everyone in my family has dark circles, so I’ve been searching for a product that will help with the darkness. This is not that product. It did not help with my dark circles or my fine lines around the eyes. It is gettin"
+    ],
+    "share": 0.06
+  }
+}
