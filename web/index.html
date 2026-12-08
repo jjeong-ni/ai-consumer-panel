@@ -96,7 +96,28 @@
   .mode button.on { background: var(--accent); color: #fff; }
   .konote { background: var(--accent-soft); border-radius: var(--r); padding: 14px 18px; font-size: 16px; margin-bottom: 20px; }
   input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; vertical-align: -3px; }
+  /* 사원증 카드 */
+  .badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .badge { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .badge .strap { height: 40px; background: var(--c); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; color: #fff; font-size: 14px; font-weight: 700; }
+  .badge .strap .hole { width: 44px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.55); }
+  .badge .idrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px 18px 0; align-items: center; }
+  .badge .photo { width: 96px; height: 120px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .badge .photo svg { display: block; width: 100%; height: 100%; }
+  .badge .dept { font-size: 14px; font-weight: 700; color: var(--c); }
+  .badge .name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  .badge .emp { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .badge .score { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin-top: 6px; }
+  .badge .score .stars { font-size: 14px; }
+  .badge .score b { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .badge .inner { padding: 4px 18px 18px; flex: 1; }
+  .badge .foot { border-top: 1px dashed var(--line); padding: 10px 18px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
+  .mini { display: flex; align-items: center; gap: 10px; }
+  .mini .photo { width: 44px; height: 54px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); flex: none; }
+  .mini .photo svg { display: block; width: 100%; height: 100%; }
   [hidden] { display: none !important; }
+  @media (max-width: 1100px) { .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .badges { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 900px) { .wrap { padding: 24px 20px 64px; } h1 { font-size: 30px; } .sub { font-size: 16px; } .kpis { gap: 12px; } .kpi { padding: 14px 16px; font-size: 13px; } .kpi b { font-size: 22px; } nav button { font-size: 16px; padding: 12px; } h3 { font-size: 20px; } .two, .kpis, .panelgrid, .steps6 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } form.concept { grid-template-columns: minmax(0, 1fr); } .bars .row { grid-template-columns: 120px minmax(0, 1fr) 52px; font-size: 14px; } }
 </style>
 </head>
@@ -141,7 +162,7 @@
     </div>
   </section>
 
-  <section id="panel"><h3 id="panel-title">피부 타입별 가상 소비자 — 실제 리뷰 통계로 만든 카드</h3><div class="grid" id="cards" style="grid-template-columns:repeat(4,1fr)"></div></section>
+  <section id="panel"><h3 id="panel-title">피부 타입별 가상 소비자 — 실제 리뷰 통계로 만든 카드</h3><div class="badges" id="cards"></div></section>
 
   <section id="valid">
    <div class="us-only">
@@ -206,6 +227,54 @@
 const SKIN = { dry: "건성", oily: "지성", combination: "복합성", normal: "중성", sensitive: "민감성", control: "대조군 AI" };
 const ORDER = ["dry", "oily", "combination", "normal", "sensitive", "control"];
 const color = s => `var(--${s})`;
+// ---------- 가상 패널원: 증명사진 구도의 SVG 일러스트 (AI 이미지 생성 비용 0) ----------
+const PERSONA = {
+  dry:         { name: "김수분", code: "DRY" },
+  oily:        { name: "이산뜻", code: "OIL" },
+  combination: { name: "박반반", code: "CMB" },
+  normal:      { name: "최무난", code: "NRM" },
+  sensitive:   { name: "정순한", code: "SEN" },
+  control:     { name: "근거 없는 AI", code: "CTL" },
+};
+const HEX = { dry: "#c0846a", oily: "#b07d1e", combination: "#7d6ca8", normal: "#4f7cac", sensitive: "#c2607f", control: "#9aa3a0" };
+function avatar(seg) {
+  const c = HEX[seg] || "#9aa3a0", bg = `color-mix(in srgb, ${c} 16%, white)`;
+  if (seg === "control") return `<svg viewBox="0 0 120 150" role="img" aria-label="대조군 AI 로봇"><rect width="120" height="150" fill="#eef1f0"/>
+    <rect x="22" y="118" width="76" height="40" rx="14" fill="#c3cbc8"/><rect x="54" y="100" width="12" height="20" fill="#aeb8b4"/>
+    <line x1="60" y1="22" x2="60" y2="36" stroke="#8c9793" stroke-width="3"/><circle cx="60" cy="20" r="5" fill="${c}"/>
+    <rect x="30" y="36" width="60" height="66" rx="16" fill="#d5dcd9" stroke="#aeb8b4" stroke-width="2"/>
+    <rect x="38" y="52" width="44" height="22" rx="8" fill="#56625d"/><circle cx="50" cy="63" r="4" fill="#e3f1ed"/><circle cx="70" cy="63" r="4" fill="#e3f1ed"/>
+    <rect x="48" y="84" width="24" height="4" rx="2" fill="#8c9793"/></svg>`;
+  const skin = { dry: "#f1cdb3", oily: "#e9c19d", combination: "#f3d2bc", normal: "#e6b994", sensitive: "#f6d6c6" }[seg];
+  const hair = { dry: "#3b2a22", oily: "#2a211d", combination: "#4a3326", normal: "#231c19", sensitive: "#5a3a2c" }[seg];
+  const back = {
+    dry: `<path d="M30 62 Q28 30 60 26 Q92 30 90 62 L92 128 L28 128 Z" fill="${hair}"/>`,
+    oily: `<path d="M32 60 Q30 28 60 25 Q90 28 88 60 L88 96 L32 96 Z" fill="${hair}"/>`,
+    combination: `<path d="M33 60 Q31 28 60 25 Q89 28 87 60 L86 84 L34 84 Z" fill="${hair}"/><circle cx="91" cy="40" r="11" fill="${hair}"/>`,
+    normal: ``,
+    sensitive: `<path d="M28 64 Q24 28 60 24 Q96 28 92 64 Q98 92 90 118 L30 118 Q22 92 28 64 Z" fill="${hair}"/>`,
+  }[seg];
+  const front = {
+    dry: `<path d="M36 58 Q38 32 60 31 Q84 32 84 58 Q72 44 60 44 Q46 44 36 58 Z" fill="${hair}"/>`,
+    oily: `<path d="M35 54 Q60 40 85 54 L85 48 Q60 32 35 48 Z" fill="${hair}"/>`,
+    combination: `<path d="M36 56 Q36 30 62 30 Q86 32 84 56 Q70 38 50 46 Q42 50 36 56 Z" fill="${hair}"/>`,
+    normal: `<path d="M36 54 Q34 28 60 27 Q86 28 84 54 Q80 42 72 40 Q60 44 48 40 Q40 42 36 54 Z" fill="${hair}"/>`,
+    sensitive: `<path d="M34 58 Q36 30 60 30 Q84 30 86 58 Q76 42 60 42 Q44 42 34 58 Z" fill="${hair}"/><path d="M36 46 Q60 34 84 46" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  }[seg];
+  const blush = seg === "sensitive" ? 0.55 : seg === "dry" ? 0.35 : 0.2;
+  return `<svg viewBox="0 0 120 150" role="img" aria-label="${SKIN[seg]} 가상 패널원"><rect width="120" height="150" fill="${bg}"/>
+    ${back}
+    <path d="M14 150 Q16 116 60 112 Q104 116 106 150 Z" fill="${c}"/><path d="M48 112 L60 128 L72 112 Z" fill="#fff" opacity=".9"/>
+    <rect x="52" y="92" width="16" height="22" rx="6" fill="${skin}"/>
+    <ellipse cx="60" cy="64" rx="25" ry="31" fill="${skin}"/>
+    <ellipse cx="35" cy="66" rx="4" ry="6" fill="${skin}"/><ellipse cx="85" cy="66" rx="4" ry="6" fill="${skin}"/>
+    ${front}
+    <path d="M47 57 Q51 55 55 57" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M65 57 Q69 55 73 57" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="51" cy="65" rx="2.6" ry="3.2" fill="#2b2220"/><ellipse cx="69" cy="65" rx="2.6" ry="3.2" fill="#2b2220"/>
+    <circle cx="46" cy="75" r="5" fill="#e98a8a" opacity="${blush}"/><circle cx="74" cy="75" r="5" fill="#e98a8a" opacity="${blush}"/>
+    <path d="M58 70 Q60 74 62 70" stroke="#c9967a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M53 81 Q60 86 67 81" stroke="#a5524a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+}
 const stars = x => "★".repeat(Math.round(x)) + "☆".repeat(5 - Math.round(x));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
@@ -277,18 +346,24 @@ function setMode(m) {
 
   // 패널 카드
   $("panel-title").textContent = m === "ko" ? "피부 타입별 가상 소비자 — 실제 한국어 리뷰 통계로 만든 카드" : "피부 타입별 가상 소비자 — 실제 리뷰 통계로 만든 카드";
-  $("cards").innerHTML = segsOf(P).map(seg => { const c = P[seg];
-    const head = c.avg_rating != null
-      ? `<div class="big">${c.avg_rating.toFixed(2)} <span class="stars">${stars(c.avg_rating)}</span></div>`
-      : `<div class="big" style="font-size:22px">${esc((maxLift(c) || ["-"])[0])} <span class="muted" style="font-size:15px">${(maxLift(c) || [0, 0])[1].toFixed(1)}배</span></div>`;
+  $("cards").innerHTML = segsOf(P).map(seg => { const c = P[seg], who = PERSONA[seg] || { name: seg, code: seg };
+    const lift = maxLift(c);
+    const score = c.avg_rating != null
+      ? `<div class="score"><b>${c.avg_rating.toFixed(2)}</b><span class="stars">${stars(c.avg_rating)}</span></div>`
+      : `<div class="score"><b>${esc((lift || ["-"])[0])}</b><span class="muted">${(lift || [0, 0])[1].toFixed(1)}배</span></div>`;
     const meta = m === "us"
-      ? `추천률 ${Math.round(c.recommend_rate * 100)}% · 평균가 $${Math.round(c.avg_price_usd)} · 리뷰 ${c.n_reviews.toLocaleString()}건`
-      : `${c.avg_rating != null ? "별점은 세포라 기준 추정" : "유독 많이 말하는 것"} · 리뷰 ${c.n_reviews.toLocaleString()}건`;
+      ? `추천률 ${Math.round(c.recommend_rate * 100)}% · 평균가 $${Math.round(c.avg_price_usd)}`
+      : (c.avg_rating != null ? "별점은 세포라 기준 추정" : "유독 많이 말하는 것");
     const dist = m === "ko" ? `<div class="sec">다른 피부보다 유독 많이 말함</div><div>${Object.entries(c.distinctive_aspects || c.distinctive_topics || {}).map(([t, v], i) => `<span class="chip${i === 0 ? " lead" : ""}" style="${i === 0 ? `background:${color(seg)};color:#fff` : `background:color-mix(in srgb, ${color(seg)} 14%, white)`}">${esc(t)} ${v.toFixed(1)}배</span>`).join("")}</div>` : "";
-    return `<div class="card"><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg} · ${seg}</span>${head}
-      <div class="muted">${meta}</div>${dist}
-      <div class="sec">자주 말하는 주제</div><div>${Object.entries(c.top_topics).slice(0, 4).map(([t, v]) => `<span class="chip">${esc(t)} ${Math.round(v * 100)}%</span>`).join("")}</div>
-      <div class="quote">“${esc((c.sample_reviews[0] || "").slice(0, 220))}”</div></div>`; }).join("");
+    return `<div class="badge" style="--c:${color(seg)}">
+      <div class="strap"><span>AI 소비자 패널</span><span class="hole"></span><span>가상 패널원</span></div>
+      <div class="idrow"><div class="photo">${avatar(seg)}</div>
+        <div><div class="dept">${SKIN[seg] || seg} 피부 패널</div><div class="name">${who.name}</div>
+          <div class="emp">PNL-${m === "ko" ? "KR" : "US"}-${who.code}</div>${score}<div class="muted">${meta}</div></div></div>
+      <div class="inner">${dist}
+        <div class="sec">자주 말하는 주제</div><div>${Object.entries(c.top_topics).slice(0, 4).map(([t, v]) => `<span class="chip">${esc(t)} ${Math.round(v * 100)}%</span>`).join("")}</div>
+        <div class="quote">“${esc((c.sample_reviews[0] || "").slice(0, 200))}”</div></div>
+      <div class="foot"><span>근거: 실제 리뷰 ${c.n_reviews.toLocaleString()}건</span><span>가상 인물</span></div></div>`; }).join("");
 
   // 검증 (한국판)
   if (m === "ko") {
@@ -360,7 +435,7 @@ function setMode(m) {
 function panelCard(seg, revs, i) {
   if (!revs || !revs.length) return `<div class="card">응답 없음</div>`;
   const avg = revs.reduce((a, r) => a + r.rating, 0) / revs.length, rec = revs.filter(r => r.recommend).length / revs.length;
-  return `<div class="card pop" style="animation-delay:${i * 0.12}s"><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg}</span>
+  return `<div class="card pop" style="animation-delay:${i * 0.12}s"><div class="mini"><div class="photo">${avatar(seg)}</div><div><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg}</span><div style="font-weight:700;margin-top:4px">${(PERSONA[seg] || {}).name || ""}</div></div></div>
     <div class="big">${avg.toFixed(1)} <span class="stars">${stars(avg)}</span></div><div class="muted">추천 ${Math.round(rec * 100)}% · ${revs.length}명</div>
     ${revs.map(r => `<div class="quote"><span class="stars">${stars(r.rating)}</span><br>${esc(r.review)}</div>`).join("")}</div>`;
 }
@@ -378,7 +453,7 @@ $("concept").onsubmit = async e => {
   body.with_control = f.get("with_control") === "on";
   body.market = MODE;
   const segs = [...segsOf(MODE === "ko" ? D.PK : D.P), ...(body.with_control ? ["control"] : [])];
-  $("live-out").innerHTML = segs.map(s => `<div class="card pending"><span class="tag" style="background:${color(s)}">${SKIN[s]}</span><div class="big">0.0</div><div class="muted">제품을 써 보는 중…</div></div>`).join("");
+  $("live-out").innerHTML = segs.map(s => `<div class="card pending"><div class="mini"><div class="photo">${avatar(s)}</div><div><span class="tag" style="background:${color(s)}">${SKIN[s]}</span><div style="font-weight:700;margin-top:4px">${PERSONA[s].name}</div></div></div><div class="big">0.0</div><div class="muted">제품을 써 보는 중…</div></div>`).join("");
   $("live-msg").innerHTML = ""; $("live-bars").hidden = true; $("go").disabled = true;
   try {
     const r = await fetch("api/panel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
