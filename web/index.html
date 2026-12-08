@@ -138,6 +138,7 @@
    <div class="ko-only" hidden>
     <h3>한국 리뷰에서도 피부 타입마다 '말하는 이유'가 다르다 — 패널에 넣은 근거</h3>
     <div class="card"><div class="muted">피부 타입별로 유독 많이 말하는 속성 (전체 리뷰 대비 배수 · 1배 = 평균, 15건 이상만)</div><div class="bars" id="bar-lift"></div></div>
+    <div class="card" style="margin-top:14px" id="ko-rate-card"><div class="muted">별점 — 한국 데이터엔 별점이 없어서 <b>"비슷한 리뷰를 쓴 세포라 사람은 몇 점 줬나"</b>로 추정 (다국어 임베딩, 이웃 <span id="rk"></span>개)</div><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><div class="muted">① 세포라 안에서 맞혀 보기 — 평점 오차 MAE (짧을수록 좋음)</div><div class="bars" id="bar-rate-val"></div></div><div><div class="muted">② 한국 리뷰 — 표현별 추정 별점</div><div class="bars" id="bar-rate-ko"></div></div></div></div>
     <div class="card" style="margin-top:14px" id="ko-js-card"><div class="muted">패널 검증 — 토픽 분포 거리 (Jensen-Shannon, 0 = 실제와 같음)</div><div class="bars" id="bar-js-ko"></div></div>
     <div class="note">한국 공개 데이터에는 별점이 없어서, 평점 오차 대신 <b>무엇을 말하는가(토픽 거리)</b>와 <b>말투 유사도</b>로 검증합니다 (03_가상패널_검증_한국).</div>
    </div>
@@ -253,7 +254,7 @@ function setMode(m) {
     const best = Object.values(P).map(c => [c.segment_ko, ...(maxLift(c) || ["-", 0])]).sort((a, b) => b[2] - a[2])[0];
     $("kpis").innerHTML = [
       ["한국어 화장품 리뷰 (공개 데이터)", "45,050건"], ["피부 타입이 드러난 학습 리뷰", n.toLocaleString() + "건"],
-      ["가상 패널", Object.keys(P).length + "개 피부 타입"], ["가장 큰 차이", `${best[0]} · ${best[1]} ${best[2].toFixed(1)}배`],
+      ["별점 (세포라 기준 추정)", (() => { const r = Object.values(P).map(c => c.avg_rating).filter(x => x != null); return r.length ? `${Math.min(...r).toFixed(2)} ~ ${Math.max(...r).toFixed(2)}` : "-"; })()], ["가장 큰 차이", `${best[0]} · ${best[1]} ${best[2].toFixed(1)}배`],
     ].map(([t, v]) => `<div class="kpi">${t}<b>${v}</b></div>`).join("");
   }
 
@@ -265,7 +266,7 @@ function setMode(m) {
       : `<div class="big" style="font-size:22px">${esc((maxLift(c) || ["-"])[0])} <span class="muted" style="font-size:15px">${(maxLift(c) || [0, 0])[1].toFixed(1)}배</span></div>`;
     const meta = m === "us"
       ? `추천률 ${Math.round(c.recommend_rate * 100)}% · 평균가 $${Math.round(c.avg_price_usd)} · 리뷰 ${c.n_reviews.toLocaleString()}건`
-      : `유독 많이 말하는 것 · 리뷰 ${c.n_reviews.toLocaleString()}건`;
+      : `${c.avg_rating != null ? "별점은 세포라 기준 추정" : "유독 많이 말하는 것"} · 리뷰 ${c.n_reviews.toLocaleString()}건`;
     const dist = m === "ko" ? `<div style="margin-top:6px">${Object.entries(c.distinctive_aspects || c.distinctive_topics || {}).map(([t, v]) => `<span class="chip" style="background:color-mix(in srgb, ${color(seg)} 16%, white)">${esc(t)} ${v.toFixed(1)}배</span>`).join("")}</div>` : "";
     return `<div class="card"><span class="tag" style="background:${color(seg)}">${SKIN[seg] || seg} · ${seg}</span>${head}
       <div class="muted">${meta}</div>${dist}
@@ -278,6 +279,12 @@ function setMode(m) {
       .map(([t, v]) => ({ label: `${SKIN[s]} · ${t}`, v, c: color(s) })));
     bars("bar-lift", rows, Math.max(...rows.map(r => r.v)) * 1.1, v => v.toFixed(1) + "배");
     $("ko-js-card").hidden = !D.JK;
+    $("ko-rate-card").hidden = !D.RK;
+    if (D.RK) {
+      $("rk").textContent = D.RK.k;
+      bars("bar-rate-val", [{ label: "세포라 이웃 별점", v: D.RK.mae_knn, c: "var(--accent)" }, { label: "평균값 찍기", v: D.RK.mae_mean, c: "#d8d2cc" }], Math.max(D.RK.mae_knn, D.RK.mae_mean) * 1.15);
+      bars("bar-rate-ko", [{ label: `인생템·재구매·강추 (${D.RK.n_pos}건)`, v: D.RK.pos, c: "var(--oily)" }, { label: `최악·환불·실망 (${D.RK.n_neg}건)`, v: D.RK.neg, c: "var(--dry)" }], 5, v => v.toFixed(2) + "점");
+    }
     if (D.JK) bars("bar-js-ko", D.JK.filter(r => r.skin_type !== "평균").flatMap(r => [
       { label: `${SKIN[r.skin_type]} · 패널`, v: r.persona, c: "var(--accent)" }, { label: `${SKIN[r.skin_type]} · 대조군`, v: r.control, c: "var(--control)" }]), 1);
   }
@@ -289,8 +296,8 @@ function setMode(m) {
   const demo = await get("data/demo_results.json");
   if (demo && demo.length) $("live-msg").insertAdjacentHTML("afterend", `<div class="note">📦 인터넷이 안 되면: ${demo.map((d, i) => `<button class="flow" onclick="showDemo(${i})">${esc(d.product.product_name.slice(0, 30))}</button>`).join(" ")}</div>`);
   window.showDemo = i => renderResult(demo[i], "미리 돌려 둔 결과");
-  const [P, S, J, E, STEPS, PK, JK] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "code_steps", "personas_ko", "panel_topic_js_ko"].map(n => get(`data/${n}.json`)));
-  Object.assign(D, { P, S, J, E, PK, JK });
+  const [P, S, J, E, STEPS, PK, JK, RK] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "code_steps", "personas_ko", "panel_topic_js_ko", "rating_check_ko"].map(n => get(`data/${n}.json`)));
+  Object.assign(D, { P, S, J, E, PK, JK, RK });
   if (!PK) { $("mode").hidden = true; MODE = "us"; }
 
   // 작동 원리

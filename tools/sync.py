@@ -75,6 +75,8 @@ def sync_korea():
     KO = ROOT / "results_ko"
     if (KO / "personas_ko.json").exists():
         shutil.copy(KO / "personas_ko.json", WEB / "personas_ko.json")
+    if (KO / "rating_check_ko.json").exists():
+        shutil.copy(KO / "rating_check_ko.json", WEB / "rating_check_ko.json")
     for f in (KO / "panel_topic_js_ko.csv", ROOT / "panel_topic_js_ko.csv"):
         if f.exists():
             with open(f, encoding="utf-8-sig") as fh:

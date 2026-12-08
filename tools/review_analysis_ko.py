@@ -73,6 +73,10 @@ def pick(g, n=3):
     return g.sample(min(n, len(g)), random_state=SEED).review_text.tolist()
 
 
+# 세포라 기준 추정 별점(tools/rating_from_sephora.py)이 있으면 카드에 넣는다
+RE = f"{OUT}/rating_est_ko.csv"
+rest = pd.read_csv(RE).set_index("review_id") if os.path.exists(RE) else None
+
 personas = {}
 for s, g in tr.groupby("skin_type"):
     top = share.loc[s].sort_values(ascending=False).head(5)
@@ -84,6 +88,12 @@ for s, g in tr.groupby("skin_type"):
         "distinctive_topics": {k: float(v) for k, v in dist.items()},
         "sample_reviews": pick(g),
     }
+    if rest is not None and g.rating.isna().all():
+        r = rest.reindex(g.review_id).dropna(subset=["rating_est"])
+        if len(r):
+            personas[s]["avg_rating"] = round(float(r.rating_est.mean()), 2)
+            personas[s]["rating_dist"] = {str(k): round(float(r[f"p{k}"].mean()), 2) for k in range(1, 6)}
+            personas[s]["rating_source"] = "세포라 유사 리뷰 20개의 별점 평균(추정)"
 json.dump(personas, open(f"{OUT}/personas_ko.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 df.drop(columns=["aspect_list"]).to_csv(f"{OUT}/korea_reviews_split.csv", index=False, encoding="utf-8-sig")
 

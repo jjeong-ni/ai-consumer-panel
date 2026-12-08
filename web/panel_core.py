@@ -73,7 +73,8 @@ def persona_system_ko(card: dict) -> str:
     if card.get("sentiment"):
         lines.append(f"- 감성 비율: {card['sentiment']}")
     if card.get("avg_rating"):
-        lines.append(f"- 평균 별점: {card['avg_rating']}")
+        src = " (비슷한 리뷰를 쓴 세포라 소비자의 별점으로 추정)" if "추정" in card.get("rating_source", "") else ""
+        lines.append(f"- 평균 별점{src}: {card['avg_rating']} / 5, 별점 분포: {card.get('rating_dist', '-')}")
     lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in card["sample_reviews"]],
               "이 사람들처럼 같은 관심사·같은 말투(구어체, 짧은 문장)로 쓰세요. 패널끼리 의견이 달라도 됩니다."]
     return "\n".join(lines)

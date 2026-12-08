@@ -71,7 +71,7 @@ nb01 = [
 |---|---|---|
 | 데이터 | 세포라 스킨케어 리뷰 80만 건 (CC BY 4.0) | 한국 화장품 리뷰 4.5만 건 (HF `je1lee/aspect_with_reason_cosmetics_v0.1`) **또는 우리가 모은 CSV** |
 | 피부 타입 | 리뷰어가 고른 칸 | **리뷰 본문에서 찾기**("건성인데", "수부지라"…) — 직접 밝힌 리뷰만 잡힘(약 8%) |
-| 별점 | 있음 → 감성 정답 | **없음** → 감성은 LLM으로, 품질은 *재실행 일치율*·사람 검토로 (CSV에 별점이 있으면 자동으로 별점 비교) |
+| 별점 | 있음 → 감성 정답 | **없음** → **세포라 기준 추정**(비슷한 세포라 리뷰 20개의 별점, §4-1) · 감성은 LLM으로, 품질은 *재실행 일치율*·사람 검토로 (CSV에 별점이 있으면 자동으로 별점 비교) |
 | 토픽 | BERTopic(영어 MiniLM) | BERTopic(**다국어 MiniLM**) + 데이터에 붙은 **속성 라벨**(효과·보습·자극…)과 비교 |
 | 라벨링 | Claude, 한국어 이름 | 같음 |
 
@@ -179,6 +179,42 @@ PIPELINE_SEC = time.time() - t0
 info = topic_model.get_topic_info()
 print(f"토픽 {len(info) - 1}개 · 아웃라이어 {(df.topic_id == -1).mean():.1%} · {PIPELINE_SEC:.0f}초")
 info.head(25)
+'''),
+    M("""
+## 4-1. ⭐ 세포라 기준 별점 — "비슷한 리뷰를 쓴 세포라 사람은 별점을 몇 점 줬나" (API 비용 0)
+- 한국 데이터엔 별점이 없다 → 위 다국어 임베딩은 **같은 뜻이면 언어가 달라도 가깝게** 놓이도록 학습된 모델
+- 한국 리뷰마다 가장 비슷한 세포라 리뷰 20개를 찾아 그 별점 평균 = `rating_est`, 이웃 별점 비율 = 별점 분포
+- 검증 ① 세포라 안에서 별점을 가리고 같은 방법 → MAE (평균값 찍기와 비교) · ② 한국 리뷰 '인생템·재구매' vs '최악·환불' 점수 차
+- ⚠️ 이웃 평균이라 1·5점이 가운데로 당겨진다 → 피부 타입끼리 *비교*용 (실제 별점이 생기면 그걸 쓴다)
+"""),
+    C('''
+K_NN, N_SEP, N_VAL = 20, 20000, 2000
+POS_RE = r"인생템|재구매|강추|대만족|최고예요|최고에요|정착"
+NEG_RE = r"최악|환불|실망|비추|별로예요|별로에요|버렸|안 맞아|트러블이 났|뒤집"
+sep = pd.concat([pd.read_csv(hf_hub_download("eyachawechi/my-sephora-data", f, repo_type="dataset"), usecols=["rating", "review_text"])
+                 for f in ["reviews_0-250.csv", "reviews_250-500.csv"]]).dropna()
+sep = sep[sep.review_text.str.len().between(30, 600)].drop_duplicates("review_text").sample(N_SEP + N_VAL, random_state=SEED).reset_index(drop=True)
+Es = emb_model.encode(sep.review_text.tolist(), batch_size=256, normalize_embeddings=True, show_progress_bar=True)
+Rb = sep.rating.values[N_VAL:].astype(int)
+
+def knn_rating(Q, B, ratings, k=K_NN):
+    est, dist = [], []
+    for i in range(0, len(Q), 1000):
+        S = Q[i:i + 1000] @ B.T
+        r = ratings[np.argpartition(-S, k, axis=1)[:, :k]]
+        est.append(r.mean(1)); dist.append(np.stack([(r == s).mean(1) for s in range(1, 6)], 1))
+    return np.concatenate(est), np.concatenate(dist)
+
+pv, _ = knn_rating(Es[:N_VAL], Es[N_VAL:], Rb)
+true = sep.rating.values[:N_VAL]
+RATE_MAE, RATE_BASE = np.abs(pv - true).mean(), np.abs(Rb.mean() - true).mean()
+df["rating_est"], RD = knn_rating(E, Es[N_VAL:], Rb)
+for s in range(5): df[f"p{s + 1}"] = RD[:, s]
+pos = df.review_text.str.contains(POS_RE) & ~df.review_text.str.contains(NEG_RE)
+neg = df.review_text.str.contains(NEG_RE) & ~df.review_text.str.contains(POS_RE)
+RATE_GAP = df[pos].rating_est.mean() - df[neg].rating_est.mean()
+print(f"① 세포라 검증 MAE {RATE_MAE:.2f} (평균값 찍기 {RATE_BASE:.2f}) · ② 한국: 긍정 표현 {df[pos].rating_est.mean():.2f} vs 부정 표현 {df[neg].rating_est.mean():.2f}")
+df[df.skin_type.isin(SKINS)].groupby(df.skin_type.map(SKIN_KO)).rating_est.describe().round(2)
 '''),
     M("## 5. 토픽 이름 — LLM 라벨링 + 코드 검증 + 3회 재시도 + 키워드 폴백 (13주차 방식)"),
     C(COMMON_KEY + '''
@@ -294,7 +330,9 @@ PERSONAS = {}
 for sk, g in tr.groupby("skin_type"):
     PERSONAS[sk] = {
         "segment": sk, "segment_ko": SKIN_KO[sk], "n_reviews": int(len(g)),
-        "avg_rating": round(float(g.rating.mean()), 2) if HAS_RATING else None,
+        "avg_rating": round(float(g.rating.mean() if HAS_RATING else g.rating_est.mean()), 2),
+        "rating_dist": {str(s): round(float(g[f"p{s}"].mean()), 2) for s in range(1, 6)},
+        "rating_source": "실제 별점" if HAS_RATING else f"세포라 유사 리뷰 {K_NN}개의 별점 평균(추정)",
         "sentiment": {k: round(float(v), 2) for k, v in g.sentiment.value_counts(normalize=True).items()},
         "top_topics": {k: round(float(v), 2) for k, v in g[g.topic_id >= 0].topic_label.value_counts(normalize=True).head(5).items()},
         "distinctive_topics": {k: round(float(v), 2) for k, v in lift.loc[sk].sort_values(ascending=False).head(3).items()},
@@ -313,6 +351,8 @@ mark = lambda ok: "PASS" if ok else "FAIL"
 rows = [
     ("감성 형식 실패율(코드 검증)", "<= 5%", f"{FORMAT_FAIL:.1%}", mark(FORMAT_FAIL <= 0.05)),
     ("감성 재실행 일치율", ">= 90%", f"{AGREE:.1%}", mark(AGREE >= 0.90)),
+    ("세포라 기준 별점 추정 MAE(세포라 검증)", f"< {RATE_BASE:.2f}", f"{RATE_MAE:.2f}", mark(RATE_MAE < RATE_BASE)),
+    ("추정 별점: 긍정 표현 − 부정 표현", "> 0.3점", f"{RATE_GAP:.2f}", mark(RATE_GAP > 0.3)),
     ("별점 대비 감성 정확도", ">= 70%", f"{ACC:.1%}" if HAS_RATING else "별점 없음", mark(ACC >= 0.70) if HAS_RATING else "N/A"),
     ("토픽 수", f"5~{MAX_TOPICS}", str(n_topics), mark(5 <= n_topics <= MAX_TOPICS)),
     ("최대 토픽 비중", "<= 40%", f"{top_share:.1%}", mark(top_share <= 0.40)),
@@ -328,7 +368,7 @@ print("=" * 78)
 '''),
     M("## 10. 저장 → 노트북 03 한국판의 입력"),
     C('''
-keep = [c for c in ["review_text", "skin_type", "aspects", "rating", "product_name", "brand_name", "price_krw",
+keep = [c for c in ["review_text", "skin_type", "aspects", "rating", "rating_est", "product_name", "brand_name", "price_krw",
                     "split", "topic_id", "topic_label", "sentiment"] if c in df]
 df[keep].to_csv("reviews_labeled_ko.csv", index=False, encoding="utf-8-sig")
 json.dump(PERSONAS, open("personas_ko.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -406,7 +446,9 @@ def persona_system(card):
     dist = card.get("distinctive_aspects") or card.get("distinctive_topics")
     if dist: lines.append(f"- 다른 피부 타입보다 유독 많이 말하는 것(배수): {dist}")
     if card.get("sentiment"): lines.append(f"- 감성 비율: {card['sentiment']}")
-    if card.get("avg_rating"): lines.append(f"- 평균 별점: {card['avg_rating']}")
+    if card.get("avg_rating"):
+        src = " (비슷한 리뷰를 쓴 세포라 소비자의 별점으로 추정)" if "추정" in card.get("rating_source", "") else ""
+        lines.append(f"- 평균 별점{src}: {card['avg_rating']} / 5, 별점 분포: {card.get('rating_dist', '-')}")
     lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in card["sample_reviews"]],
               "이 사람들처럼 같은 관심사·같은 말투(구어체, 짧은 문장)로 쓰세요. 패널끼리 의견이 달라도 됩니다."]
     return "\\n".join(lines)
