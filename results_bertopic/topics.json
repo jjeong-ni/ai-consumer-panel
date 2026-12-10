@@ -1,0 +1,342 @@
+{
+ "0": {
+  "label": "클렌저 세정력과 사용감",
+  "description": "고객들은 클렌저가 메이크업을 얼마나 잘 지우는지, 이중 세안할 때 어떻게 쓰는지, 세안 후 피부가 촉촉한지 건조한지에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "cleanser",
+   "makeup",
+   "clean",
+   "wash",
+   "cleansing",
+   "dry",
+   "gentle",
+   "remove",
+   "cleanse",
+   "feeling"
+  ]
+ },
+ "1": {
+  "label": "지성·여드름 피부 개선 효과",
+  "description": "지성이고 여드름이 잘 나는 피부를 가진 고객들이 몇 주에서 몇 달간 꾸준히 사용한 뒤 트러블, 모공, 여드름 흉터가 얼마나 달라졌는지와 자극이나 트러블이 없었는지를 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "acne",
+   "oil",
+   "ve",
+   "breakouts",
+   "night",
+   "pores",
+   "week",
+   "pimples",
+   "difference",
+   "little"
+  ]
+ },
+ "2": {
+  "label": "건조한 입술 보습 립밤",
+  "description": "고객들은 겨울철 건조하고 갈라지는 입술에 립밤이 겉돌지 않고 잘 흡수되며 입술을 부드럽고 촉촉하게 유지해 준다고 평가합니다.",
+  "source": "llm",
+  "keywords": [
+   "lips",
+   "lip",
+   "balm",
+   "lip balm",
+   "mask",
+   "chapped",
+   "dry",
+   "balms",
+   "dry lips",
+   "soft"
+  ]
+ },
+ "3": {
+  "label": "아이크림 다크서클·붓기 개선",
+  "description": "고객들은 아이크림을 써서 눈가의 다크서클과 붓기, 건조함이 나아진 효과를 주로 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "eye",
+   "eyes",
+   "eye cream",
+   "cream",
+   "circles",
+   "dark circles",
+   "dark",
+   "area",
+   "puffiness",
+   "eye area"
+  ]
+ },
+ "4": {
+  "label": "세럼 사용감과 효과",
+  "description": "고객들은 세럼의 질감, 흡수력, 끈적임 같은 사용감과 사용 후 피부 변화나 효과에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "serum",
+   "serums",
+   "ve",
+   "night",
+   "texture",
+   "difference",
+   "results",
+   "lines",
+   "noticed",
+   "bottle"
+  ]
+ },
+ "5": {
+  "label": "가볍고 끈적임 없는 보습력",
+  "description": "고객들은 지성·건성·복합성 피부 모두에서 기름지거나 무겁지 않고 가볍게 촉촉함을 주는 보습감을 높이 평가합니다.",
+  "source": "llm",
+  "keywords": [
+   "moisturizer",
+   "oily",
+   "dry",
+   "greasy",
+   "light",
+   "moisturizers",
+   "moisturizing",
+   "doesn",
+   "day",
+   "feeling"
+  ]
+ },
+ "6": {
+  "label": "선크림 백탁 현상",
+  "description": "고객들은 선크림의 백탁 여부와 함께 발림성, 메이크업이나 다른 스킨케어와의 궁합, 밀림 현상에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "sunscreen",
+   "white",
+   "cast",
+   "spf",
+   "white cast",
+   "sunscreens",
+   "makeup",
+   "doesn",
+   "sun",
+   "glow"
+  ]
+ },
+ "7": {
+  "label": "제품 향과 냄새 호불호",
+  "description": "고객들이 스킨케어 제품의 향에 대해 좋다는 평가와 싫다는 평가를 함께 남기며, 향의 강도와 호불호를 주로 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "smell",
+   "smells",
+   "scent",
+   "nice",
+   "amazing",
+   "fragrance",
+   "strong",
+   "light",
+   "moisturizer",
+   "don"
+  ]
+ },
+ "8": {
+  "label": "샘플 사용 후기 및 정품 구매",
+  "description": "고객들은 샘플이나 미니 사이즈를 먼저 써 본 경험을 이야기하며, 마음에 들어 정품을 산 사례와 샘플과 정품의 제형·향 차이, 향 때문에 맞지 않았던 경험을 함께 언급합니다.",
+  "source": "llm",
+  "keywords": [
+   "size",
+   "sample",
+   "got",
+   "received",
+   "sephora",
+   "mini",
+   "received sample",
+   "got sample",
+   "bought",
+   "buy"
+  ]
+ },
+ "9": {
+  "label": "나이트크림 보습감과 사용감",
+  "description": "고객들은 크림을 밤이나 낮에 쓸 때 보습력이 어떤지, 무겁거나 끈적이지 않은지, 건성·지성 피부에 맞는지 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "cream",
+   "night",
+   "night cream",
+   "dry",
+   "moisturizer",
+   "oily",
+   "heavy",
+   "hydrated",
+   "feeling",
+   "creams"
+  ]
+ },
+ "10": {
+  "label": "토너용 화장솜 사용감",
+  "description": "고객들은 토너를 바를 때 쓰는 화장솜이 얼마나 부드러운지, 제품을 낭비 없이 잘 흡수하고 얼굴에 잘 전달하는지에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "toner",
+   "cotton",
+   "pads",
+   "toners",
+   "cotton pads",
+   "pad",
+   "ve",
+   "soft",
+   "don",
+   "spots"
+  ]
+ },
+ "11": {
+  "label": "각질 제거 효과와 순한 사용감",
+  "description": "고객들은 물리적·화학적 각질 제거 효과와 피부를 매끄럽게 하는 정도, 민감한 피부에도 자극 없이 순하게 쓸 수 있는지를 주로 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "exfoliator",
+   "exfoliating",
+   "scrub",
+   "exfoliant",
+   "gentle",
+   "exfoliate",
+   "exfoliation",
+   "smooth",
+   "sensitive",
+   "week"
+  ]
+ },
+ "12": {
+  "label": "효과 미미 및 가격 대비 실망",
+  "description": "좋은 후기와 입소문을 믿고 샀지만 피부에 눈에 띄는 변화가 없어 가격에 비해 돈이 아깝다는 실망감을 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "difference",
+   "price",
+   "works",
+   "hype",
+   "results",
+   "money",
+   "worth",
+   "amazing",
+   "didn",
+   "work"
+  ]
+ },
+ "13": {
+  "label": "마스크 자극과 민감성 피부",
+  "description": "고객들은 페이스 마스크를 사용할 때 민감한 피부에서 따가움, 붉어짐, 화끈거림 같은 자극이 있었는지와 모공 정화 효과에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "mask",
+   "masks",
+   "pores",
+   "ve",
+   "acne",
+   "week",
+   "time",
+   "amazing",
+   "dry",
+   "little"
+  ]
+ },
+ "14": {
+  "label": "메이크업 프라이머 사용감",
+  "description": "고객들은 프라이머가 피부를 매끄럽게 정돈해 파운데이션이 잘 발리게 하는지, 향과 은은한 광채, 보습감 및 보습제 대용 활용에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "primer",
+   "foundation",
+   "makeup",
+   "moisturizer",
+   "base",
+   "look",
+   "primers",
+   "makes",
+   "wear",
+   "day"
+  ]
+ },
+ "15": {
+  "label": "민감성 피부 자극 반응",
+  "description": "민감한 피부에 사용했을 때 따가움, 화끈거림, 붉어짐 같은 자극이 있었는지와 추천 여부를 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "sensitive",
+   "dry",
+   "red",
+   "recommend",
+   "didn",
+   "don",
+   "tingle",
+   "burning",
+   "time",
+   "ve"
+  ]
+ },
+ "16": {
+  "label": "촉촉한 광채 피부 효과",
+  "description": "고객들은 제품 사용 후 피부가 촉촉하고 윤기 있게 빛나는 듀이한 광채 효과와 매끄러운 사용감을 높이 평가합니다.",
+  "source": "llm",
+  "keywords": [
+   "glow",
+   "glowy",
+   "recipe",
+   "glow recipe",
+   "gives",
+   "glowing",
+   "look",
+   "makeup",
+   "dewy",
+   "moisturizer"
+  ]
+ },
+ "17": {
+  "label": "레티놀 나이트 오일 적응법",
+  "description": "고객들은 강한 레티놀 성분의 나이트 오일을 쓸 때 주 몇 회부터 시작해 점차 사용 빈도를 늘리는 적응 방법과 피부 타입별 사용 경험 및 팁을 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "retinol",
+   "genes",
+   "luna",
+   "oil",
+   "night",
+   "ve",
+   "sunday",
+   "riley",
+   "sunday riley",
+   "week"
+  ]
+ },
+ "18": {
+  "label": "셀프태닝 자연스러운 발색",
+  "description": "고객들은 셀프 태너가 주황빛 없이 자연스럽고 고르게 발색되어 건강한 태닝 피부를 연출해 주는지에 대해 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "tan",
+   "self",
+   "tanner",
+   "color",
+   "tanning",
+   "drops",
+   "orange",
+   "self tanner",
+   "spray",
+   "body"
+  ]
+ },
+ "19": {
+  "label": "뛰어난 보습력",
+  "description": "고객들은 제품이 매우 촉촉하고 보습력이 뛰어나며, 무겁지 않은 사용감으로 건조한 피부를 수분감 있게 채워준다고 이야기합니다.",
+  "source": "llm",
+  "keywords": [
+   "hydrating",
+   "hydrated",
+   "hydration",
+   "super",
+   "dry",
+   "super hydrating",
+   "hydrates",
+   "nice",
+   "day",
+   "moisturizer"
+  ]
+ }
+}
