@@ -13,3 +13,5 @@ results_ko/*.csv
 # 제출 문서(학번·성명이 들어감)는 공개 저장소에 올리지 않는다
 제출/
 results_run.log
+results_bertopic/*.pkl
+results_bertopic/sentiment_cache.json

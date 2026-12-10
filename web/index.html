@@ -95,7 +95,8 @@
   .hero { font: 800 60px/1 var(--disp); letter-spacing: -.05em; margin-top: auto; font-variant-numeric: tabular-nums; } .hero small { font-size: 20px; line-height: 1.2; letter-spacing: -.01em; display: block; margin-bottom: 4px; }
   .bl { display: grid; gap: 4px; margin-top: 12px; } .bl div { position: relative; isolation: isolate; display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px; font-size: 15px; font-weight: 700; } .bl div::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: rgba(255,255,255,.62); border-radius: 6px; z-index: -1; animation: grow .9s var(--out) backwards .7s; } @keyframes grow { from { width: 0; } }
   .face footer { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; align-items: center; } .face footer button { border: 0; background: var(--ink); color: #fff; border-radius: 99px; min-height: 36px; padding: 0 14px; font-weight: 700; }
-  .face.b blockquote { margin: 0; padding: 12px 0; border-top: 2px solid #d5e9e2; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; flex: none; } .face.b h3 { font-size: 22px; margin-bottom: 12px; } .face.b footer { margin-top: auto; }
+  .face.b blockquote { margin: 0 0 10px; padding: 8px 0 0; border-top: 2px solid #d5e9e2; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; flex: none; } @media (max-height: 780px), (max-width: 700px) { .face.b blockquote { -webkit-line-clamp: 2; } } .face.b { overflow-y: auto; padding-top: 42px; } .face.b h3 { font-size: 20px; margin-bottom: 8px; } .face.b h3 em { font: 700 14px/1 var(--body, inherit); font-style: normal; background: var(--c); border-radius: 99px; padding: 5px 10px; margin-left: 6px; vertical-align: 3px; white-space: nowrap; } .face.b footer { margin-top: auto; padding-top: 10px; }
+  .hyp { margin: 0 0 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; font-size: 17px; line-height: 1.35; } .hyp dt { font-weight: 800; } .hyp dd { margin: 0; word-break: keep-all; }
 
   /* 3 라이브 무대 */
   #live.on { display: flex; flex-direction: column; padding-bottom: 12px; background: radial-gradient(70% 46% at 50% 100%, #1c5a4c 0, transparent 100%); }
@@ -323,15 +324,15 @@ function setMode(m) {
   if (TAB === "home") homeCount();
   idle();
 
-  // 사원증: 누르면 뒤집혀서 실제 리뷰가 나온다
+  // 사원증: 누르면 뒤집혀서 고민(팀의 가정)과 실제 리뷰가 나온다
   $("cards").innerHTML = segs.map((s, i) => { const c = P[s], lift = Object.entries(liftOf(c)).sort((a, b) => b[1] - a[1]), ko = m === "ko" && lift.length;
-    const list = ko ? lift.slice(1) : Object.entries(c.top_topics).slice(0, 3), mx = ko ? lift[0][1] : Math.max(...list.map(x => x[1]));
+    const h = D.H?.[m]?.[s], list = ko ? lift.slice(1) : Object.entries(c.top_topics).slice(0, 3), mx = ko ? lift[0][1] : Math.max(...list.map(x => x[1]));
     return `<article class="badge" style="--c:${color(s)};--i:${i}"><div class="flip">
       <div class="face"><div class="pic">${ch(s)}</div><div class="row"><h2>${NAME[s]}</h2><span>${SKIN[s]}</span></div>
         <div class="hero">${ko ? `<small>유독 많이 말한다, ${esc(lift[0][0])}</small>${lift[0][1].toFixed(1)}배` : `<small>실제 리뷰 평균 별점</small>${c.avg_rating.toFixed(2)}`}</div>
         <div class="bl">${list.map(([t, v]) => `<div style="--w:${v / mx * 100}%"><span>${topic(t)}</span><span>${ko ? v.toFixed(1) + "배" : Math.round(v * 100) + "%"}</span></div>`).join("")}</div>
-        <footer><span>리뷰 ${c.n_reviews.toLocaleString()}건 · 가상 인물</span><button>리뷰 보기</button></footer></div>
-      <div class="face b" inert><h3>${NAME[s]}의 근거가 된 실제 리뷰</h3>${c.sample_reviews.map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${m === "ko" ? `별점 ${c.avg_rating} (세포라 기준 추정)` : `추천률 ${Math.round(c.recommend_rate * 100)}%`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
+        <footer><span>리뷰 ${c.n_reviews.toLocaleString()}건 · 가상 인물</span><button>${h ? "고민·리뷰" : "리뷰 보기"}</button></footer></div>
+      <div class="face b" inert>${h ? `<h3>${NAME[s]}의 고민 <em>팀의 가정</em></h3><dl class="hyp"><dt>Pain</dt><dd>${h.pain}</dd><dt>Needs</dt><dd>${h.needs}</dd><dt>Wants</dt><dd>${h.wants}</dd><dt>톤</dt><dd>${h.tone}</dd></dl>` : ""}<h3>근거가 된 실제 리뷰</h3>${c.sample_reviews.map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${m === "ko" ? `별점 ${c.avg_rating} (세포라 기준 추정)` : `추천률 ${Math.round(c.recommend_rate * 100)}%`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
 
   if (m === "ko") {
     const rows = segs.flatMap(s => Object.entries(liftOf(P[s])).slice(0, 2).map(([t, v]) => ({ l: `${SKIN[s]} ${topic(t)}`, v, c: color(s) }))).sort((a, b) => b.v - a.v).slice(0, 6);
@@ -399,8 +400,8 @@ async function loadRuns() {
 // ---------- 시작 ----------
 (async () => {
   const start = location.hash.slice(1);
-  const [P, S, J, E, V, STEPS, PK, RK, demo] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "rating_check_ko", "demo_results"].map(n => get(`data/${n}.json`)));
-  D = { P, PK, RK, demo: demo || [], mock: OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false) };
+  const [P, S, J, E, V, STEPS, PK, RK, demo, H] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "rating_check_ko", "demo_results", "persona_assumptions"].map(n => get(`data/${n}.json`)));
+  D = { P, PK, RK, H, demo: demo || [], mock: OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false) };
   if (!PK) $("mode").hidden = true;
 
   // 작동 원리
