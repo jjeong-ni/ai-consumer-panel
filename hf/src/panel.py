@@ -21,6 +21,9 @@ HERE = Path(__file__).resolve().parent
 # Vercel: web/data/ · Hugging Face: src/data/ · 로컬 확인: 환경변수 PANEL_DATA
 DATA = Path(os.environ.get("PANEL_DATA") or next(p for p in (HERE / "data", HERE.parent / "data") if p.exists()))
 PERSONAS = json.loads((DATA / "personas.json").read_text(encoding="utf-8"))
+# 한국판(원화) 페르소나: results_ko/personas_ko.json 을 복사해 둔 것. 없으면 한국 모드는 꺼진다
+_KO = DATA / "personas_ko.json"
+PERSONAS_KO = json.loads(_KO.read_text(encoding="utf-8")) if _KO.exists() else {}
 
 SCHEMA = {
     "type": "object",
@@ -56,14 +59,42 @@ def persona_system(card: dict) -> str:
     return "\n".join(lines)
 
 
-def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = None, k: int = 3) -> list[dict]:
-    """product: {product_name, brand_name, price_usd}. card=None 이면 대조군(근거 없는 AI)."""
-    system = persona_system(card) if card else CONTROL_SYSTEM
-    user = (
-        f"Product: {product['product_name']} by {product['brand_name']}, ${product['price_usd']}.\n"
-        f"Imagine {k} different panel members each bought and used it for a few weeks. "
-        "For each, give a star rating (1-5), whether they recommend it, and a 2-4 sentence review in English."
-    )
+# ---------- 한국판 (노트북 03_가상패널_검증_한국 과 같은 프롬프트 — tools/make_korea_notebooks.py) ----------
+CONTROL_SYSTEM_KO = "당신은 한국 온라인몰에서 화장품을 사는 소비자 패널입니다."
+
+
+def persona_system_ko(card: dict) -> str:
+    lines = [f"당신은 한국 온라인몰에서 화장품을 사는 {card['segment_ko']} 피부 소비자 패널입니다.",
+             f"실제 {card['segment_ko']} 피부 리뷰 {card['n_reviews']:,}건에서 나온 특징을 따르세요.",
+             f"- 자주 말하는 주제(비중): {card['top_topics']}"]
+    dist = card.get("distinctive_aspects") or card.get("distinctive_topics")
+    if dist:
+        lines.append(f"- 다른 피부 타입보다 유독 많이 말하는 것(배수): {dist}")
+    if card.get("sentiment"):
+        lines.append(f"- 감성 비율: {card['sentiment']}")
+    if card.get("avg_rating"):
+        src = " (비슷한 리뷰를 쓴 세포라 소비자의 별점으로 추정)" if "추정" in card.get("rating_source", "") else ""
+        lines.append(f"- 평균 별점{src}: {card['avg_rating']} / 5, 별점 분포: {card.get('rating_dist', '-')}")
+    lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in card["sample_reviews"]],
+              "이 사람들처럼 같은 관심사·같은 말투(구어체, 짧은 문장)로 쓰세요. 패널끼리 의견이 달라도 됩니다."]
+    return "\n".join(lines)
+
+
+def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = None, k: int = 3, market: str = "us") -> list[dict]:
+    """product: {product_name, brand_name, price_usd 또는 price_krw}. card=None 이면 대조군(근거 없는 AI).
+    market="ko" 면 한국어 프롬프트 + 원화 (한국판 페르소나)."""
+    if market == "ko":
+        system = persona_system_ko(card) if card else CONTROL_SYSTEM_KO
+        brand = f" ({product['brand_name']})" if product.get("brand_name") else ""
+        user = (f"신제품 컨셉: {product['product_name']}{brand} / 가격 {int(product['price_krw']):,}원.\n"
+                f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요.")
+    else:
+        system = persona_system(card) if card else CONTROL_SYSTEM
+        user = (
+            f"Product: {product['product_name']} by {product['brand_name']}, ${product['price_usd']}.\n"
+            f"Imagine {k} different panel members each bought and used it for a few weeks. "
+            "For each, give a star rating (1-5), whether they recommend it, and a 2-4 sentence review in English."
+        )
     resp = client.beta.messages.create(
         model=MODEL,
         max_tokens=4000,
@@ -84,13 +115,13 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
     return reviews
 
 
-def run_panel(product: dict, k: int = 3, with_control: bool = True) -> dict:
+def run_panel(product: dict, k: int = 3, with_control: bool = True, market: str = "us") -> dict:
     client = anthropic.Anthropic()  # 키는 Vercel 환경변수 ANTHROPIC_API_KEY
-    jobs = dict(PERSONAS)
+    jobs = dict(PERSONAS_KO if market == "ko" else PERSONAS)
     if with_control:
         jobs["control"] = None
     with ThreadPoolExecutor(max_workers=len(jobs)) as ex:  # 5개를 동시에 → 시연 대기 시간 단축
-        futs = {seg: ex.submit(ask_panel, client, product, card, k) for seg, card in jobs.items()}
+        futs = {seg: ex.submit(ask_panel, client, product, card, k, market) for seg, card in jobs.items()}
         return {seg: f.result() for seg, f in futs.items()}
 
 
@@ -142,7 +173,7 @@ def save_run(product: dict, results: dict, tester: str = "") -> str | None:
     if not storage_on():
         return None
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
-    record = {"time": ts, "tester": tester[:40], "product": product, "summary": summarize(results), "results": results}
+    record = {"time": ts, "model": MODEL, "tester": tester[:40], "market": product.get("market", "us"), "product": product, "summary": summarize(results), "results": results}
     content = base64.b64encode(json.dumps(record, ensure_ascii=False, indent=1).encode()).decode()
     _ensure_branch()
     _gh("PUT", f"contents/runs/{ts}.json", {"message": f"panel test: {product['product_name'][:60]}", "content": content, "branch": RUNS_BRANCH})
@@ -160,7 +191,7 @@ def list_runs(limit: int = 30) -> list[dict]:
     runs = []
     for f in files:
         rec = json.loads(base64.b64decode(_gh("GET", f"contents/{f['path']}?ref={RUNS_BRANCH}")["content"]))
-        runs.append({k: rec[k] for k in ("time", "tester", "product", "summary")} | {"url": f["html_url"]})
+        runs.append({k: rec[k] for k in ("time", "tester", "product", "summary")} | {"market": rec.get("market", "us"), "url": f["html_url"]})
     return runs
 
 

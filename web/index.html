@@ -167,16 +167,17 @@
   <section id="valid">
    <div class="us-only">
     <h3>처음 보는 제품에 대해, 가상 패널의 평점은 실제 소비자와 얼마나 가까웠나</h3>
-    <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">
       <div class="card"><div class="muted">평점 오차 MAE (짧을수록 실제와 가까움)</div><div class="bars" id="bar-mae"></div></div>
       <div class="card"><div class="muted">추천률 오차 (짧을수록 좋음)</div><div class="bars" id="bar-rec"></div></div>
     </div>
     <div class="card" style="margin-top:14px"><div class="muted">무엇을 말하는가 — 토픽 분포 거리 (Jensen-Shannon, 0 = 실제와 같음)</div><div class="bars" id="bar-js"></div></div>
+    <div class="note"><b>별점은 평균값 찍기가 가장 정확했습니다.</b> AI가 실제 소비자보다 짜게 줬기 때문입니다(실제 4.37점, 패널 3.83점). 패널과 대조군의 별점 오차 차이는 오차 범위 안입니다. 그래서 이 패널은 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 용도</b>로 씁니다.</div>
    </div>
    <div class="ko-only" hidden>
     <h3>한국 리뷰에서도 피부 타입마다 '말하는 이유'가 다르다 — 패널에 넣은 근거</h3>
     <div class="card"><div class="muted">피부 타입별로 유독 많이 말하는 속성 (전체 리뷰 대비 배수 · 1배 = 평균, 15건 이상만)</div><div class="bars" id="bar-lift"></div></div>
-    <div class="card" style="margin-top:14px" id="ko-rate-card"><div class="muted">별점 — 한국 데이터엔 별점이 없어서 <b>"비슷한 리뷰를 쓴 세포라 사람은 몇 점 줬나"</b>로 추정 (다국어 임베딩, 이웃 <span id="rk"></span>개)</div><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><div class="muted">① 세포라 안에서 맞혀 보기 — 평점 오차 MAE (짧을수록 좋음)</div><div class="bars" id="bar-rate-val"></div></div><div><div class="muted">② 한국 리뷰 — 표현별 추정 별점</div><div class="bars" id="bar-rate-ko"></div></div></div></div>
+    <div class="card" style="margin-top:14px" id="ko-rate-card"><div class="muted">별점 — 한국 데이터엔 별점이 없어서 <b>"비슷한 리뷰를 쓴 세포라 사람은 몇 점 줬나"</b>로 추정 (다국어 임베딩, 이웃 <span id="rk"></span>개)</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:8px"><div><div class="muted">① 세포라 안에서 맞혀 보기 — 평점 오차 MAE (짧을수록 좋음)</div><div class="bars" id="bar-rate-val"></div></div><div><div class="muted">② 한국 리뷰 — 표현별 추정 별점</div><div class="bars" id="bar-rate-ko"></div></div></div></div>
     <div class="card" style="margin-top:14px" id="ko-js-card"><div class="muted">패널 검증 — 토픽 분포 거리 (Jensen-Shannon, 0 = 실제와 같음)</div><div class="bars" id="bar-js-ko"></div></div>
     <div class="note">한국 공개 데이터에는 별점이 없어서, 평점 오차 대신 <b>무엇을 말하는가(토픽 거리)</b>와 <b>말투 유사도</b>로 검증합니다 (03_가상패널_검증_한국).</div>
    </div>
@@ -334,7 +335,7 @@ function setMode(m) {
     const S = D.S, cells = D.E ? new Set(D.E.map(r => r.product_id + r.skin_type)).size : "-";
     $("kpis").innerHTML = [
       ["학습에 쓴 실제 리뷰", n.toLocaleString() + "건"], ["가상 패널", Object.keys(P).length + "개 피부 타입"],
-      ["평점 오차 (패널 / 대조군)", S ? `${S[0]["평점 MAE"].toFixed(2)} / ${S[1]["평점 MAE"].toFixed(2)}` : "-"], ["검증한 제품×피부타입", cells + "칸"],
+      ["평점 오차 (패널 / 평균값 찍기)", S ? `${S[0]["평점 MAE"].toFixed(2)} / ${S[2]["평점 MAE"].toFixed(2)}` : "-"], ["검증한 제품×피부타입", cells + "칸"],
     ].map(([t, v], i) => `<div class="kpi${i === 2 ? " key" : ""}">${t}<b>${v}</b></div>`).join("");
   } else {
     const best = Object.values(P).map(c => [c.segment_ko, ...(maxLift(c) || ["-", 0])]).sort((a, b) => b[2] - a[2])[0];

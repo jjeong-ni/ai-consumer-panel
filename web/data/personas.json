@@ -1,102 +1,142 @@
 {
- "dry": {
-  "segment": "dry",
-  "n_reviews": 1000,
-  "avg_rating": 4.3,
-  "recommend_rate": 0.84,
-  "avg_price_usd": 45,
-  "rating_dist": {
-   "1": 0.05,
-   "2": 0.05,
-   "3": 0.1,
-   "4": 0.2,
-   "5": 0.6
+  "combination": {
+    "segment": "combination",
+    "n_reviews": 38554,
+    "avg_rating": 4.26,
+    "recommend_rate": 0.83,
+    "avg_price_usd": 50.2,
+    "rating_dist": {
+      "1": 0.06,
+      "2": 0.05,
+      "3": 0.08,
+      "4": 0.19,
+      "5": 0.62
+    },
+    "top_topics": {
+      "T04 효과 체감 여부(세럼·변화·가격)": 0.23,
+      "T06 사용 후 부드러움·촉촉함": 0.09,
+      "T00 수분크림 사용감(가벼움·번들거림)": 0.09,
+      "T10 여드름·트러블": 0.08,
+      "T08 메이크업 리무버·프라이머": 0.08
+    },
+    "distinctive_topics": {
+      "T10 여드름·트러블": 1.06,
+      "T05 클렌저 순함·당김": 1.04,
+      "T00 수분크림 사용감(가벼움·번들거림)": 1.02
+    },
+    "sentiment": {
+      "pos": 0.89,
+      "neg": 0.08
+    },
+    "sample_reviews": [
+      "I really like this moisturizer as the texture is amazing and light weight and does not leave your face sticky after use. Has neutral smell if any and works well with my skin care routine also did not cause any skin irritation feels very refreshing on your face.",
+      "It’s nice. The smell was not as strong Or sweet as I was expecting. Honestly it felt like Vaseline with a slight smell to it.  I much prefer the Fresh Rose sleeping mask.",
+      "This stuff smells identical to nair hair removal. I can’t get passed the smell. I also haven’t noticed any difference in my dark spots."
+    ]
   },
-  "top_topics": {
-   "Hydration": 0.31,
-   "Flaking": 0.12,
-   "Irritation": 0.09,
-   "Texture": 0.08
+  "dry": {
+    "segment": "dry",
+    "n_reviews": 35504,
+    "avg_rating": 4.24,
+    "recommend_rate": 0.82,
+    "avg_price_usd": 50.4,
+    "rating_dist": {
+      "1": 0.06,
+      "2": 0.05,
+      "3": 0.08,
+      "4": 0.18,
+      "5": 0.62
+    },
+    "top_topics": {
+      "T04 효과 체감 여부(세럼·변화·가격)": 0.21,
+      "T07 건조·민감 피부(겨울·각질)": 0.14,
+      "T06 사용 후 부드러움·촉촉함": 0.08,
+      "T08 메이크업 리무버·프라이머": 0.08,
+      "T01 아이크림": 0.07
+    },
+    "distinctive_topics": {
+      "T07 건조·민감 피부(겨울·각질)": 1.79,
+      "T01 아이크림": 1.05,
+      "T02 립밤·립마스크": 1.03
+    },
+    "sentiment": {
+      "pos": 0.89,
+      "neg": 0.09
+    },
+    "sample_reviews": [
+      "i love this product it made my face feel so smooth and hydrated. it has a good smell but it’s not strong at all it goes away which is good. and i can’t wait to buy the full size. also over time it minimized my pores and the sugar helps gently exfoliate.",
+      "I have been using this product over the last couple of weeks and have noticed a huge difference in my skin. I have sensitive skin and have not noticed any issues. I would definitely purchase this product in the future!",
+      "Honestly I didn’t find this product made any difference for my acne but I didn’t have any problems with it- everyones skin reacts differently so it could be worth a try at the price"
+    ]
   },
-  "sample_reviews": [
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
-  ]
- },
- "oily": {
-  "segment": "oily",
-  "n_reviews": 1000,
-  "avg_rating": 4.1,
-  "recommend_rate": 0.79,
-  "avg_price_usd": 45,
-  "rating_dist": {
-   "1": 0.05,
-   "2": 0.05,
-   "3": 0.1,
-   "4": 0.2,
-   "5": 0.6
+  "normal": {
+    "segment": "normal",
+    "n_reviews": 32949,
+    "avg_rating": 4.24,
+    "recommend_rate": 0.82,
+    "avg_price_usd": 50.6,
+    "rating_dist": {
+      "1": 0.06,
+      "2": 0.05,
+      "3": 0.08,
+      "4": 0.18,
+      "5": 0.62
+    },
+    "top_topics": {
+      "T04 효과 체감 여부(세럼·변화·가격)": 0.24,
+      "T06 사용 후 부드러움·촉촉함": 0.1,
+      "T00 수분크림 사용감(가벼움·번들거림)": 0.09,
+      "T09 향·전반적 만족": 0.08,
+      "T08 메이크업 리무버·프라이머": 0.08
+    },
+    "distinctive_topics": {
+      "T06 사용 후 부드러움·촉촉함": 1.12,
+      "T03 적은 양으로 오래 씀(가성비)": 1.09,
+      "T04 효과 체감 여부(세럼·변화·가격)": 1.08
+    },
+    "sentiment": {
+      "pos": 0.89,
+      "neg": 0.08
+    },
+    "sample_reviews": [
+      "This is the perfect every day winter moisturizer especially for more normal-oily skinned people. The texture is super light and still very moisturizing. The perfect daytime match to the thicker version of this cream.",
+      "leaves my skin soft and clean. gentle exfoliant. no harsh smells. doesn’t leave my skin dry after use.",
+      "I have used twice a day for a month and for the first time I have dry skin. This product for some reason dehydrated my skin.I have normal skin. Never had this happen before. Back to SKII."
+    ]
   },
-  "top_topics": {
-   "Greasiness": 0.27,
-   "Breakouts": 0.18,
-   "Pores": 0.1,
-   "Texture": 0.08
-  },
-  "sample_reviews": [
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
-  ]
- },
- "combination": {
-  "segment": "combination",
-  "n_reviews": 1000,
-  "avg_rating": 4.2,
-  "recommend_rate": 0.81,
-  "avg_price_usd": 45,
-  "rating_dist": {
-   "1": 0.05,
-   "2": 0.05,
-   "3": 0.1,
-   "4": 0.2,
-   "5": 0.6
-  },
-  "top_topics": {
-   "Texture": 0.2,
-   "Breakouts": 0.14,
-   "Hydration": 0.13,
-   "Scent": 0.07
-  },
-  "sample_reviews": [
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
-  ]
- },
- "normal": {
-  "segment": "normal",
-  "n_reviews": 1000,
-  "avg_rating": 4.4,
-  "recommend_rate": 0.87,
-  "avg_price_usd": 45,
-  "rating_dist": {
-   "1": 0.05,
-   "2": 0.05,
-   "3": 0.1,
-   "4": 0.2,
-   "5": 0.6
-  },
-  "top_topics": {
-   "Texture": 0.22,
-   "Scent": 0.15,
-   "Hydration": 0.14,
-   "Price": 0.08
-  },
-  "sample_reviews": [
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text.",
-   "MOCK review for layout check only \u2014 not real data. Lorem ipsum hydrating cream text."
-  ]
- }
+  "oily": {
+    "segment": "oily",
+    "n_reviews": 31200,
+    "avg_rating": 4.24,
+    "recommend_rate": 0.82,
+    "avg_price_usd": 47.9,
+    "rating_dist": {
+      "1": 0.06,
+      "2": 0.05,
+      "3": 0.08,
+      "4": 0.19,
+      "5": 0.62
+    },
+    "top_topics": {
+      "T04 효과 체감 여부(세럼·변화·가격)": 0.22,
+      "T10 여드름·트러블": 0.13,
+      "T00 수분크림 사용감(가벼움·번들거림)": 0.1,
+      "T06 사용 후 부드러움·촉촉함": 0.08,
+      "T08 메이크업 리무버·프라이머": 0.08
+    },
+    "distinctive_topics": {
+      "T10 여드름·트러블": 1.69,
+      "T00 수분크림 사용감(가벼움·번들거림)": 1.16,
+      "T05 클렌저 순함·당김": 1.04
+    },
+    "sentiment": {
+      "pos": 0.88,
+      "neg": 0.09
+    },
+    "sample_reviews": [
+      "I would highly recommend this to anyone. It doesn’t feel like there is anything on your face when you put it on. Very light weight and feels amazing on my face!",
+      "So I’ve been using this product for a few weeks now and I really like it. I’m in my mid thirties and am pretty new to anything anti-aging. But literally my eyes look refreshed and less puffy. I’m smiling more because I feel more confident. It doesn’t have an overpowering smell, and didn’t offend my sensitive skin. I would recommend this product",
+      "I love the feel of this product on the skin, it instantly hydrates and plumps! The scent is QUITE strong for anyone sensitive to smell/ fragrance. It smells like honey which doesn’t bother me but is definitely very fragrant!"
+    ]
+  }
 }
