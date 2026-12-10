@@ -103,7 +103,7 @@ def report():
     def q(p): return {"3분류 정확도": accuracy_score(truth, p), "3점 제외 정확도": accuracy_score(truth[no3], p[no3]), "macro-F1": f1_score(truth, p, average="macro", labels=L),
                       **{f"F1 {k}": v for k, v in zip(L, f1_score(truth, p, average=None, labels=L))}}
     def tq(t, out): v = t[~out]; return {"토픽 수": int(v.nunique()), "최대 토픽 비중": v.value_counts(normalize=True).max(), "아웃라이어": out.mean()}
-    bo = df.base_label.astype(str).str.contains("아웃라이어|미분류") | (pd.to_numeric(df.base_topic, errors="coerce") == -1)
+    bo = df.base_label.astype(str).str.contains("Outlier|아웃라이어|미분류") | (pd.to_numeric(df.base_topic, errors="coerce") == -1)
     res = {"표본": len(df), "기준선(TF-IDF·NMF+VADER)": {**q(base), **tq(df.base_label, bo)},
            "BERTopic+LLM라벨+RoBERTa": {**q(df.sentiment), **tq(df.topic_label, df.topic_id == -1)},
            "재배정 전 아웃라이어": s["raw_outlier"], "토픽 계산 초": s["sec"], "라벨 호출": s["n_calls"],
