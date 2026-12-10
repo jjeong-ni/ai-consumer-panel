@@ -44,5 +44,6 @@
 
 ## 파일 지도
 - ✅ **최종 = `web/` Vercel 대시보드**(https://ai-consumer-panel.vercel.app) — 새 기능은 여기에만. `hf/src/` Streamlit판은 "HF 방식으로도 구현해 봄" 참고용(손대지 않아도 됨). `presenter/` 발표자 화면
+- **발표 당일(12/19)**: 정은 노트북 → 빔(PPT + `시연시작.bat` = `tools/demo_local.py`, localhost:8770, Claude 구독으로 호출·API 요금 0원) / 학교 컴퓨터 → 대본 https://ai-consumer-panel.vercel.app/presenter.html. 대본은 `presenter/presenter.html`만 고치고 `python tools/build_offline.py` 실행(→ `web/presenter.html`, `dist/` 복사). 비상용 결과는 `web/data/demo_results.json`(12/10 실제 실행)
 - `tools/sync.py` `results/` → 대시보드 데이터. ⚠️ 실데이터가 준비되기 전에 돌리면 MOCK 표시가 지워진다
 - `수정할점_신규강의.md` 13·14주차 수업 반영 목록, `WORKLOG.md` 작업 기록

@@ -194,7 +194,7 @@
         <label>타입당 응답 <input type="number" name="k" value="3" min="1" max="5" style="width:64px"></label>
         <label><input type="checkbox" name="with_control" checked> 대조군 AI(리뷰 근거 없음)도 같이</label>
         <input type="text" name="tester" placeholder="테스터 이름(기록용)" style="width:180px">
-        <input type="password" name="passcode" placeholder="시연 비밀번호" style="width:150px">
+        <input type="password" name="passcode" id="passcode" placeholder="시연 비밀번호" style="width:150px">
         <button class="go" id="go">패널에게 묻기</button>
       </div>
     </form>
@@ -387,7 +387,7 @@ function setMode(m) {
 (async () => {
   D.mock = OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false);
   const demo = await get("data/demo_results.json");
-  if (demo && demo.length) $("live-msg").insertAdjacentHTML("afterend", `<div class="note">인터넷이 안 되면: ${demo.map((d, i) => `<button class="flow" onclick="showDemo(${i})">${esc(d.product.product_name.slice(0, 30))}</button>`).join(" ")}</div>`);
+  if (demo && demo.length) $("live-msg").insertAdjacentHTML("afterend", `<div class="note">미리 돌려 둔 결과 (12/10 실행): ${demo.map((d, i) => `<button class="flow" onclick="showDemo(${i})">${esc(d.product.product_name.slice(0, 30))}</button>`).join(" ")}</div>`);
   window.showDemo = i => renderResult(demo[i], "미리 돌려 둔 결과");
   const [P, S, J, E, STEPS, PK, JK, RK] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "code_steps", "personas_ko", "panel_topic_js_ko", "rating_check_ko"].map(n => get(`data/${n}.json`)));
   Object.assign(D, { P, S, J, E, PK, JK, RK });
@@ -448,6 +448,7 @@ function renderResult(d, msg) {
   bars("lb", rows, 5, v => v.toFixed(1)); setTimeout(animateBars, 300);
   $("live-msg").innerHTML = `<div class="ok">${esc(d.product.product_name)} · ${esc(price(d.product))} — ${msg}</div>`;
 }
+if (location.hostname === "localhost") $("passcode").hidden = true;   // 내 노트북 시연판은 비밀번호가 필요 없다
 $("concept").onsubmit = async e => {
   e.preventDefault();
   const f = new FormData(e.target), body = Object.fromEntries(f);

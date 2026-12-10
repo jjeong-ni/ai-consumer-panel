@@ -19,4 +19,5 @@ inject = "<script>window.__DATA = " + json.dumps(data, ensure_ascii=False).repla
 html = html.replace("<script>\nconst SKIN", inject + "<script>\nconst SKIN", 1)
 (DIST / "대시보드_오프라인.html").write_text(html, encoding="utf-8")
 shutil.copy(ROOT / "presenter" / "presenter.html", DIST / "발표자화면.html")
+shutil.copy(ROOT / "presenter" / "presenter.html", WEB / "presenter.html")   # 학교 컴퓨터에서 주소로 열기: /presenter.html
 print("OK dist/:", [p.name for p in DIST.iterdir()], "MOCK" if data["MOCK"] else "")
