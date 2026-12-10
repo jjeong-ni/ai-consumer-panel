@@ -72,6 +72,7 @@ sys.path.insert(0, str(WEB))
 import panel_core  # noqa: E402
 panel_core.anthropic = NS(Anthropic=LocalClaude)
 panel_core._gh = gh_api
+panel_core.live_on = lambda: True
 panel_core.storage_on = lambda: bool(GH) and not args.no_record
 
 

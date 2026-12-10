@@ -50,7 +50,7 @@ def main():
     shutil.copy(ROOT / "web" / "panel_core.py", ROOT / "hf" / "src" / "panel.py")
 
     # Streamlit 은 CSV 그대로, 웹은 JSON 으로
-    for name in ("panel_summary.csv", "panel_topic_js.csv", "panel_eval_by_cell.csv"):
+    for name in ("panel_summary.csv", "panel_topic_js.csv", "panel_eval_by_cell.csv", "panel_voice_similarity.csv"):
         rows = read_csv(name)
         if rows is None:
             print(f"  (없음) {name}")

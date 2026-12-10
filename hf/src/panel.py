@@ -156,6 +156,11 @@ def storage_on() -> bool:
     return bool(os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPO"))
 
 
+def live_on() -> bool:
+    """이 서버에서 AI를 부를 수 있나 (키 값은 내보내지 않는다)."""
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
 def summarize(results: dict) -> dict:
     out = {}
     for seg, revs in results.items():
