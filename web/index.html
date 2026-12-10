@@ -5,516 +5,431 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 소비자 패널</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css">
 <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
 <style>
-  /* 참고한 오픈소스(코드 복사 없이 방식만): tremorlabs/tremor 막대 목록 · satnaing/shadcn-admin 옆 메뉴 · pbakaus/impeccable 점검 규칙
-     굵기 2(500·700) · 글자 5단(14/16/18/22/30) · 모서리 10px + 알약 · 상자는 테두리 대신 옅은 면 */
+  /* 무대 콘셉트: 화면마다 배경이 통째로 바뀌고(민트·흰색·잉크), 피부 타입 캐릭터가 화면 사이를 이어서 움직인다.
+     라이브러리 없이 CSS + View Transitions API. 제목 Paperlogy(OFL), 본문 Pretendard */
+  @font-face { font-family: Paperlogy; font-weight: 800; font-display: swap; src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2) format("woff2"); }
   :root {
-    --accent: #1b8574;            /* 팀 컬러 = 민트 (12/8 카톡 결정). 지민이 정확한 색코드를 주면 이 줄부터 네 줄만 */
-    --accent-ink: #11604f;
-    --side: #0c3a32;              /* 옆 메뉴: 짙은 민트 */
-    --mint: #8ee6d0;              /* 짙은 바탕 위 민트 */
-    --ink: #14211d; --muted: #52605a; --line: #d9e3df; --surface: #f0f6f4; --soft: #dcefe9;
-    --dry: #c0846a; --oily: #b07d1e; --combination: #7d6ca8; --normal: #4f7cac; --sensitive: #c2607f; --control: #87918d;
-    --r: 10px; --ease: cubic-bezier(.16,1,.3,1);
+    --mint: #6ff2cc;              /* 팀 컬러 = 민트. 지민이 색코드를 주면 이 줄만 */
+    --ink: #06231d; --ink2: #0f352d; --paper: #fff; --tint: #e8fbf5;
+    --dry: #ff9d73; --oily: #ffd140; --combination: #b59bff; --normal: #6db6ff; --sensitive: #ff86b4; --control: #b6c3be;
+    --disp: Paperlogy, Pretendard, "Malgun Gothic", sans-serif;
+    --out: cubic-bezier(.16,1,.3,1); --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
   }
   * { box-sizing: border-box; }
-  ::selection { background: var(--mint); color: var(--ink); }
-  html { scrollbar-color: #b9c9c3 transparent; }
-  body { margin: 0; display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; font: 500 16px/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif; color: var(--ink); background: #fff; caret-color: var(--accent); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
-  b, strong, th, h1, h2, h3 { font-weight: 700; }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--ink); color: var(--mint); }
+  body { --bg: var(--mint); --fg: var(--ink); --dim: #1d4a40; margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 500 16px/1.5 Pretendard, "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; overflow-x: hidden; -webkit-font-smoothing: antialiased; caret-color: var(--mint); }
+  body[data-t=how], body[data-t=valid] { --bg: var(--paper); --dim: #48615a; }
+  body[data-t=panel], body[data-t=live] { --bg: var(--ink); --fg: #fff; --dim: #a9cfc4; }
+  button, input { font: inherit; color: inherit; } button { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   [hidden] { display: none !important; }
-  a { color: var(--accent-ink); text-underline-offset: 3px; }
+  h1, h2, h3, .d { font-family: var(--disp); font-weight: 800; letter-spacing: -.015em; line-height: 1.12; margin: 0; }
+  .dim { color: var(--dim); }
 
-  /* 옆 메뉴 */
-  .side { background: var(--side); color: #fff; padding: 28px 12px 20px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
-  .side :focus-visible { outline-color: var(--mint); }
-  .side h1 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; margin: 0 12px 28px; }
-  nav { display: grid; gap: 4px; }
-  nav button { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--r); background: none; color: #c5ded7; text-align: left; transition: background .18s, color .18s; }
-  nav button i { font-style: normal; font-variant-numeric: tabular-nums; width: 12px; color: var(--mint); }
-  nav button:hover { background: rgba(255,255,255,.08); color: #fff; }
-  nav button.on { background: var(--mint); color: var(--side); font-weight: 700; }
-  nav button.on i { color: inherit; }
-  .side p { margin: auto 12px 0; font-size: 14px; color: #a9cbc2; }
+  /* 위 메뉴 */
+  .bar { position: sticky; top: 0; z-index: 9; height: 68px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--bg); view-transition-name: bar; }
+  .brand { border: 0; background: none; padding: 8px 0; font-family: var(--disp); font-weight: 800; font-size: 20px; letter-spacing: -.01em; white-space: nowrap; }
+  nav { display: flex; gap: 2px; } nav button { border: 0; background: none; min-height: 44px; padding: 0 12px; border-radius: 99px; font-size: 15px; white-space: nowrap; transition: background .2s; }
+  nav button i { font-style: normal; font-weight: 700; opacity: .6; margin-right: 5px; } nav button:hover { background: color-mix(in srgb, var(--fg) 12%, transparent); }
+  nav button.on { background: var(--fg); color: var(--bg); font-weight: 700; } nav button.on i { opacity: 1; }
+  .mode { display: flex; border-radius: 99px; background: color-mix(in srgb, var(--fg) 12%, transparent); } .mode button { border: 0; background: none; min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 15px; white-space: nowrap; }
+  .mode button.on { background: var(--fg); color: var(--bg); font-weight: 700; }
 
-  /* 본문 */
-  main { padding: 28px 40px 64px; width: 100%; max-width: 1360px; }
-  section { display: none; scroll-margin-top: 400px; } section.on { display: block; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: 24px; }
-  h2 { font-size: 30px; line-height: 1.3; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
-  .sub { color: var(--muted); font-size: 16px; margin: 4px 0 0; }
-  h3 { font-size: 18px; line-height: 1.4; margin: 0 0 4px; letter-spacing: -.01em; }
-  .muted { color: var(--muted); font-size: 14px; font-weight: 500; }
-  .mode { display: inline-flex; flex: none; background: var(--surface); border-radius: 999px; padding: 4px; }
-  .mode button { border: 0; background: none; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--muted); white-space: nowrap; }
-  .mode button.on { background: var(--accent); color: #fff; font-weight: 700; }
-  .mock { background: #fff1c9; padding: 12px 16px; border-radius: var(--r); margin-bottom: 16px; }
-  .panel { background: var(--surface); border-radius: var(--r); padding: 20px 24px; }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
-  .gap { margin-top: 16px; }
-  .chip { display: inline-block; background: var(--surface); border-radius: 999px; padding: 4px 12px; margin: 0 4px 4px 0; font-size: 14px; }
+  section { display: none; min-height: calc(100vh - 68px); padding: 12px 32px 32px; scroll-margin-top: 400px; } section.on { display: block; }
+
+  /* 화면 전환: 누른 자리에서 원이 퍼진다. 캐릭터는 이름이 같아서 다음 화면 자리로 날아간다 */
+  ::view-transition-old(root) { animation: none; } ::view-transition-new(root) { animation: reveal .65s var(--out); mix-blend-mode: normal; }
+  ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: var(--out); } ::view-transition-group(bar) { z-index: 9; } ::view-transition-old(bar) { animation: none; opacity: 0; } ::view-transition-new(bar) { animation: none; }
+  @keyframes reveal { from { clip-path: circle(0 at var(--cx, 50%) var(--cy, 0)); } to { clip-path: circle(150vmax at var(--cx, 50%) var(--cy, 0)); } }
+
+  /* 캐릭터 */
+  .ch { display: block; overflow: visible; width: 100%; height: auto; }
+  .ch * { transform-box: fill-box; }
+  .ch .body { animation: bob 2.8s ease-in-out infinite alternate; animation-delay: var(--dl, 0s); transform-origin: 50% 100%; }
+  @keyframes bob { from { transform: scale(1.015, .985); } to { transform: translateY(-5px) scale(.99, 1.015); } }
+  .ch .eye { animation: blink 4.6s infinite; animation-delay: var(--dl, 0s); transform-origin: 50% 50%; } @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+  .ch .pupil { transform: translate(var(--px, 0), var(--py, 0)); transition: transform .18s ease-out; }
+  .ch .mouth { transition: d .5s var(--out); }
+  .think .ch { animation: sway 1s ease-in-out infinite alternate; transform-origin: 50% 90%; } .think .ch .pupil { transform: translate(4px, -7px); }
+  @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .hop .ch { animation: hop .8s var(--out) backwards; animation-delay: var(--at, 0s); transform-origin: 50% 100%; }
+  @keyframes hop { 0% { transform: none; } 18% { transform: scale(1.14, .8); } 45% { transform: translateY(-46px) scale(.92, 1.1); } 72% { transform: scale(1.1, .88); } 100% { transform: none; } }
+
+  /* 0 첫 화면 */
+  #home.on { display: grid; grid-template-rows: 1fr auto; padding: 0 32px; overflow: hidden; height: calc(100vh - 68px); }
+  #home h1 { font-size: clamp(56px, 10.4vw, 176px); line-height: .98; letter-spacing: -.055em; align-self: center; }
+  #home h1 span { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.06em; } #home h1 span b { display: block; font-weight: 800; animation: up .9s var(--out) backwards; } #home h1 span:nth-child(2) b { animation-delay: .12s; }
+  @keyframes up { from { transform: translateY(105%); } }
+  .cta { position: absolute; right: 32px; top: 100px; width: min(300px, 30vw); font-size: 20px; line-height: 1.4; } .cta p { margin: 0 0 20px; } .cta strong { font-family: var(--disp); font-size: 44px; line-height: 1.1; letter-spacing: -.04em; display: block; font-variant-numeric: tabular-nums; }
+  .big { border: 0; border-radius: 99px; background: var(--ink); color: var(--mint); min-height: 60px; padding: 0 30px; font-family: var(--disp); font-weight: 800; font-size: 20px; letter-spacing: 0; transition: transform .3s var(--spring); white-space: nowrap; } .big:hover { transform: scale(1.05) rotate(-1.5deg); } .big:active { transform: scale(.96); }
+  .crowd { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1vw; max-width: 1240px; width: 100%; margin: 0 auto -18px; } .crowd > div { animation: rise .9s var(--spring) backwards; animation-delay: calc(.25s + var(--i) * .09s); max-height: 42vh; display: flex; justify-content: center; } .crowd .ch { height: min(42vh, 17vw); width: auto; }
+  @keyframes rise { from { transform: translateY(110%); } }
 
   /* 1 작동 원리 */
-  .facts { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0 0 24px; color: var(--muted); }
-  .facts b { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 28px; }
-  .flow button { position: relative; border: 0; background: none; padding: 0 4px; display: grid; justify-items: center; gap: 8px; color: var(--muted); }
-  .flow button::before { content: ""; position: absolute; top: 21px; left: calc(-50% + 28px); width: calc(100% - 56px); height: 2px; background: var(--line); }
-  .flow button:first-child::before { display: none; }
-  .flow i { position: relative; font-style: normal; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-ink); font-weight: 700; transition: background .2s, color .2s; }
-  .flow button:hover { color: var(--ink); }
-  .flow button.past::before, .flow button.on::before { background: var(--accent); }
-  .flow button.on { color: var(--ink); font-weight: 700; } .flow button.on i { background: var(--accent); color: #fff; }
-  .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px; }
-  .easy { font-size: 22px; line-height: 1.45; font-weight: 700; letter-spacing: -.015em; margin: 0 0 20px; }
-  .how h3 { margin-top: 20px; } .how p { margin: 0; } .how p.easy { margin: 0 0 20px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px 10px 0; text-align: left; vertical-align: top; } th { color: var(--muted); }
-  pre.code { margin: 0; background: var(--surface); border-radius: var(--r); padding: 16px 0; font: 14px/1.65 Consolas, "D2Coding", ui-monospace, monospace; max-height: 560px; overflow: auto; counter-reset: ln; word-break: normal; overflow-wrap: normal; }
-  pre.code code { font: inherit; } pre.code .l { display: block; padding: 0 20px 0 56px; position: relative; white-space: pre-wrap; overflow-wrap: anywhere; }
-  pre.code .l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 40px; text-align: right; color: #66756f; }
+  #how.on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: 20px 36px; }
+  .flow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .flow button { border: 0; border-radius: 14px; background: var(--tint); min-height: 56px; padding: 8px 14px; text-align: left; font-weight: 700; transition: background .3s, transform .3s var(--spring); } .flow button:hover { transform: translateY(-3px); } .flow button i { font: 800 22px/1 var(--disp); margin-right: 8px; }
+  .flow .past { background: var(--mint); } .flow .on { background: var(--ink); color: var(--mint); }
+  .easy { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.28; letter-spacing: -.02em; text-wrap: balance; margin: 8px 0 24px; } .txt > * { animation: in .5s var(--out) backwards; } .txt > :nth-child(2) { animation-delay: .06s; } .txt > :nth-child(3) { animation-delay: .12s; } .txt > :nth-child(n+4) { animation-delay: .18s; }
+  @keyframes in { from { opacity: 0; transform: translateY(18px); } }
+  .txt p { margin: 0 0 14px; font-size: 17px; } .txt p b { display: block; }
+  .tag { display: inline-block; background: var(--tint); border-radius: 99px; padding: 4px 12px; font-size: 14px; margin: 0 4px 4px 0; }
+  table { border-collapse: collapse; width: 100%; } th, td { border-bottom: 2px solid color-mix(in srgb, var(--fg) 14%, transparent); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; font-size: 14px; } th { font-weight: 700; }
+  pre.code { margin: 0; background: var(--ink); color: #e6fff7; border-radius: 22px; padding: 22px 0; font: 15px/1.65 Consolas, "D2Coding", ui-monospace, monospace; height: calc(100vh - 188px); min-height: 360px; overflow: auto; transition: font-size .3s; counter-reset: ln; word-break: normal; scrollbar-color: #3d6b61 transparent; }
+  pre.code code { font: inherit; } pre.code .l { display: block; padding: 0 24px 0 62px; position: relative; white-space: pre-wrap; overflow-wrap: anywhere; animation: line .4s var(--out) backwards; animation-delay: calc(min(var(--n), 24) * 28ms); } @keyframes line { from { opacity: 0; transform: translateX(28px); } }
+  pre.code .l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 42px; text-align: right; color: #7fa89d; }
 
-  /* 2 패널 소개: 사원증 */
-  .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 16px; }
-  .badge { --c: var(--control); background: var(--surface); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
-  .badge .pic { position: relative; height: 168px; background: color-mix(in srgb, var(--c) 16%, white); display: flex; justify-content: center; align-items: flex-end; }
-  .badge .pic::before { content: ""; position: absolute; top: 12px; width: 48px; height: 8px; border-radius: 999px; background: #fff; }
-  .badge .pic svg { height: 144px; display: block; }
-  .badge .id { background: color-mix(in srgb, var(--c) 78%, black); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
-  .badge .id b { font-size: 22px; line-height: 1.3; }
-  .badge .in { padding: 16px 20px; flex: 1; }
-  .badge .score { display: flex; align-items: baseline; gap: 4px; } .badge .score b { font-size: 30px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .badge h3 { font-size: 14px; color: var(--muted); margin: 16px 0 8px; }
-  .badge blockquote { margin: 16px 0 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
-  .badge footer { padding: 0 20px 16px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
-  /* 막대 목록 (Tremor BarList 방식: 이름을 막대 안에) */
-  .bl { display: grid; gap: 4px; }
-  .bl div { position: relative; display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; font-size: 14px; isolation: isolate; }
-  .bl div::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: color-mix(in srgb, var(--c) 30%, white); border-radius: 4px; z-index: -1; }
-  .bl b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* 2 패널: 목에 거는 사원증 */
+  #panel { overflow: hidden; }
+  .badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 44px; perspective: 1600px; }
+  .badge { position: relative; height: max(508px, calc(100vh - 160px)); transform-origin: 50% -120px; animation: swing 2.2s ease-out backwards; animation-delay: calc(var(--i) * .08s); color: var(--ink); cursor: pointer; }
+  @keyframes swing { 0% { transform: translateY(-120%) rotate(12deg); } 28% { transform: rotate(-9deg); } 46% { transform: rotate(6deg); } 64% { transform: rotate(-3.4deg); } 82% { transform: rotate(1.4deg); } 100% { transform: none; } }
+  .badge::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 22px); width: 18px; height: 400px; margin-left: -9px; background: var(--c); filter: brightness(.82); z-index: 1; border-radius: 0 0 5px 5px; }
+  .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--out); } .badge.back .flip { transform: rotateY(180deg); } .badge:hover .flip { transform: translateY(-8px); } .badge.back:hover .flip { transform: translateY(-8px) rotateY(180deg); }
+  .face { --ph: calc(34px + min(170px, 24vh) * 1.08 + 4px); position: absolute; inset: 0; background: linear-gradient(#fff var(--ph), var(--c) 0); border-radius: 26px; padding: 34px 22px 18px; backface-visibility: hidden; display: flex; flex-direction: column; overflow: hidden; } .face.b { transform: rotateY(180deg); background: #fff; }
+  .face .pic { width: min(170px, 24vh); margin: 0 auto 18px; }
+  .face h2 { font-size: 38px; } .face .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .face .row span { font-weight: 700; font-size: 18px; }
+  .hero { font: 800 60px/1 var(--disp); letter-spacing: -.05em; margin-top: auto; font-variant-numeric: tabular-nums; } .hero small { font-size: 20px; line-height: 1.2; letter-spacing: -.01em; display: block; margin-bottom: 4px; }
+  .bl { display: grid; gap: 4px; margin-top: 12px; } .bl div { position: relative; isolation: isolate; display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px; font-size: 15px; font-weight: 700; } .bl div::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: rgba(255,255,255,.62); border-radius: 6px; z-index: -1; animation: grow .9s var(--out) backwards .7s; } @keyframes grow { from { width: 0; } }
+  .face footer { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; align-items: center; } .face footer button { border: 0; background: var(--ink); color: #fff; border-radius: 99px; min-height: 36px; padding: 0 14px; font-weight: 700; }
+  .face.b blockquote { margin: 0; padding: 12px 0; border-top: 2px solid #d5e9e2; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; flex: none; } .face.b h3 { font-size: 22px; margin-bottom: 12px; } .face.b footer { margin-top: auto; }
 
-  /* 3 라이브 */
-  form.concept { background: var(--surface); border-radius: var(--r); padding: 12px 12px 12px 24px; }
-  form.concept > label { display: block; font-size: 14px; color: var(--muted); padding-top: 4px; }
-  #f-name { display: block; width: 100%; border: 0; background: none; padding: 4px 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -.015em; outline: 0; }
-  form.concept:focus-within { box-shadow: 0 0 0 2px var(--accent); }
-  .opts { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
-  .opts input:not([type=checkbox]) { border: 1px solid #8fa39b; background: #fff; color: var(--ink); border-radius: var(--r); height: 44px; padding: 0 12px; font-size: 16px; margin-left: 4px; }
-  .opts input::placeholder { color: #5d6b65; }
-  input[type=checkbox] { accent-color: var(--accent); width: 20px; height: 20px; vertical-align: -5px; margin: 0 4px 0 0; }
-  .go { margin-left: auto; background: var(--accent); color: #fff; border: 0; min-height: 52px; padding: 0 28px; border-radius: 999px; font-size: 18px; font-weight: 700; transition: background .18s; }
-  .go:hover { background: var(--accent-ink); } .go:active { transform: translateY(1px); } .go:disabled { background: #cfdad6; color: #46534d; cursor: not-allowed; }
-  .bar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; margin: 12px 0 4px; scroll-margin-top: 12px; }
-  #live-msg { margin-right: auto; } .ok { color: var(--accent-ink); font-weight: 700; } .err { color: #b42318; font-weight: 700; }
-  .ghost { border: 1px solid #8fa39b; background: #fff; border-radius: 999px; min-height: 44px; padding: 0 16px; transition: border-color .18s; } .ghost:hover { border-color: var(--accent); color: var(--accent-ink); }
-  .res .r { --c: var(--control); display: grid; grid-template-columns: 148px minmax(220px, 1fr) minmax(0, 1.9fr); gap: 0 28px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
-  .res .h { padding: 8px 0; font-size: 14px; color: var(--muted); }
-  .who { display: flex; align-items: center; gap: 12px; } .who svg { width: 48px; height: 60px; border-radius: var(--r); flex: none; display: block; } .who b { display: block; font-size: 18px; line-height: 1.3; }
-  .scale { position: relative; height: 56px; margin: 0 16px; }
-  .scale::before { content: ""; position: absolute; left: 0; right: 0; top: 42px; height: 2px; background: #c3d3cd; }
-  .ticks { display: flex; justify-content: space-between; margin: 0 16px; } .ticks span { width: 0; display: flex; justify-content: center; white-space: nowrap; }
-  .pt { position: absolute; left: var(--x); top: 36px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 3px solid var(--c); background: #fff; animation: slide .7s var(--ease); }
-  .avg { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); background: color-mix(in srgb, var(--c) 78%, black); color: #fff; font-size: 18px; font-weight: 700; line-height: 28px; padding: 0 12px; border-radius: 999px; font-variant-numeric: tabular-nums; animation: slide .7s var(--ease); }
-  @keyframes slide { from { left: 0; } }
-  .say { line-height: 1.5; } .say button { border: 0; background: none; padding: 4px 0; font-size: 14px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .pts { display: inline-block; font-size: 14px; font-weight: 700; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 24%, white); margin-right: 8px; white-space: nowrap; }
-  .all { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; background: var(--surface); border-radius: var(--r); padding: 16px 20px; margin-top: 12px; }
-  .wait { height: 20px; border-radius: 4px; background: linear-gradient(90deg, #e3ece9 25%, #f2f7f5 50%, #e3ece9 75%) 0 0 / 200% 100%; animation: shimmer 1.2s linear infinite; }
-  @keyframes shimmer { to { background-position: -200% 0; } }
+  /* 3 라이브 무대 */
+  #live.on { display: flex; flex-direction: column; padding-bottom: 12px; background: radial-gradient(70% 46% at 50% 100%, #1c5a4c 0, transparent 100%); }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: center; } .ask label.t { grid-column: 1 / -1; font-size: 15px; color: var(--dim); }
+  #f-name { width: 100%; border: 0; outline: 0; background: none; padding: 2px 0 6px; font: 800 clamp(24px, 2.7vw, 44px)/1.2 var(--disp); letter-spacing: -.015em; color: var(--mint); border-bottom: 3px solid #2c5a4e; transition: border-color .2s; } #f-name:focus { border-color: var(--mint); }
+  .ask .big { background: var(--mint); color: var(--ink); min-height: 68px; font-size: 24px; } .ask .big:disabled { background: #274d43; color: #b5d0c8; transform: none; cursor: not-allowed; }
+  .opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 10px; font-size: 15px; color: var(--dim); } .opts input:not([type=checkbox]) { height: 40px; border: 0; border-radius: 10px; background: var(--ink2); color: #fff; padding: 0 10px; font-size: 16px; } .opts input::placeholder { color: #a9cfc4; }
+  input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--mint); vertical-align: -5px; margin: 0 4px 0 0; } .opts .sp { margin-left: auto; display: flex; gap: 6px; align-items: center; } .opts .sp button { border: 2px solid #4d7c70; background: none; color: #fff; border-radius: 99px; min-height: 40px; padding: 0 14px; font-weight: 700; } .opts .sp button:hover { border-color: var(--mint); }
+  #live-msg { min-height: 34px; padding-top: 8px; text-align: center; font: 800 20px/1.3 var(--disp); letter-spacing: 0; color: var(--mint); } #live-msg.err { color: #ffb199; }
+  .stage { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: end; }
+  .actor { --c: var(--control); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; height: 100%; border: 0; background: none; padding: 0; color: #fff; width: 100%; } .actor:disabled { cursor: default; color: #fff; }
+  .say { position: relative; background: #fff; color: var(--ink); border-radius: 20px; padding: 14px 16px; text-align: left; font-size: 16px; line-height: 1.42; font-weight: 500; margin-bottom: 18px; width: 100%; transform-origin: 50% calc(100% + 18px); animation: pop .7s var(--spring) backwards; animation-delay: var(--at, 0s); }
+  .say::after { content: ""; position: absolute; left: 50%; top: calc(100% - 1px); border: 12px solid transparent; border-top-color: #fff; margin-left: -12px; border-bottom: 0; } .say span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; } @keyframes pop { from { transform: scale(0); } }
+  .dots { width: auto; padding: 14px 18px; display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); animation: dot .5s ease-in-out infinite alternate; } .dots i:nth-child(2) { animation-delay: .16s; } .dots i:nth-child(3) { animation-delay: .32s; } @keyframes dot { to { transform: translateY(-9px); } }
+  .actor .pic { width: min(136px, 17vh, 100%); } .stage.idle .actor .pic { width: min(210px, 34vh, 100%); }
+  .score { font: 800 52px/1 var(--disp); letter-spacing: -.05em; color: var(--c); font-variant-numeric: tabular-nums; margin-top: 6px; } .actor .nm { font-weight: 700; font-size: 17px; margin-top: 4px; } .actor .nm small { font-size: 14px; font-weight: 500; color: var(--dim); margin-left: 4px; }
+  .shot { position: fixed; z-index: 8; width: 18px; height: 18px; border-radius: 50%; background: var(--mint); pointer-events: none; left: 0; top: 0; }
+  dialog { border: 0; border-radius: 28px; padding: 28px 32px; width: min(860px, 92vw); color: var(--ink); background: var(--c, #fff); } dialog::backdrop { background: rgba(6,35,29,.72); } dialog[open] { animation: pop .6s var(--spring); } dialog h2 { font-size: 40px; margin-bottom: 18px; } dialog .all { display: grid; gap: 10px; } dialog .all div { background: #fff; border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; font-size: 17px; } dialog .all b { font: 800 30px/1.1 var(--disp); } dialog form { text-align: right; margin-top: 16px; }
+
+  /* 4 기록 */
+  #runs.on { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); gap: 40px; align-items: start; } .count { font: 800 clamp(120px, 19vw, 300px)/.8 var(--disp); letter-spacing: -.07em; margin: 24px 0 24px -6px; font-variant-numeric: tabular-nums; } #runs h2 { font-size: 34px; }
+  .run { background: var(--ink); color: #fff; border-radius: 24px; padding: 20px 24px; margin-bottom: 12px; animation: card .7s var(--out) backwards; animation-delay: calc(min(var(--i), 8) * .08s); } @keyframes card { from { transform: translateY(80px); opacity: 0; } }
+  .run h3 { font-size: 24px; line-height: 1.25; margin: 2px 0 14px; } .run .meta { font-size: 15px; color: #a9cfc4; display: flex; gap: 14px; flex-wrap: wrap; } .run a { color: var(--mint); margin-left: auto; text-underline-offset: 3px; } .run .sc { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; } .run .sc div { background: var(--c); color: var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 14px; font-weight: 700; } .run .sc b { display: block; font: 800 28px/1.1 var(--disp); letter-spacing: -.03em; }
 
   /* 5 검증 */
-  .lead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--side); color: #fff; }
-  .lead p { margin: 0; font-size: 18px; } .lead .muted { color: #c5ded7; } .lead p b { color: var(--mint); }
-  .lr { display: grid; grid-template-columns: 112px minmax(0, 1fr) 48px; gap: 16px; align-items: center; min-height: 44px; } .lr > b:last-child { text-align: right; font-size: 18px; font-variant-numeric: tabular-nums; }
-  .lr.j { grid-template-columns: 56px minmax(0, 1fr) 88px; min-height: 36px; } .lr.j > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  .track { position: relative; height: 2px; background: #c3d3cd; } .lead .track { background: #3d6b61; } .track i { position: absolute; left: var(--x); top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--c); }
-  .bars .row { display: grid; grid-template-columns: minmax(112px, 160px) minmax(0, 1fr) 56px; align-items: center; gap: 12px; margin: 8px 0; }
-  .bars .row b { font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
-  .bar { height: 24px; border-radius: 0 4px 4px 0; transition: width .7s var(--ease); width: 0; }
-  .key { display: flex; gap: 20px; font-size: 14px; color: var(--muted); margin: 8px 0; } .key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 8px; vertical-align: -1px; }
+  #valid h2 { font-size: clamp(40px, 5.9vw, 92px); letter-spacing: -.055em; margin-bottom: 6px; } #valid .lead { font-size: 19px; margin: 0 0 18px; max-width: 62em; }
+  .race { display: grid; gap: 8px; } .race > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 16px; font-weight: 700; font-size: 18px; } .race i { display: flex; align-items: center; justify-content: flex-end; min-width: 84px; height: var(--h, 62px); border-radius: 0 16px 16px 0; background: var(--c); width: var(--w); padding-right: 16px; font: 800 calc(var(--h, 62px) * .58)/1 var(--disp); letter-spacing: -.04em; font-variant-numeric: tabular-nums; animation: race 1.2s var(--out) backwards; animation-delay: calc(.35s + var(--i) * .12s); } @keyframes race { from { width: 0; min-width: 0; color: transparent; } }
+  .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; } .box { background: var(--tint); border-radius: 22px; padding: 18px 20px; } .box h3 { font-size: 22px; margin-bottom: 2px; } .box .dim { font-size: 14px; margin-bottom: 10px; } .box .race { --h: 30px; gap: 5px; } .box .race > div { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; font-size: 14px; } .box .race i { min-width: 52px; border-radius: 0 8px 8px 0; padding-right: 8px; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 
-  /* 6 회사 */
-  .six { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-  .six li { background: var(--surface); padding: 20px 16px; } .six li:first-child { border-radius: var(--r) 0 0 var(--r); } .six li:last-child { border-radius: 0 var(--r) var(--r) 0; }
-  .six li.us { background: var(--accent); color: #fff; } .six b { display: block; font-size: 18px; margin-bottom: 4px; }
-  .plain { margin: 8px 0 0; padding-left: 20px; } .plain li { margin: 4px 0; }
+  /* 6 활용 */
+  #biz h2 { font-size: clamp(40px, 5.9vw, 92px); letter-spacing: -.055em; margin: 8px 0 24px; } .six { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .six li { background: rgba(255,255,255,.5); border-radius: 22px; padding: 18px; min-height: 226px; display: flex; flex-direction: column; animation: card .7s var(--out) backwards; animation-delay: calc(.05s + var(--i) * .09s); } .six li.us { background: var(--ink); color: #fff; --k: var(--mint); } .six h3 { font-size: 24px; margin-bottom: 6px; }
+  .pile { margin-top: auto; display: grid; grid-template-columns: repeat(6, 14px); gap: 6px; } .pile i { width: 14px; height: 14px; border-radius: 50%; background: var(--k, var(--ink)); animation: pop .5s var(--spring) backwards; animation-delay: calc(.5s + var(--i) * .14s + var(--j) * .02s); } .pile i.off { opacity: .2; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .cols h3 { font-size: 22px; } .cols ul { margin: 8px 0 0; padding-left: 18px; }
+  .panelmsg { background: var(--ink); color: #fff; border-radius: 22px; padding: 22px; font-size: 18px; }
 
-  @media (max-width: 1240px) { .res .r { grid-template-columns: 132px minmax(200px, 1fr) minmax(0, 1.5fr); gap: 0 16px; } main { padding: 24px 28px 64px; } }
-  @media (max-width: 900px) {
-    body { display: block; } .side { z-index: 5; height: auto; padding: 12px 0 8px; } .side h1 { font-size: 18px; margin: 0 20px 8px; } .side p { display: none; }
-    nav { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 12px; } nav button { white-space: nowrap; min-height: 44px; gap: 8px; }
-    main { padding: 20px 20px 64px; } .top { flex-direction: column-reverse; gap: 16px; } h2 { font-size: 22px; } .easy { font-size: 18px; }
-    .how, .lead { grid-template-columns: minmax(0, 1fr); gap: 20px; } .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 0; } .flow button::before { display: none; }
-    .res .h { display: none; } .res .r { grid-template-columns: minmax(0, 1fr); gap: 8px; } .six { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .six li, .six li:first-child, .six li:last-child { border-radius: var(--r); }
-    form.concept { padding: 12px 16px; } #f-name { font-size: 18px; } .go { margin-left: 0; width: 100%; } #runs-out { overflow-x: auto; } #runs-out table { min-width: 760px; }
-    .bars .row { grid-template-columns: 112px minmax(0, 1fr) 52px; font-size: 14px; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+  @media (max-width: 1180px) { .bar { padding: 0 20px; } nav button { padding: 0 9px; font-size: 14px; } .mode button { padding: 0 10px; font-size: 14px; } .brand { font-size: 17px; } }
+  @media (max-width: 1000px) { .bar { height: auto; flex-wrap: wrap; padding: 8px 16px; gap: 4px; } nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; } section { padding: 12px 16px 40px; }
+    #home.on { height: auto; min-height: calc(100vh - 112px); padding: 0 16px 12px; } .cta { position: static; width: auto; } #home.on { grid-template-rows: auto 1fr auto; } #home h1 { align-self: start; margin: 20px 0; font-size: 17vw; } .crowd { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 4vw; margin: 24px auto 0; align-self: end; } .crowd .ch { height: 30vw; max-height: 220px; }
+    #how.on, #runs.on { display: block; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; } pre.code { height: auto; max-height: 480px; margin-top: 16px; font-size: 14px; } .badges { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 16px; } .badge { height: 508px; } .badge::before { height: 60px; }
+    .ask { grid-template-columns: minmax(0, 1fr); gap: 10px; } #f-name { font-size: 22px; } .opts .sp { margin: 0; } .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; } .stage.idle { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .stage.idle .nm small { display: none; } .stage.idle .nm { font-size: 14px; }
+    .tri, .duo, .cols { grid-template-columns: minmax(0, 1fr); } .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } .count { font-size: 120px; } .race > div { grid-template-columns: 84px minmax(0, 1fr); font-size: 15px; gap: 10px; } .race { --h: 44px; } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body>
-<header class="side">
-  <h1>AI 소비자 패널</h1>
+<body data-t="home">
+<header class="bar">
+  <button class="brand" data-t="home">AI 소비자 패널</button>
   <nav id="tabs" aria-label="시연 순서">
-    <button data-t="how" class="on"><i>1</i>작동 원리 · 코드</button>
-    <button data-t="panel"><i>2</i>패널 소개</button>
-    <button data-t="live"><i>3</i>라이브 테스트</button>
-    <button data-t="runs"><i>4</i>테스트 기록</button>
-    <button data-t="valid"><i>5</i>얼마나 맞나 (검증)</button>
-    <button data-t="biz"><i>6</i>회사에서 쓰는 법</button>
+    <button data-t="how"><i>1</i>작동 원리</button><button data-t="panel"><i>2</i>패널 소개</button><button data-t="live"><i>3</i>라이브 테스트</button><button data-t="runs"><i>4</i>테스트 기록</button><button data-t="valid"><i>5</i>얼마나 맞나</button><button data-t="biz"><i>6</i>회사에서 쓰는 법</button>
   </nav>
-  <p>숫자키 1~6으로도 넘어갑니다</p>
+  <div class="mode" id="mode" role="group" aria-label="데이터 버전"><button data-m="us">세포라판 $</button><button data-m="ko">한국판 ₩</button></div>
 </header>
-
+<div id="mock" class="panelmsg" hidden>화면 확인용 가짜 데이터입니다. 실제 분석 결과가 아닙니다.</div>
 <main>
-  <div class="top">
-    <div><h2 id="title"></h2><p class="sub" id="sub"></p></div>
-    <div class="mode" id="mode" role="group" aria-label="데이터 버전">
-      <button data-m="us">세포라판 · $</button><button data-m="ko">한국판 · ₩</button>
-    </div>
-  </div>
-  <div id="mock" class="mock" hidden>화면 확인용 가짜 데이터입니다. 실제 분석 결과가 아닙니다.</div>
+  <section id="home">
+    <h1><span><b>출시 전에</b></span><span><b>먼저 물어봤다</b></span></h1>
+    <div class="cta"><p>실제 리뷰 <strong id="home-n"></strong>으로 만든<br>피부 타입별 가상 소비자</p><button class="big" data-t="live">패널에게 물어보기</button></div>
+    <div class="crowd" id="crowd"></div>
+  </section>
 
-  <section id="how" class="on">
-    <div class="facts" id="facts"></div>
+  <section id="how">
     <div class="flow" id="flow"></div>
-    <div class="how">
-      <div>
-        <p class="easy" id="s-easy"></p>
-        <h3>하는 일</h3><p id="s-what"></p>
-        <h3>왜 이렇게 했나</h3><p id="s-why"></p>
-        <div style="margin-top:16px" id="s-tags"></div>
-        <h3>데이터가 이렇게 바뀐다 <span class="muted">(모양 예시, 실제 값 아님)</span></h3>
-        <div id="s-ex"></div>
-      </div>
-      <div>
-        <pre class="code" tabindex="0" aria-label="이 단계의 코드"><code id="s-code" class="language-python"></code></pre>
-        <p class="muted ko-only" style="margin-top:12px" hidden>코드는 세포라판 기준입니다. 한국판은 피부 타입을 리뷰 본문에서 찾고(“건성인데”), 한국어 임베딩을 씁니다.</p>
-      </div>
-    </div>
+    <div class="txt" id="txt"></div>
+    <pre class="code" tabindex="0" aria-label="이 단계의 코드"><code id="s-code" class="language-python"></code></pre>
   </section>
 
   <section id="panel"><div class="badges" id="cards"></div></section>
 
   <section id="live">
-    <form class="concept" id="concept">
-      <label id="lbl-name" for="f-name"></label>
-      <input type="text" name="product_name" id="f-name" autocomplete="off">
+    <form class="ask" id="concept">
+      <label class="t" id="lbl-name" for="f-name"></label>
+      <input type="text" name="product_name" id="f-name" autocomplete="off" spellcheck="false">
+      <button class="big" id="go" disabled>패널에게 묻기</button>
       <div class="opts">
         <label>브랜드 <input type="text" name="brand_name" id="f-brand" style="width:112px"></label>
-        <label class="us-only">가격($) <input type="number" name="price_usd" value="38" min="1" max="500" style="width:76px"></label>
-        <label class="ko-only" hidden>가격(원) <input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000" style="width:104px"></label>
-        <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:56px"> 명</label>
+        <label class="us-only">가격($) <input type="number" name="price_usd" value="38" min="1" max="500" style="width:72px"></label>
+        <label class="ko-only" hidden>가격(원) <input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000" style="width:100px"></label>
+        <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:54px"> 명</label>
         <label><input type="checkbox" name="with_control" checked>근거 없는 AI와 비교</label>
-        <input type="text" name="tester" placeholder="테스터 이름" aria-label="테스터 이름(기록용)" style="width:116px;margin:0">
-        <input type="password" name="passcode" id="passcode" placeholder="시연 비밀번호" aria-label="시연 비밀번호" style="width:132px;margin:0" hidden>
-        <button class="go" id="go" disabled>패널에게 묻기</button>
+        <input type="text" name="tester" placeholder="테스터 이름" aria-label="테스터 이름(기록용)" style="width:112px">
+        <input type="password" name="passcode" id="passcode" placeholder="시연 비밀번호" aria-label="시연 비밀번호" style="width:128px" hidden>
+        <span class="sp" id="demos"></span>
       </div>
     </form>
-    <div class="bar2"><div id="live-msg" role="status"></div><span id="demos"></span></div>
-    <div class="res" id="live-out"></div>
+    <div id="live-msg" role="status"></div>
+    <div class="stage idle" id="stage"></div>
   </section>
 
-  <section id="runs"><div id="runs-out"></div></section>
+  <section id="runs"><div><div class="count" id="count"></div><h2>번의 테스트가<br>기록됐다</h2><p class="dim">한 번 돌릴 때마다 GitHub에 커밋 1개</p></div><div id="runs-out"></div></section>
 
   <section id="valid">
-   <div class="us-only">
-    <div class="panel lead">
-      <div id="means"></div>
-      <p>AI가 실제 소비자보다 <b>짜게</b> 줬습니다. 패널과 근거 없는 AI의 차이는 오차 범위 안입니다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 용도</b>로 씁니다.</p>
+    <div class="us-only">
+      <h2>별점은 평균값이 이겼다</h2>
+      <p class="lead" id="lead"></p>
+      <div class="race" id="r-mae" aria-label="별점 오차"></div>
+      <div class="tri">
+        <div class="box"><h3>추천률 오차</h3><div class="dim">짧을수록 실제와 가깝다</div><div class="race" id="r-rec"></div></div>
+        <div class="box"><h3>무엇을 말하나</h3><div class="dim">토픽 분포 거리 평균, 짧을수록 가깝다</div><div class="race" id="r-js"></div></div>
+        <div class="box" id="voice-card"><h3>말투가 닮았나</h3><div class="dim">실제 리뷰와의 유사도, 길수록 닮았다</div><div class="race" id="r-voice"></div></div>
+      </div>
     </div>
-    <div class="two gap">
-      <div class="panel"><h3>별점 오차</h3><div class="muted">짧을수록 실제와 가깝다 (MAE, 점)</div><div class="bars" id="bar-mae"></div></div>
-      <div class="panel"><h3>추천률 오차</h3><div class="muted">짧을수록 실제와 가깝다</div><div class="bars" id="bar-rec"></div></div>
-      <div class="panel"><h3>무엇을 말하나</h3><div class="muted">토픽 분포 거리, 왼쪽일수록 실제와 가깝다 (Jensen-Shannon)</div><div class="key"><span style="--c:var(--accent)">우리 패널</span><span style="--c:var(--control)">근거 없는 AI</span></div><div id="js-us"></div></div>
-      <div class="panel" id="voice-card"><h3>말투가 닮았나</h3><div class="muted">실제 리뷰와의 유사도, 길수록 닮았다</div><div class="bars" id="bar-voice"></div></div>
+    <div class="ko-only" hidden>
+      <h2 id="ko-h"></h2>
+      <p class="lead">다른 피부 타입보다 유독 많이 말하는 것. 전체 리뷰가 1배, 15건 이상만.</p>
+      <div class="race" id="r-lift" style="--h:38px"></div>
+      <div class="duo" id="ko-rate"><div class="box"><h3>별점 추정이 맞나</h3><div class="dim" id="rk"></div><div class="race" id="r-knn"></div></div><div class="box"><h3>한국 리뷰에 붙여 보니</h3><div class="dim">표현별 추정 별점 (한국 공개 데이터에는 별점이 없다)</div><div class="race" id="r-ko"></div></div></div>
     </div>
-   </div>
-   <div class="ko-only" hidden>
-    <div class="panel"><h3>다른 피부 타입보다 유독 많이 말하는 것</h3><div class="muted">전체 리뷰 대비 배수 (1배 = 평균, 15건 이상만)</div><div class="bars" id="bar-lift"></div></div>
-    <div class="two gap" id="ko-rate-card">
-      <div class="panel"><h3>별점 추정, 세포라 안에서 맞혀 보기</h3><div class="muted">비슷한 리뷰 <span id="rk"></span>개의 별점 평균. 짧을수록 정확 (MAE, 점)</div><div class="bars" id="bar-rate-val"></div></div>
-      <div class="panel"><h3>한국 리뷰에 붙여 보니</h3><div class="muted">표현별 추정 별점</div><div class="bars" id="bar-rate-ko"></div></div>
-    </div>
-    <div class="panel gap" id="ko-js-card"><h3>무엇을 말하나</h3><div class="muted">토픽 분포 거리, 왼쪽일수록 실제와 가깝다</div><div class="key"><span style="--c:var(--accent)">우리 패널</span><span style="--c:var(--control)">근거 없는 AI</span></div><div id="js-ko"></div></div>
-    <p class="muted">한국 공개 데이터에는 별점이 없어서 세포라 기준으로 추정했습니다.</p>
-   </div>
   </section>
 
   <section id="biz">
+    <h2>약한 컨셉부터 거른다</h2>
     <ol class="six" id="biz-flow"></ol>
-    <div class="two" style="gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr))">
-      <div><h3>서비스가 돌아가는 순서</h3><p style="margin:8px 0"><span class="chip">화면 index.html</span><span class="chip">서버 api/panel.py</span><span class="chip">Claude</span><span class="chip">GitHub 기록</span></p>
-        <ul class="plain"><li>코드를 GitHub에 올리면 Vercel이 자동으로 다시 배포한다</li><li>API 키와 저장소 토큰은 화면 코드에 없다</li></ul></div>
-      <div><h3>왜 GitHub에 쌓나</h3><ul class="plain"><li>누가 어떤 조건으로 테스트했는지 커밋으로 남는다</li><li>점수가 높았던 컨셉이 출시 후에도 잘 됐는지 비교할 수 있다</li></ul></div>
-      <div><h3>한계</h3><ul class="plain" id="limits"></ul></div>
+    <div class="cols">
+      <div><h3>돌아가는 순서</h3><ul><li>화면 → 서버 함수 → Claude → GitHub 기록</li><li>API 키는 화면 코드에 없다</li></ul></div>
+      <div><h3>왜 GitHub에 쌓나</h3><ul><li>누가 어떤 조건으로 테스트했는지 남는다</li><li>출시 후 실제 성과와 비교할 수 있다</li></ul></div>
+      <div><h3>한계</h3><ul id="limits"></ul></div>
     </div>
   </section>
 </main>
+<dialog id="dlg"></dialog>
 
 <script>
 const SKIN = { dry: "건성", oily: "지성", combination: "복합성", normal: "중성", sensitive: "민감성", control: "대조군" };
+const NAME = { dry: "김수분", oily: "이산뜻", combination: "박반반", normal: "최무난", sensitive: "정순한", control: "근거 없는 AI" };
 const ORDER = ["dry", "oily", "combination", "normal", "sensitive", "control"];
 const color = s => `var(--${s})`;
-// ---------- 가상 패널원: 증명사진 구도의 SVG 일러스트 (AI 이미지 생성 비용 0) ----------
-const PERSONA = {
-  dry:         { name: "김수분", code: "DRY" },
-  oily:        { name: "이산뜻", code: "OIL" },
-  combination: { name: "박반반", code: "CMB" },
-  normal:      { name: "최무난", code: "NRM" },
-  sensitive:   { name: "정순한", code: "SEN" },
-  control:     { name: "근거 없는 AI", code: "CTL" },
+const $ = id => document.getElementById(id), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- 캐릭터: 피부 타입을 모양으로 (건성 = 갈라진 가장자리, 지성 = 흐르는 방울, 복합성 = 반반, 민감성 = 삐죽삐죽 + 홍조) ----------
+const polar = (f, a = 0, b = 360) => { let p = ""; for (let t = a; t <= b; t += 3) { const r = t * Math.PI / 180, q = f(r); p += `${p ? "L" : "M"}${(100 + q * Math.sin(r)).toFixed(1)} ${(100 - q * Math.cos(r)).toFixed(1)}`; } return p + "Z"; };
+const SHAPE = {
+  dry: polar(t => 76 + 4.5 * Math.cos(11 * t) + 2 * Math.sin(5 * t)), oily: "M100 14C118 44 178 72 178 118C178 158 146 176 100 176C54 176 22 158 22 118C22 72 82 44 100 14Z",
+  combination: polar(t => 78 / Math.pow(Math.abs(Math.sin(t)) ** 4 + Math.abs(Math.cos(t)) ** 4, .25)), normal: polar(() => 78), sensitive: polar(t => 72 + 10 * Math.cos(14 * t)),
+  control: "M44 30H156Q178 30 178 52V154Q178 176 156 176H44Q22 176 22 154V52Q22 30 44 30Z",
 };
-const HEX = { dry: "#c0846a", oily: "#b07d1e", combination: "#7d6ca8", normal: "#4f7cac", sensitive: "#c2607f", control: "#87918d" };
-function avatar(seg) {
-  const c = HEX[seg] || "#9aa3a0", bg = `color-mix(in srgb, ${c} 16%, white)`;
-  if (seg === "control") return `<svg viewBox="0 0 120 150" role="img" aria-label="대조군 AI 로봇"><rect width="120" height="150" fill="#eef1f0"/>
-    <rect x="22" y="118" width="76" height="40" rx="14" fill="#c3cbc8"/><rect x="54" y="100" width="12" height="20" fill="#aeb8b4"/>
-    <line x1="60" y1="22" x2="60" y2="36" stroke="#8c9793" stroke-width="3"/><circle cx="60" cy="20" r="5" fill="${c}"/>
-    <rect x="30" y="36" width="60" height="66" rx="16" fill="#d5dcd9" stroke="#aeb8b4" stroke-width="2"/>
-    <rect x="38" y="52" width="44" height="22" rx="8" fill="#56625d"/><circle cx="50" cy="63" r="4" fill="#e3f1ed"/><circle cx="70" cy="63" r="4" fill="#e3f1ed"/>
-    <rect x="48" y="84" width="24" height="4" rx="2" fill="#8c9793"/></svg>`;
-  const skin = { dry: "#f1cdb3", oily: "#e9c19d", combination: "#f3d2bc", normal: "#e6b994", sensitive: "#f6d6c6" }[seg];
-  const hair = { dry: "#3b2a22", oily: "#2a211d", combination: "#4a3326", normal: "#231c19", sensitive: "#5a3a2c" }[seg];
-  const back = {
-    dry: `<path d="M30 62 Q28 30 60 26 Q92 30 90 62 L92 128 L28 128 Z" fill="${hair}"/>`,
-    oily: `<path d="M32 60 Q30 28 60 25 Q90 28 88 60 L88 96 L32 96 Z" fill="${hair}"/>`,
-    combination: `<path d="M33 60 Q31 28 60 25 Q89 28 87 60 L86 84 L34 84 Z" fill="${hair}"/><circle cx="91" cy="40" r="11" fill="${hair}"/>`,
-    normal: ``,
-    sensitive: `<path d="M28 64 Q24 28 60 24 Q96 28 92 64 Q98 92 90 118 L30 118 Q22 92 28 64 Z" fill="${hair}"/>`,
-  }[seg];
-  const front = {
-    dry: `<path d="M36 58 Q38 32 60 31 Q84 32 84 58 Q72 44 60 44 Q46 44 36 58 Z" fill="${hair}"/>`,
-    oily: `<path d="M35 54 Q60 40 85 54 L85 48 Q60 32 35 48 Z" fill="${hair}"/>`,
-    combination: `<path d="M36 56 Q36 30 62 30 Q86 32 84 56 Q70 38 50 46 Q42 50 36 56 Z" fill="${hair}"/>`,
-    normal: `<path d="M36 54 Q34 28 60 27 Q86 28 84 54 Q80 42 72 40 Q60 44 48 40 Q40 42 36 54 Z" fill="${hair}"/>`,
-    sensitive: `<path d="M34 58 Q36 30 60 30 Q84 30 86 58 Q76 42 60 42 Q44 42 34 58 Z" fill="${hair}"/><path d="M36 46 Q60 34 84 46" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-  }[seg];
-  const blush = seg === "sensitive" ? 0.55 : seg === "dry" ? 0.35 : 0.2;
-  return `<svg viewBox="0 0 120 150" role="img" aria-label="${SKIN[seg]} 가상 패널원"><rect width="120" height="150" fill="${bg}"/>
-    ${back}
-    <path d="M14 150 Q16 116 60 112 Q104 116 106 150 Z" fill="${c}"/><path d="M48 112 L60 128 L72 112 Z" fill="#fff" opacity=".9"/>
-    <rect x="52" y="92" width="16" height="22" rx="6" fill="${skin}"/>
-    <ellipse cx="60" cy="64" rx="25" ry="31" fill="${skin}"/>
-    <ellipse cx="35" cy="66" rx="4" ry="6" fill="${skin}"/><ellipse cx="85" cy="66" rx="4" ry="6" fill="${skin}"/>
-    ${front}
-    <path d="M47 57 Q51 55 55 57" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M65 57 Q69 55 73 57" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <ellipse cx="51" cy="65" rx="2.6" ry="3.2" fill="#2b2220"/><ellipse cx="69" cy="65" rx="2.6" ry="3.2" fill="#2b2220"/>
-    <circle cx="46" cy="75" r="5" fill="#e98a8a" opacity="${blush}"/><circle cx="74" cy="75" r="5" fill="#e98a8a" opacity="${blush}"/>
-    <path d="M58 70 Q60 74 62 70" stroke="#c9967a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <path d="M53 81 Q60 86 67 81" stroke="#a5524a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const mouthD = m => `M${80 - m * 3} ${134 - m * 4}Q100 ${134 + m * 24} ${120 + m * 3} ${134 - m * 4}`;
+const moodOf = avg => Math.max(-1, Math.min(1, (avg - 3.4) / 1.1));   // 평균 별점 → 입꼬리
+function ch(s, mood = .55) {
+  const K = "#06231d", leg = `color-mix(in srgb, ${color(s)} 72%, black)`, bot = s === "control";
+  const eye = x => bot ? `<rect x="${x - 15}" y="84" width="30" height="30" rx="7" fill="#e9fff8"/><rect class="pupil" x="${x - 6}" y="93" width="12" height="12" rx="2" fill="${K}"/>`
+    : `<ellipse cx="${x}" cy="98" rx="16" ry="19" fill="#fff"/><circle class="pupil" cx="${x}" cy="99" r="9" fill="${K}"/>`;
+  const extra = {
+    dry: `<path d="M40 62l13 10-5 11 12 8M152 132l-12 6 3 11-10 8M120 30l-4 13 9 6" fill="none" stroke="${leg}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 44l10-3-2 10zM14 138l-8 5 9 5z" fill="${color(s)}"/>`,
+    oily: `<path d="M56 108C56 88 70 74 84 64" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".95"/><circle cx="52" cy="126" r="5.5" fill="#fff"/><path d="M160 166q0 22 8 22t8-14q0-12-7-24z" fill="${color(s)}"/>`,
+    combination: `<path d="${polar(t => 78 / Math.pow(Math.abs(Math.sin(t)) ** 4 + Math.abs(Math.cos(t)) ** 4, .25), 0, 180)}" fill="#fff" opacity=".5"/>`,
+    normal: `<path d="M100 24c-2-14 6-22 20-22 0 14-8 22-20 22z" fill="${leg}"/>`,
+    sensitive: `<ellipse cx="50" cy="124" rx="14" ry="9" fill="#ff3d7f" opacity=".6"/><ellipse cx="150" cy="124" rx="14" ry="9" fill="#ff3d7f" opacity=".6"/><path d="M56 74l22-8M144 74l-22-8" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`,
+    control: `<path d="M100 30V8" stroke="${leg}" stroke-width="7"/><circle cx="100" cy="6" r="9" fill="#ff7a59"/><rect x="40" y="62" width="120" height="92" rx="18" fill="#06231d" opacity=".82"/>`,
+  }[s];
+  return `<svg class="ch" viewBox="0 -6 200 216" role="img" aria-label="${SKIN[s]} 캐릭터" style="view-transition-name:c-${s};--dl:-${ORDER.indexOf(s) * .7}s">
+    <path d="M78 168v34h-12M122 168v34h12" fill="none" stroke="${leg}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="body"><path d="${SHAPE[s]}" fill="${color(s)}"/>${extra}<g class="eye">${eye(74)}${eye(126)}</g><path class="mouth" style="d:path('${mouthD(mood)}')" d="${mouthD(mood)}" fill="none" stroke="${bot ? "#e9fff8" : K}" stroke-width="7" stroke-linecap="round"/></g></svg>`;
 }
+const setMood = (el, m) => { const p = el.querySelector(".mouth"); p.style.d = `path('${mouthD(m)}')`; p.setAttribute("d", mouthD(m)); };
+// 눈이 마우스를 따라간다
+let raf = 0;
+addEventListener("pointermove", e => { if (raf || CALM) return; raf = requestAnimationFrame(() => { raf = 0; $$("section.on .ch").forEach(c => { const r = c.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 160); c.style.setProperty("--px", x / d * 7 * k + "px"); c.style.setProperty("--py", y / d * 8 * k + "px"); }); }); });
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
-const price = p => p.price_krw != null ? won(p.price_krw) : "$" + p.price_usd;
+const price = p => p.price_krw != null ? Math.round(p.price_krw).toLocaleString("ko-KR") + "원" : "$" + p.price_usd;
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+const topic = t => esc(t.replace(/^T\d+\s/, "").replace(/\(.*\)$/, ""));
+// 숫자 올라가기 (끝값은 화면이 숨겨져 있어도 반드시 맞춘다)
+function count(el, to, dec = 0, ms = 900, after = 0, suf = "") {
+  const put = v => el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString()) + suf, id = el._c = {};
+  if (CALM) return put(to);
+  put(0);
+  setTimeout(() => { const t0 = performance.now(); const f = t => { if (el._c !== id) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); put(to * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(() => { if (el._c === id) { el._c = null; put(to); } }, ms + 80); }, after);
+}
 // 오프라인판(USB)은 데이터가 window.__DATA 에 들어 있다 → fetch 없이 연다
 const OFF = window.__DATA || null;
 const get = async f => { const k = f.replace(/^data\//, "").replace(/\.json$/, ""); if (OFF) return OFF[k] ?? null;
   try { const r = await fetch(f); return r.ok ? await r.json() : null; } catch { return null; } };
-const $ = id => document.getElementById(id);
 
 // 세포라판(달러) / 한국판(원화) — 주소에 ?m=ko 를 붙이면 한국판으로, #live 를 붙이면 그 화면으로 열린다
 const MODES = {
   us: { name: "새 제품 컨셉 (리뷰 데이터가 영어라 영어 권장)", product: "Ceramide Barrier Gel Cream – lightweight, fragrance-free, 50ml", brand: "NewBrand",
-        limits: ["세포라 영어 리뷰어를 닮은 패널이다. 한국 시장은 한국판으로 따로 만들었다", "실제 조사를 대체하지 않고, 조사 전에 거르는 용도다"] },
+        limits: ["세포라 영어 리뷰어를 닮은 패널이다", "조사를 대체하지 않고, 조사 전에 거른다"] },
   ko: { name: "새 제품 컨셉", product: "지성·트러블 피부를 위한 가벼운 세라마이드 수분 젤 50ml", brand: "뉴브랜드",
-        limits: ["피부 타입을 리뷰에 스스로 밝힌 사람만 잡힌다", "공개 데이터에 별점이 없어 세포라 기준으로 추정했다", "실제 조사를 대체하지 않고, 조사 전에 거르는 용도다"] },
-};
-const TITLES = {
-  how:   { us: ["실제 리뷰로 가상 소비자를 만드는 6단계", "단계를 누르면 그 단계의 코드가 나옵니다"] },
-  panel: { us: ["피부 타입별 가상 소비자 4명", "세포라 실제 리뷰 통계로 만들었습니다"], ko: ["피부 타입이 다르면 하는 말도 다르다", "한국어 실제 리뷰 통계로 만들었습니다. 별점은 세포라 기준 추정"] },
-  live:  { us: ["출시 전에 먼저 물어보기", "컨셉을 적으면 피부 타입별 가상 소비자가 바로 반응합니다"] },
-  runs:  { us: ["테스트할 때마다 기록이 남는다", "한 번 돌릴 때마다 GitHub에 커밋 1개"] },
-  valid: { us: ["별점은 평균값이 이겼다. 패널은 걱정을 듣는 데 쓴다", "제품 × 피부 타입 20칸을, 숨겨 둔 실제 리뷰로 채점했습니다"], ko: ["한국에서도 피부 타입마다 말하는 이유가 다르다", "패널에 넣은 근거와 별점 추정 확인"] },
-  biz:   { us: ["설문·FGI 전에 약한 컨셉부터 거른다", "브랜드 팀이 쓰는 순서. 민트색이 이 서비스가 하는 일"] },
+        limits: ["피부 타입을 리뷰에 밝힌 사람만 잡힌다", "별점은 세포라 기준 추정이다", "조사를 대체하지 않고, 조사 전에 거른다"] },
 };
 let MODE = new URLSearchParams(location.search).get("m") === "ko" ? "ko" : (localStorage.getItem("panel-mode") || "us");
-let TAB = "how", LIVE = null;   // LIVE: 이 주소에서 AI를 부를 수 있나 (null = 확인 중)
-let D = {};  // 불러온 데이터
+let TAB = "home", LIVE = null, BUSY = false, SHOWN = null;   // LIVE: 이 주소에서 AI를 부를 수 있나 (null = 확인 중)
+let D = {};
 
-// 화면 이동
-function title() { const t = TITLES[TAB][MODE] || TITLES[TAB].us; $("title").textContent = t[0]; $("sub").textContent = t[1]; }
-function go(t) {
-  if (!TITLES[t]) return;
-  TAB = t; title();
-  document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === t));
+// ---------- 화면 이동 ----------
+function swap(fn, e) {   // 누른 자리에서 원이 퍼지며 바뀐다
+  const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null;
+  if (r) { document.documentElement.style.setProperty("--cx", r.left + r.width / 2 + "px"); document.documentElement.style.setProperty("--cy", r.top + r.height / 2 + "px"); }
+  if (!document.startViewTransition || CALM || document.hidden) return fn();
+  const t = document.startViewTransition(fn); t.ready.catch(() => {}); t.finished.catch(() => {});
+}
+function show(t) {
+  TAB = t; document.body.dataset.t = t;
+  $$("#tabs button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
+  $$("section").forEach(s => s.classList.toggle("on", s.id === t));
   history.replaceState(null, "", "#" + t); scrollTo(0, 0);
-  if (t === "valid") animateBars();
-  if (t === "runs") loadRuns();
+  if (t === "home") homeCount(); if (t === "runs") loadRuns();
 }
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
-document.querySelectorAll("#mode button").forEach(b => b.onclick = () => setMode(b.dataset.m));
-addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input")) return; const b = document.querySelectorAll("#tabs button")[+e.key - 1]; if (b) b.click(); });
+const go = (t, e) => { if ($(t) && t !== TAB) swap(() => show(t), e); };
+$$("[data-t]:not(body)").forEach(b => b.onclick = e => go(b.dataset.t, e));
+$$("#mode button").forEach(b => b.onclick = e => { if (b.dataset.m !== MODE && !BUSY) swap(() => setMode(b.dataset.m), e); });
+addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, dialog")) return; if (e.key === "0") return $$(".brand")[0].click(); const b = /^[1-6]$/.test(e.key) && $$("#tabs button")[e.key - 1]; if (b) b.click(); });
 
-// 그래프 조각
-function bars(el, rows, max, fmt = v => v.toFixed(2)) {
-  $(el).innerHTML = rows.map(r => `<div class="row"><span>${r.label}</span><div class="bar" data-w="${(r.v / max) * 100}" style="background:${r.c}"></div><b>${fmt(r.v)}</b></div>`).join("");
-}
-function animateBars() { requestAnimationFrame(() => document.querySelectorAll(".bar").forEach(b => b.style.width = b.dataset.w + "%")); }
-const barList = (o, c, fmt) => { const e = Object.entries(o), m = Math.max(...e.map(x => x[1])); return `<div class="bl" style="--c:${c}">${e.map(([t, v]) => `<div style="--w:${v / m * 100}%"><span>${esc(t.replace(/^T\d+\s/, "").replace(/\(.*\)$/, ""))}</span><b>${fmt(v)}</b></div>`).join("")}</div>`; };
-const jsRows = (el, J) => $(el).innerHTML = J.filter(r => r.skin_type !== "평균").map(r => `<div class="lr j"><b>${SKIN[r.skin_type]}</b><div class="track"><i style="--x:${r.control / .5 * 100}%;--c:var(--control)"></i><i style="--x:${r.persona / .5 * 100}%;--c:var(--accent)"></i></div><span><b class="ok">${r.persona.toFixed(2)}</b> <span class="muted">/ ${r.control.toFixed(2)}</span></span></div>`).join("");
 const segsOf = P => ORDER.filter(s => s in P);
+const panelOf = () => MODE === "ko" ? D.PK : D.P;
 const liftOf = c => c.distinctive_aspects || c.distinctive_topics || {};
+const race = (el, rows, max, fmt = v => v.toFixed(2)) => $(el).innerHTML = rows.map((r, i) => `<div><span>${r.l}</span><i style="--w:${r.v / max * 100}%;--c:${r.c};--i:${i}${r.f ? `;color:${r.f}` : ""}">${fmt(r.v)}</i></div>`).join("");
+const homeCount = () => count($("home-n"), Object.values(panelOf()).reduce((a, p) => a + p.n_reviews, 0), 0, 1600, 300, "건");
 
 function setMode(m) {
-  if (m === "ko" && !D.PK) return;
+  if (m === "ko" && !D.PK) m = "us";
   MODE = m; localStorage.setItem("panel-mode", m);
   const u = new URL(location); m === "ko" ? u.searchParams.set("m", "ko") : u.searchParams.delete("m"); history.replaceState(null, "", u);
-  document.querySelectorAll("#mode button").forEach(b => { b.classList.toggle("on", b.dataset.m === m); b.setAttribute("aria-pressed", b.dataset.m === m); });
-  document.querySelectorAll(".us-only").forEach(e => e.hidden = m !== "us");
-  document.querySelectorAll(".ko-only").forEach(e => e.hidden = m !== "ko");
-  document.querySelectorAll(".us-only input, .ko-only input").forEach(i => i.disabled = i.closest("[hidden]") !== null);
-  const M = MODES[m], P = m === "ko" ? D.PK : D.P;
-  title();
+  $$("#mode button").forEach(b => { b.classList.toggle("on", b.dataset.m === m); b.setAttribute("aria-pressed", b.dataset.m === m); });
+  $$(".us-only").forEach(e => e.hidden = m !== "us"); $$(".ko-only").forEach(e => e.hidden = m !== "ko");
+  $$(".us-only input, .ko-only input").forEach(i => i.disabled = i.closest("[hidden]") !== null);
+  const M = MODES[m], P = panelOf(), segs = segsOf(P);
   $("lbl-name").textContent = M.name; $("f-name").value = M.product; $("f-brand").value = M.brand;
   $("limits").innerHTML = M.limits.map(x => `<li>${x}</li>`).join("");
   $("mock").hidden = !(m === "us" && D.mock);
-  $("live-out").innerHTML = ""; liveHint();
+  $("crowd").innerHTML = [...segs, "control"].map((s, i) => `<div style="--i:${i}">${ch(s)}</div>`).join("");
+  if (TAB === "home") homeCount();
+  idle();
 
-  const n = Object.values(P).reduce((a, p) => a + p.n_reviews, 0).toLocaleString() + "건", team = ["가상 패널", Object.keys(P).length + "팀"];
-  $("facts").innerHTML = (m === "us" ? [["학습에 쓴 실제 리뷰", n], ["채점용으로 숨겨 둔 리뷰", "34,552건"], team]
-    : [["한국어 화장품 리뷰", "45,050건"], ["그중 피부 타입이 드러난 학습 리뷰", n], team]).map(([t, v]) => `<span>${t} <b>${v}</b></span>`).join("");
-
-  // 패널 카드 (사원증)
-  $("cards").innerHTML = segsOf(P).map(seg => { const c = P[seg];
-    return `<article class="badge" style="--c:${color(seg)}">
-      <div class="pic">${avatar(seg)}</div><div class="id"><b>${PERSONA[seg].name}</b><span>${SKIN[seg]}</span></div>
-      <div class="in">${c.avg_rating != null ? `<div class="score"><b>${c.avg_rating.toFixed(2)}</b><span class="muted">${m === "us" ? `점 · 추천률 ${Math.round(c.recommend_rate * 100)}%` : "점 (추정)"}</span></div>` : ""}
-        ${m === "ko" ? `<h3>다른 피부보다 유독 많이</h3>${barList(liftOf(c), color(seg), v => v.toFixed(1) + "배")}` : ""}
-        <h3>자주 말하는 주제</h3>${barList(Object.fromEntries(Object.entries(c.top_topics).slice(0, m === "ko" ? 3 : 4)), m === "ko" ? "var(--control)" : color(seg), v => Math.round(v * 100) + "%")}
-        <blockquote>“${esc(c.sample_reviews[0] || "")}”</blockquote></div>
-      <footer><span>실제 리뷰 ${c.n_reviews.toLocaleString()}건</span><span>가상 인물</span></footer></article>`; }).join("");
+  // 사원증: 누르면 뒤집혀서 실제 리뷰가 나온다
+  $("cards").innerHTML = segs.map((s, i) => { const c = P[s], lift = Object.entries(liftOf(c)).sort((a, b) => b[1] - a[1]), ko = m === "ko" && lift.length;
+    const list = ko ? lift.slice(1) : Object.entries(c.top_topics).slice(0, 3), mx = ko ? lift[0][1] : Math.max(...list.map(x => x[1]));
+    return `<article class="badge" style="--c:${color(s)};--i:${i}"><div class="flip">
+      <div class="face"><div class="pic">${ch(s)}</div><div class="row"><h2>${NAME[s]}</h2><span>${SKIN[s]}</span></div>
+        <div class="hero">${ko ? `<small>유독 많이 말한다, ${esc(lift[0][0])}</small>${lift[0][1].toFixed(1)}배` : `<small>실제 리뷰 평균 별점</small>${c.avg_rating.toFixed(2)}`}</div>
+        <div class="bl">${list.map(([t, v]) => `<div style="--w:${v / mx * 100}%"><span>${topic(t)}</span><span>${ko ? v.toFixed(1) + "배" : Math.round(v * 100) + "%"}</span></div>`).join("")}</div>
+        <footer><span>리뷰 ${c.n_reviews.toLocaleString()}건 · 가상 인물</span><button>리뷰 보기</button></footer></div>
+      <div class="face b" inert><h3>${NAME[s]}의 근거가 된 실제 리뷰</h3>${c.sample_reviews.map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${m === "ko" ? `별점 ${c.avg_rating} (세포라 기준 추정)` : `추천률 ${Math.round(c.recommend_rate * 100)}%`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
 
   if (m === "ko") {
-    const rows = segsOf(P).flatMap(s => Object.entries(liftOf(P[s])).slice(0, 2).map(([t, v]) => ({ label: `${SKIN[s]} · ${esc(t)}`, v, c: color(s) })));
-    bars("bar-lift", rows, Math.max(...rows.map(r => r.v)), v => v.toFixed(1) + "배");
-    $("ko-js-card").hidden = !D.JK; $("ko-rate-card").hidden = !D.RK;
-    if (D.RK) {
-      $("rk").textContent = D.RK.k;
-      bars("bar-rate-val", [{ label: "비슷한 리뷰로 추정", v: D.RK.mae_knn, c: "var(--accent)" }, { label: "평균값 찍기", v: D.RK.mae_mean, c: "var(--control)" }], 1);
-      bars("bar-rate-ko", [{ label: "인생템·재구매·강추", v: D.RK.pos, c: "var(--accent)" }, { label: "최악·환불·실망", v: D.RK.neg, c: "var(--control)" }], 5);
-    }
-    if (D.JK) jsRows("js-ko", D.JK);
+    const rows = segs.flatMap(s => Object.entries(liftOf(P[s])).slice(0, 2).map(([t, v]) => ({ l: `${SKIN[s]} ${topic(t)}`, v, c: color(s) }))).sort((a, b) => b.v - a.v).slice(0, 6);
+    race("r-lift", rows, rows[0].v, v => v.toFixed(1) + "배");
+    $("ko-h").textContent = `${rows[0].l}, ${rows[0].v.toFixed(1)}배`;
+    $("ko-rate").hidden = !D.RK;
+    if (D.RK) { $("rk").textContent = `세포라에서 비슷한 리뷰 ${D.RK.k}개로 맞혀 본 오차, 짧을수록 정확`; race("r-knn", [{ l: "우리 방법", v: D.RK.mae_knn, c: "var(--mint)" }, { l: "평균값 찍기", v: D.RK.mae_mean, c: "var(--control)" }], 1); race("r-ko", [{ l: "인생템·강추", v: D.RK.pos, c: "var(--mint)" }, { l: "최악·환불", v: D.RK.neg, c: "var(--control)" }], 5); }
   }
-  if (TAB === "valid") animateBars();
 }
+$("cards").onclick = e => { const b = e.target.closest(".badge"); if (!b) return; const on = b.classList.toggle("back"), [f, k] = $$(".face", b); f.inert = on; k.inert = !on; };
 
-(async () => {
-  const start = location.hash.slice(1);
-  const [P, S, J, E, V, STEPS, PK, JK, RK, demo] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "panel_topic_js_ko", "rating_check_ko", "demo_results"].map(n => get(`data/${n}.json`)));
-  D = { P, PK, JK, RK, demo: demo || [], mock: OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false) };
-  if (!PK) { $("mode").hidden = true; MODE = "us"; }
-
-  // 작동 원리
-  const names = Object.keys(STEPS);
-  const show = i => {
-    const s = STEPS[names[i]];
-    document.querySelectorAll("#flow button").forEach((b, j) => { b.className = j === i ? "on" : j < i ? "past" : ""; j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
-    $("s-easy").textContent = s.easy; $("s-what").textContent = s.what; $("s-why").textContent = s.why;
-    $("s-tags").innerHTML = `<span class="chip">${esc(s.where)}</span><span class="chip">${esc(s.ref)}</span>`;
-    const [h, ...rows] = s.example;
-    $("s-ex").innerHTML = `<table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
-    const html = window.hljs ? hljs.highlight(s.code, { language: "python" }).value : esc(s.code);
-    $("s-code").innerHTML = html.split("\n").map(l => `<span class="l">${l || " "}</span>`).join("");
-  };
-  $("flow").innerHTML = names.map((x, j) => `<button><i>${j + 1}</i>${esc(x.replace(/^\S\s/, ""))}</button>`).join("");
-  document.querySelectorAll("#flow button").forEach((b, j) => b.onclick = () => show(j));
-  show(0);
-
-  // 검증 (세포라판)
-  const lab = ["우리 패널", "근거 없는 AI", "평균값 찍기"], col = ["var(--accent)", "var(--control)", "var(--ink)"];
-  if (S) { bars("bar-mae", S.map((r, i) => ({ label: lab[i], v: r["평점 MAE"], c: col[i] })), .7); bars("bar-rec", S.map((r, i) => ({ label: lab[i], v: r["추천률 오차"], c: col[i] })), .25); }
-  if (E) {
-    const p = E.filter(r => r.mode === "persona"), c = E.filter(r => r.mode === "control");
-    $("means").innerHTML = [["실제 소비자", mean(p.map(r => r.real_rating)), "#fff"], ["우리 패널", mean(p.map(r => r.syn_rating)), "var(--mint)"], ["근거 없는 AI", mean(c.map(r => r.syn_rating)), "#9fb3ac"]]
-      .map(([t, v, k]) => `<div class="lr"><b>${t}</b><div class="track"><i style="--x:${(v - 1) / 4 * 100}%;--c:${k}"></i></div><b>${v.toFixed(2)}</b></div>`).join("") + `<div class="lr" style="min-height:0"><span></span><span class="muted" style="display:flex;justify-content:space-between"><span>1점</span><span>5점</span></span></div>`;
-  }
-  if (J) jsRows("js-us", J);
-  const v = V && V.find(r => r.skin_type === "평균");
-  $("voice-card").hidden = !v;
-  if (v) bars("bar-voice", [{ label: "실제 사람끼리", v: v["사람(나머지 절반)"], c: col[2] }, { label: lab[0], v: v.persona, c: col[0] }, { label: lab[1], v: v.control, c: col[1] }], 1);
-
-  $("biz-flow").innerHTML = [["컨셉 작성", "문구와 가격을 적는다"], ["패널 테스트", "피부 타입 4팀이 1분 안에 반응", 1], ["자동 기록", "누가 무엇을 돌렸는지 GitHub에", 1], ["컨셉 비교", "약한 안을 탈락시킨다"], ["실제 조사", "남은 1~2안만 설문과 FGI"], ["다시 검증", "출시 후 실제 리뷰로 매달"]]
-    .map(([t, d, us]) => `<li class="${us ? "us" : ""}"><b>${t}</b>${d}</li>`).join("");
-
-  if (D.demo.length) $("demos").innerHTML = `<span class="muted">12/10에 실제로 돌린 결과</span> ` + D.demo.map((d, i) => `<button class="ghost" data-i="${i}">${d.product.market === "ko" ? "한국판" : "세포라판"}</button>`).join(" ");
-  document.querySelectorAll("#demos button").forEach(b => b.onclick = () => { const d = D.demo[b.dataset.i]; setMode(d.product.market === "ko" ? "ko" : "us"); renderResult(d, "12/10에 미리 돌려 둔 결과"); });
-  setMode(MODE === "ko" && PK ? "ko" : "us");
-  if (TITLES[start]) go(start);
-  const st = OFF ? null : await get("api/runs");
-  LIVE = !!(st && st.live);
-  $("passcode").hidden = !LIVE || location.hostname === "localhost"; $("go").disabled = !LIVE;   // 내 노트북 시연판은 비밀번호가 필요 없다
-  if (!$("live-out").innerHTML) liveHint();
-})();
-
-// 라이브 테스트
-function liveHint() { $("live-msg").innerHTML = LIVE === false ? `<span class="muted">실시간 호출은 발표자 노트북에서만 됩니다. 실제로 돌린 결과를 눌러 보세요.</span>` : ""; }
-const who = s => `<div class="who">${avatar(s)}<div><b>${SKIN[s]}</b><span class="muted">${PERSONA[s].name}</span></div></div>`;
-const HEAD = `<div class="r h"><span></span><div class="ticks">${[1, 2, 3, 4, 5].map(i => `<span>${i}점</span>`).join("")}</div><span>가장 낮은 점수를 준 사람의 말</span></div>`;
-function resRow(seg, revs, i) {
-  if (!revs || !revs.length) return `<div class="r">${who(seg)}<span class="muted">응답 없음</span></div>`;
-  const avg = mean(revs.map(r => r.rating)), x = v => (v - 1) / 4 * 100, s = [...revs].sort((a, b) => a.rating - b.rating), seen = {};
-  const say = r => `<span class="pts">${r.rating}점${r.recommend ? " · 추천" : ""}</span>${esc(r.review)}`;
-  return `<div class="r" style="--c:${color(seg)}">${who(seg)}
-    <div class="scale" role="img" aria-label="평균 ${avg.toFixed(1)}점, 각각 ${s.map(r => r.rating).join(", ")}점">
-      ${s.map(r => { const k = seen[r.rating] = (seen[r.rating] || 0) + 1; return `<span class="pt" style="--x:calc(${x(r.rating)}% + ${(k - 1) * 10}px)"></span>`; }).join("")}<span class="avg" style="--x:${x(avg)}%">${avg.toFixed(1)}</span></div>
-    <div class="say">${say(s[0])}${s.length > 1 ? ` <button type="button" aria-expanded="false" aria-controls="all-${i}">${s.length}명 모두 보기</button>` : ""}</div>
-    <div class="all" id="all-${i}" hidden>${s.map(r => `<div>${say(r)}</div>`).join("")}</div></div>`;
+// ---------- 라이브 무대 ----------
+const actor = (s, inner = "", foot = "", at = 0, cls = "", off = true) => `<button type="button" class="actor ${cls}" data-s="${s}" style="--c:${color(s)};--at:${at}s" ${off ? "disabled" : ""}>${inner}<span class="pic">${ch(s)}</span>${foot}<span class="nm">${SKIN[s]}<small>${NAME[s]}</small></span></button>`;
+const team = () => [...segsOf(panelOf()), ...($("concept").with_control.checked ? ["control"] : [])];
+function say(t, err) { $("live-msg").textContent = t; $("live-msg").classList.toggle("err", !!err); }
+function idle() { SHOWN = null; $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(LIVE === false ? "실시간 호출은 발표자 노트북에서만 됩니다. 실제로 돌린 결과를 눌러 보세요" : ""); }
+$("concept").with_control.onchange = () => { if (!BUSY) idle(); };
+function shoot() {   // 질문이 다섯 명에게 날아간다
+  if (CALM) return; const a = $("go").getBoundingClientRect();
+  $$(".actor .pic").forEach((p, i) => { const b = p.getBoundingClientRect(), d = document.createElement("i"), x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 3; d.className = "shot"; document.body.append(d);
+    d.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 40}px) scale(1.2)`, offset: .45 }, { transform: `translate(${x1}px,${y1}px) scale(.4)` }], { duration: 620, delay: i * 70, easing: "ease-in", fill: "backwards" }).onfinish = () => d.remove(); setTimeout(() => d.remove(), 1500); });
 }
-$("live-out").onclick = e => { const b = e.target.closest("button"); if (!b) return; const a = $(b.getAttribute("aria-controls")); a.hidden = !a.hidden; b.setAttribute("aria-expanded", !a.hidden); b.textContent = a.hidden ? `${a.children.length}명 모두 보기` : "접기"; };
-// 결과 5줄이 한 화면에 다 들어오게 내린다 (좁은 화면은 위에 메뉴가 붙어 있어 그대로 둔다)
-const toResult = () => innerWidth > 900 && document.querySelector(".bar2").scrollIntoView({ behavior: "smooth" });
 function renderResult(d, msg) {
-  $("live-out").innerHTML = HEAD + ORDER.filter(s => s in d.results).map((s, i) => resRow(s, d.results[s], i)).join("");
-  $("live-msg").innerHTML = `<span class="ok">${esc(msg)}</span>`;
+  const list = ORDER.filter(s => d.results[s] && d.results[s].length), gap = CALM ? 0 : .42; SHOWN = d;
   $("f-name").value = d.product.product_name; $("f-brand").value = d.product.brand_name;
-  toResult();
+  $("stage").className = "stage"; $("stage").innerHTML = list.map((s, i) => { const r = [...d.results[s]].sort((a, b) => a.rating - b.rating)[0];
+    return actor(s, `<span class="say"><span>${esc(r.review)}</span></span>`, `<span class="score">0</span>`, i * gap, "hop", false); }).join("");
+  list.forEach((s, i) => { const a = $$(".actor")[i], avg = mean(d.results[s].map(r => r.rating)); a.setAttribute("aria-label", `${SKIN[s]} 평균 ${avg.toFixed(1)}점, 모든 답 보기`); count(a.querySelector(".score"), avg, 1, 700, i * gap * 1000); setTimeout(() => a.isConnected && setMood(a, moodOf(avg)), i * gap * 1000 + 250); });
+  say(`${msg} · 말풍선은 가장 낮은 점수를 준 사람, 숫자는 평균`);
 }
+$("stage").onclick = e => { const a = e.target.closest(".actor"); if (!a || !SHOWN) return; const s = a.dataset.s, g = $("dlg"); g.style.setProperty("--c", color(s));
+  g.innerHTML = `<h2>${SKIN[s]} ${SHOWN.results[s].length}명의 답</h2><div class="all">${[...SHOWN.results[s]].sort((x, y) => x.rating - y.rating).map(r => `<div><b>${r.rating}점</b><span>${esc(r.review)} ${r.recommend ? "<strong>추천</strong>" : ""}</span></div>`).join("")}</div><form method="dialog"><button class="big">닫기</button></form>`; g.showModal(); };
+$("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("concept").onsubmit = async e => {
-  e.preventDefault();
-  if (!LIVE || $("go").disabled) return;
-  const f = new FormData(e.target), body = Object.fromEntries(f), locked = document.querySelectorAll("#mode button, #demos button, #go");
-  body.with_control = f.get("with_control") === "on"; body.market = MODE;
-  const segs = [...segsOf(MODE === "ko" ? D.PK : D.P), ...(body.with_control ? ["control"] : [])];
-  $("live-out").innerHTML = HEAD + segs.map(s => `<div class="r">${who(s)}<div class="wait"></div><div class="wait"></div></div>`).join("");
-  locked.forEach(b => b.disabled = true); toResult();
-  const t0 = Date.now(), tick = () => $("live-msg").innerHTML = `<span class="ok">${segs.length}팀이 제품을 써 보는 중 · ${Math.round((Date.now() - t0) / 1000)}초</span>`, timer = setInterval(tick, 1000); tick();
+  e.preventDefault(); if (!LIVE || BUSY) return;
+  const f = new FormData(e.target), body = Object.fromEntries(f), lock = v => { BUSY = v; $("go").disabled = v; $$("#demos button").forEach(b => b.disabled = v); };
+  body.with_control = f.get("with_control") === "on"; body.market = MODE; lock(true); SHOWN = null;
+  const t = team(); $("stage").className = "stage"; $("stage").innerHTML = t.map(s => actor(s, `<span class="say dots"><i></i><i></i><i></i></span>`, "", .55, "think")).join(""); shoot();
+  const t0 = Date.now(), tick = () => say(`${t.length}팀이 써 보는 중 ${Math.round((Date.now() - t0) / 1000)}초`), timer = setInterval(tick, 1000); tick();
   try {
     const r = await fetch("api/panel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const d = await r.json().catch(() => ({ error: "서버가 답하지 않았어요" }));
     if (!r.ok) throw new Error(d.error || r.status);
-    renderResult(d, `${Math.round(d.seconds)}초 만에 응답${d.saved && !String(d.saved).startsWith("error") ? " · GitHub에 기록됨" : ""}`);
-  } catch (err) {
-    $("live-out").innerHTML = ""; $("live-msg").innerHTML = `<span class="err">${esc(err.message)}. 오른쪽의 실제로 돌린 결과를 눌러 주세요.</span>`;
-  } finally { clearInterval(timer); locked.forEach(b => b.disabled = false); }
+    clearInterval(timer); renderResult(d, `${Math.round(d.seconds)}초 만에 대답${d.saved && !String(d.saved).startsWith("error") ? ", GitHub에 기록됨" : ""}`);
+  } catch (err) { clearInterval(timer); idle(); say(`${err.message}. 위의 실제로 돌린 결과를 눌러 주세요`, true); }
+  finally { lock(false); }
 };
 
-// 테스트 기록: 서버에 토큰이 없으면(팀원이 보는 공개 주소) 공개 저장소에서 바로 읽는다
+// ---------- 테스트 기록: 서버에 토큰이 없으면(팀원이 보는 공개 주소) 공개 저장소에서 바로 읽는다 ----------
 async function publicRuns() {
   const r = await fetch("https://api.github.com/repos/jjeong-ni/ai-consumer-panel/contents/runs?ref=runs"); if (!r.ok) throw new Error(r.status);
   const files = (await r.json()).filter(f => f.name.endsWith(".json")).sort((a, b) => b.name.localeCompare(a.name)).slice(0, 30);
   return Promise.all(files.map(async f => ({ ...(await (await fetch(f.download_url)).json()), url: f.html_url })));
 }
-const kst = t => new Date(t.replace(/T(\d+)-(\d+)-(\d+)Z/, "T$1:$2:$3Z")).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+const kst = t => new Date(t.replace(/T(\d+)-(\d+)-(\d+)Z/, "T$1:$2:$3Z")).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 async function loadRuns() {
-  $("runs-out").innerHTML = '<div class="wait"></div>';
-  let runs;
+  $("count").textContent = "…"; $("runs-out").innerHTML = ""; let runs;
   try { const d = OFF ? null : await get("api/runs"); runs = d && d.storage ? d.runs : await publicRuns(); }
-  catch { $("runs-out").innerHTML = '<div class="panel">기록을 불러오지 못했어요. 인터넷 연결을 확인하고 이 메뉴를 다시 눌러 주세요.</div>'; return; }
-  if (!runs.length) { $("runs-out").innerHTML = '<div class="panel">아직 기록이 없어요. 라이브 테스트를 한 번 돌리면 여기에 쌓입니다.</div>'; return; }
-  const cols = ORDER.filter(s => runs.some(r => r.summary[s]));
-  $("runs-out").innerHTML = `<table style="font-size:16px"><tr><th>시간</th><th>컨셉</th><th>가격</th>${cols.map(s => `<th>${SKIN[s]}</th>`).join("")}<th>테스터</th><th>원본</th></tr>
-    ${runs.map(r => `<tr><td style="white-space:nowrap">${kst(r.time)}</td><td><b>${esc(r.product.product_name)}</b><br><span class="muted">${r.market === "ko" ? "한국판" : "세포라판"}</span></td><td style="white-space:nowrap">${esc(price(r.product))}</td>
-      ${cols.map(s => `<td style="white-space:nowrap">${r.summary[s] ? `<b>${r.summary[s].avg_rating.toFixed(1)}</b><br><span class="muted">추천 ${Math.round(r.summary[s].recommend_rate * 100)}%</span>` : "–"}</td>`).join("")}
-      <td>${esc(r.tester || "")}</td><td><a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub</a></td></tr>`).join("")}</table>`;
+  catch { $("count").textContent = "?"; $("runs-out").innerHTML = '<div class="panelmsg">기록을 불러오지 못했어요. 인터넷 연결을 확인하고 이 메뉴를 다시 눌러 주세요.</div>'; $$("#tabs button")[3].onclick = e => TAB === "runs" ? loadRuns() : go("runs", e); return; }
+  count($("count"), runs.length, 0, 700);
+  $("runs-out").innerHTML = runs.map((r, i) => `<article class="run" style="--i:${i}"><div class="meta"><span>${kst(r.time)}</span><span>${r.market === "ko" ? "한국판" : "세포라판"} ${esc(price(r.product))}</span><span>${esc(r.tester || "")}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub에서 보기</a></div><h3>${esc(r.product.product_name)}</h3>
+    <div class="sc">${ORDER.filter(s => r.summary[s]).map(s => `<div style="--c:${color(s)}">${SKIN[s]}<b>${r.summary[s].avg_rating.toFixed(1)}</b></div>`).join("")}</div></article>`).join("") || '<div class="panelmsg">아직 기록이 없어요. 라이브 테스트를 한 번 돌리면 여기에 쌓입니다.</div>';
 }
+
+// ---------- 시작 ----------
+(async () => {
+  const start = location.hash.slice(1);
+  const [P, S, J, E, V, STEPS, PK, RK, demo] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "rating_check_ko", "demo_results"].map(n => get(`data/${n}.json`)));
+  D = { P, PK, RK, demo: demo || [], mock: OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false) };
+  if (!PK) $("mode").hidden = true;
+
+  // 작동 원리
+  const names = Object.keys(STEPS), step = i => { const s = STEPS[names[i]], [h, ...rows] = s.example;
+    $$("#flow button").forEach((b, j) => { b.className = j === i ? "on" : j < i ? "past" : ""; j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+    $("txt").innerHTML = `<h2 class="easy">${esc(s.easy)}</h2><p><b>하는 일</b>${esc(s.what)}</p><p><b>왜 이렇게 했나</b>${esc(s.why)}</p><p><span class="tag">${esc(s.where)}</span><span class="tag">${esc(s.ref)}</span></p><div><b>데이터가 이렇게 바뀐다</b> <span class="dim">(모양 예시)</span><table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    const html = window.hljs ? hljs.highlight(s.code, { language: "python" }).value : esc(s.code);
+    $("s-code").innerHTML = html.split("\n").map((l, n) => `<span class="l" style="--n:${n}">${l || " "}</span>`).join(""); $("s-code").parentElement.scrollTop = 0; $("s-code").parentElement.style.fontSize = s.code.split("\n").length < 12 ? "20px" : ""; };
+  $("flow").innerHTML = names.map((x, j) => `<button><i>${j + 1}</i>${esc(x.replace(/^\S\s/, ""))}</button>`).join(""); $$("#flow button").forEach((b, j) => b.onclick = () => step(j)); step(0);
+
+  // 검증 (세포라판)
+  const L = ["우리 패널", "근거 없는 AI", "평균값 찍기"], C = ["var(--mint)", "var(--control)", "var(--ink)"], F = [, , "var(--mint)"];
+  if (S) { const rows = k => S.map((r, i) => ({ l: L[i], v: r[k], c: C[i], f: F[i] })); race("r-mae", rows("평점 MAE"), .7); race("r-rec", rows("추천률 오차"), .25); }
+  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 데</b> 쓴다.`; }
+  const j = J && J.find(r => r.skin_type === "평균"), v = V && V.find(r => r.skin_type === "평균");
+  if (j) race("r-js", [{ l: L[0], v: j.persona, c: C[0] }, { l: L[1], v: j.control, c: C[1] }], .4);
+  $("voice-card").hidden = !v; if (v) race("r-voice", [{ l: L[0], v: v.persona, c: C[0] }, { l: L[1], v: v.control, c: C[1] }, { l: "실제 사람끼리", v: v["사람(나머지 절반)"], c: C[2], f: F[2] }], 1);
+
+  // 활용: 점 = 컨셉 후보 (예시 12안)
+  $("biz-flow").innerHTML = [["컨셉 작성", "문구와 가격을 적는다 (예시 12안)", 12], ["패널 테스트", "피부 타입 4팀이 1분 안에 반응", 12, 1], ["자동 기록", "누가 무엇을 돌렸는지 GitHub에", 12, 1], ["컨셉 비교", "약한 안을 탈락시킨다", 2], ["실제 조사", "남은 1~2안만 설문과 FGI", 2], ["다시 검증", "출시 후 실제 리뷰로 매달", 1]]
+    .map(([t, d, n, us], i) => `<li class="${us ? "us" : ""}" style="--i:${i}"><h3>${t}</h3>${d}<div class="pile" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i class="${k < n ? "" : "off"}" style="--j:${k}"></i>`).join("")}</div></li>`).join("");
+
+  if (D.demo.length) $("demos").innerHTML = `12/10에 실제로 돌린 결과 ` + D.demo.map((d, i) => `<button type="button" data-i="${i}">${d.product.market === "ko" ? "한국판" : "세포라판"}</button>`).join("");
+  $$("#demos button").forEach(b => b.onclick = () => { const d = D.demo[b.dataset.i], m = d.product.market === "ko" ? "ko" : "us"; if (m !== MODE) setMode(m); renderResult(d, "12/10에 실제로 돌린 결과"); });
+  setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");
+  const st = OFF ? null : await get("api/runs");
+  LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; $("go").disabled = !LIVE;   // 내 노트북 시연판은 비밀번호가 필요 없다
+  if (!SHOWN && !BUSY) idle();
+})();
 </script>
 </body>
 </html>
