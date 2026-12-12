@@ -17,6 +17,7 @@ WEB = ROOT / "web"
 ap = argparse.ArgumentParser()
 ap.add_argument("--port", type=int, default=8770)
 ap.add_argument("--no-open", action="store_true")
+ap.add_argument("--open", default="", help="열 경로 (예: slides/ = 발표 슬라이드)")
 ap.add_argument("--no-record", action="store_true", help="연습용: GitHub에 기록하지 않는다")
 args = ap.parse_args()
 
@@ -112,7 +113,7 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-url = f"http://localhost:{args.port}"
+url = f"http://localhost:{args.port}/{args.open.lstrip('/')}"
 try:
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
 except OSError:

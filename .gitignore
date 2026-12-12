@@ -15,3 +15,5 @@ results_ko/*.csv
 results_run.log
 results_bertopic/*.pkl
 results_bertopic/sentiment_cache.json
+# 발표 슬라이드(학번이 들어감) — tools/make_slides.py로 로컬에서만 만든다
+web/slides/

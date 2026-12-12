@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 소비자 패널 — 발표</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  #slide { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; cursor: pointer; }
+  #dash { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; visibility: hidden; }
+  body.dash #dash { visibility: visible; }
+  body.dash #slide { visibility: hidden; }
+  #num { position: fixed; right: 14px; bottom: 10px; font-size: 13px; color: rgba(255,255,255,.55); background: rgba(0,0,0,.45); padding: 3px 9px; border-radius: 99px; pointer-events: none; transition: opacity .4s; }
+  body.dash #num { opacity: 0; }
+  #hint { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: #1d1a18; color: #fff; font-size: 15px; padding: 8px 16px; border-radius: 10px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 2; }
+  #hint.on { opacity: .92; }
+</style>
+</head>
+<body>
+<img id="slide" alt="">
+<iframe id="dash" title="AI 소비자 패널 대시보드"></iframe>
+<div id="num"></div>
+<div id="hint"></div>
+<script>
+const SLIDES = /*SLIDES*/[];
+const $ = id => document.getElementById(id);
+const FILE = location.protocol === "file:";            // 파일로 열면 대시보드가 데이터를 못 읽음 → 이미지로
+let cur = 0, liveOff = FILE, hintT;
+const hint = t => { $("hint").textContent = t; $("hint").classList.add("on"); clearTimeout(hintT); hintT = setTimeout(() => $("hint").classList.remove("on"), 2600); };
+SLIDES.forEach(s => { new Image().src = s.img; });      // 미리 불러오기
+
+function dashDoc() { try { return $("dash").contentDocument; } catch { return null; } }
+function syncDash(s) {                                   // 대시보드를 슬라이드에 맞는 탭·시장으로
+  const d = dashDoc(); if (!d || !d.querySelector("#tabs")) return setTimeout(() => SLIDES[cur] === s && syncDash(s), 300);
+  const m = d.querySelector("#mode button.on");
+  if (s.mode && (!m || m.dataset.m !== s.mode)) d.querySelector(`#mode button[data-m="${s.mode}"]`)?.click();
+  if (d.body.dataset.t !== s.tab) d.querySelector(`#tabs button[data-t="${s.tab}"]`)?.click();
+}
+function render() {
+  const s = SLIDES[cur], live = s.tab && !liveOff;
+  $("slide").src = s.img; $("slide").alt = s.title;
+  document.body.classList.toggle("dash", !!live);
+  $("num").textContent = `${cur + 1} / ${SLIDES.length}${s.tab ? (live ? " · 대시보드" : " · 화면 캡처") : ""}`;
+  if (live) { syncDash(s); $("dash").focus(); } else window.focus();
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+const goTo = i => { i = Math.max(0, Math.min(SLIDES.length - 1, i)); if (i !== cur) { cur = i; render(); } };
+
+// 키: → ↓ PageDown Space = 다음, ← ↑ PageUp = 이전, Home/End, D = 대시보드↔캡처, F = 전체 화면
+function onKey(e, inDash) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = inDash && e.target.closest?.("input, textarea, select, dialog");
+  const k = e.key;
+  if (k === "PageDown" || (!typing && !inDash && [" ", "ArrowRight", "ArrowDown", "Enter"].includes(k)) || (!typing && inDash && k === "ArrowRight")) { e.preventDefault(); goTo(cur + 1); }
+  else if (k === "PageUp" || (!typing && !inDash && ["ArrowLeft", "ArrowUp", "Backspace"].includes(k)) || (!typing && inDash && k === "ArrowLeft")) { e.preventDefault(); goTo(cur - 1); }
+  else if (typing) return;
+  else if (k === "Home") goTo(0);
+  else if (k === "End") goTo(SLIDES.length - 1);
+  else if (k === "d" || k === "D" || k === "ㅇ") { if (FILE) return hint("파일로 열면 대시보드를 못 넣어요. 발표시작.bat으로 여세요"); liveOff = !liveOff; hint(liveOff ? "대시보드 슬라이드를 화면 캡처로 보여 줘요 (D로 되돌리기)" : "대시보드 슬라이드에 실제 대시보드를 넣어요"); render(); }
+  else if (k === "f" || k === "F" || k === "ㄹ") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+}
+addEventListener("keydown", e => onKey(e, false));
+$("slide").onclick = () => goTo(cur + 1);
+$("slide").oncontextmenu = e => { e.preventDefault(); goTo(cur - 1); };
+$("dash").onload = () => { const d = dashDoc(); if (d) d.addEventListener("keydown", e => onKey(e, true), true); };
+
+if (!FILE) $("dash").src = "../index.html";
+cur = Math.max(0, Math.min(SLIDES.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+render();
+if (FILE) hint("파일로 열어서 대시보드 대신 화면 캡처를 보여 줘요. 발표시작.bat으로 열면 실제 대시보드가 들어가요");
+else hint("F = 전체 화면 · →/← = 넘기기 · D = 대시보드↔캡처");
+</script>
+</body>
+</html>
