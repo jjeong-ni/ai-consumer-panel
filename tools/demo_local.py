@@ -83,7 +83,7 @@ def load(name):
     return m.handler
 
 
-Panel, Runs = load("panel"), load("runs")
+Panel, Runs, Brief = load("panel"), load("runs"), load("brief")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -95,8 +95,10 @@ class Handler(SimpleHTTPRequestHandler):
         return self.headers.get("Host") == host and self.headers.get("Origin", f"http://{host}") == f"http://{host}"
 
     def do_POST(self):
-        if self.path != "/api/panel" or not self.local():
+        if self.path not in ("/api/panel", "/api/brief") or not self.local():
             return self.send_error(403)
+        if self.path == "/api/brief":
+            print("  기획안 읽는 중…"); return Brief.do_POST(self)
         t = time.time(); print("  패널에게 묻는 중…")
         Panel.do_POST(self)
         print(f"  끝 ({time.time() - t:.0f}초)")

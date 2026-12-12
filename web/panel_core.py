@@ -138,6 +138,42 @@ def run_panel(product: dict, k: int = 8, with_control: bool = True, market: str 
         return {seg: f.result() for seg, f in futs.items()}
 
 
+
+# ---------- 기획안 파일 읽기: 문서 글자 → 기획안 항목 + 마케팅 질문 ----------
+BRIEF_KEYS = ["product_name", "category", "volume", "price", "target", "ingredients", "texture", "claim", "diff"]
+BRIEF_SCHEMA = {
+    "type": "object",
+    "properties": {**{k: {"type": "string"} for k in BRIEF_KEYS},
+                   "questions": {"type": "array", "items": {"type": "string"}}},
+    "required": BRIEF_KEYS + ["questions"],
+    "additionalProperties": False,
+}
+BRIEF_SYSTEM = ("너는 화장품 회사의 마케팅 기획자다. 신제품 기획안 문서를 읽고 항목을 뽑는다. "
+                "문서에 없는 내용은 지어내지 말고 빈 문자열로 둔다. 모든 값은 짧게(각 60자 이내), 문서의 말을 살린다.")
+
+
+def read_brief(text: str, market: str = "ko") -> dict:
+    """기획안 문서 글자를 받아 항목과 '출시 전에 소비자에게 확인할 마케팅 질문' 3개를 돌려준다."""
+    client = anthropic.Anthropic()
+    lang = "한국어" if market == "ko" else "English"
+    user = (f"아래 기획안에서 항목을 뽑아라. 값은 {lang}로.\n"
+            "product_name = 제품명과 한 줄 컨셉, category = 제품 유형(토너·세럼·크림 등), volume = 용량, "
+            "price = 판매가 숫자만(원 또는 달러, 없으면 빈 값), target = 타깃 고객, ingredients = 핵심 성분, "
+            "texture = 제형·사용감, claim = 핵심 효능(소구점), diff = 경쟁 제품 대비 차별점.\n"
+            "questions = 이 기획안을 출시 전에 소비자 패널에게 확인해야 할 마케팅 질문 3개. "
+            "가격 수용도, 구매를 망설이게 할 점, 소구점의 설득력처럼 기획안의 약한 곳을 찌르고, 소비자가 1~2문장으로 답할 수 있게, 각 40자 이내.\n\n"
+            f"--- 기획안 ---\n{text[:12000]}")
+    resp = client.beta.messages.create(
+        model=MODEL, max_tokens=1500, betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        system=BRIEF_SYSTEM, messages=[{"role": "user", "content": user}],
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": BRIEF_SCHEMA}},
+    )
+    if resp.stop_reason == "refusal":
+        raise RuntimeError("refusal")
+    out = json.loads("".join(b.text for b in resp.content if b.type == "text"))
+    out["questions"] = [q.strip() for q in out.get("questions", []) if q.strip()][:3]
+    return out
+
 # ---------- GitHub에 기록 쌓기 ----------
 def _gh(method: str, path: str, body: dict | None = None):
     req = urllib.request.Request(

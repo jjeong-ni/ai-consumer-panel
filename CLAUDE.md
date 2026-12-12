@@ -44,6 +44,6 @@
 
 ## 파일 지도
 - ✅ **최종 = `web/` Vercel 대시보드**(https://ai-consumer-panel.vercel.app) — 새 기능은 여기에만. `hf/src/` Streamlit판은 "HF 방식으로도 구현해 봄" 참고용(손대지 않아도 됨). `presenter/` 발표자 화면
-- **발표 당일(12/19)**: 정은 노트북 → 빔(PPT + `시연시작.bat` = `tools/demo_local.py`, localhost:8770, Claude 구독으로 호출·API 요금 0원) / 학교 컴퓨터 → 대본 https://ai-consumer-panel.vercel.app/presenter.html. 대본은 `presenter/presenter.html`만 고치고 `python tools/build_offline.py` 실행(→ `web/presenter.html`, `dist/` 복사). 저장 결과는 `web/data/demo_results.json`(12/10 실제 실행 2개 + 12/12 `tools/make_demo_set.py`로 구독 실행한 16개, 공개 주소·QR 방문자는 입력과 가장 비슷한 저장 결과를 본다)
+- **발표 당일(12/19)**: 정은 노트북 → 빔(PPT + `시연시작.bat` = `tools/demo_local.py`, localhost:8770, Claude 구독으로 호출·API 요금 0원) / 학교 컴퓨터 → 대본 https://ai-consumer-panel.vercel.app/presenter.html. 대본은 `presenter/presenter.html`만 고치고 `python tools/build_offline.py` 실행(→ `web/presenter.html`, `dist/` 복사). 라이브 테스트 = **기획안 넣기**(파일 .docx·.pptx·.pdf·.txt → `api/brief`가 항목·마케팅 질문 3개 채움, AI 없으면 "항목: 값" 줄로 채움) → 패널 테스트 시작. 시연용 가상 기획안 6개 `web/samples/`(생성기 `tools/make_sample_briefs.py`, 회사 자료 아님). 저장 결과는 `web/data/demo_results.json`(12/10 실제 실행 2개 + 12/12 `tools/make_demo_set.py`로 구독 실행한 16개, 공개 주소·QR 방문자는 입력과 가장 비슷한 저장 결과를 본다)
 - `tools/sync.py` `results/` → 대시보드 데이터. ⚠️ 실데이터가 준비되기 전에 돌리면 MOCK 표시가 지워진다
 - `수정할점_신규강의.md` 13·14주차 수업 반영 목록, `WORKLOG.md` 작업 기록
