@@ -357,7 +357,8 @@ function shoot() {   // 질문이 다섯 명에게 날아간다
 }
 function renderResult(d, msg) {
   const list = ORDER.filter(s => d.results[s] && d.results[s].length), gap = CALM ? 0 : .42; SHOWN = d;
-  $("f-name").value = d.product.product_name; $("f-brand").value = d.product.brand_name;
+  $("f-name").value = d.product.product_name; $("f-brand").value = d.product.brand_name; const F = $("concept");   // 저장된 결과를 열면 입력칸도 그 제품으로 맞춘다(입력과 결과가 어긋나 보이지 않게)
+  if (d.product.price_krw != null) F.price_krw.value = Math.round(d.product.price_krw); if (d.product.price_usd != null) F.price_usd.value = d.product.price_usd;
   $("stage").className = "stage"; $("stage").innerHTML = list.map((s, i) => { const r = [...d.results[s]].sort((a, b) => a.rating - b.rating)[0];
     return actor(s, `<span class="say"><span>${esc(r.review)}</span></span>`, `<span class="score">0</span>`, i * gap, "hop", false); }).join("");
   list.forEach((s, i) => { const a = $$(".actor")[i], avg = mean(d.results[s].map(r => r.rating)); a.setAttribute("aria-label", `${SKIN[s]} 평균 ${avg.toFixed(1)}점, 모든 답 보기`); count(a.querySelector(".score"), avg, 1, 700, i * gap * 1000); setTimeout(() => a.isConnected && setMood(a, moodOf(avg)), i * gap * 1000 + 250); });
@@ -425,10 +426,11 @@ async function loadRuns() {
     .map(([t, d, n, us], i) => `<li class="${us ? "us" : ""}" style="--i:${i}"><h3>${t}</h3>${d}<div class="pile" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i class="${k < n ? "" : "off"}" style="--j:${k}"></i>`).join("")}</div></li>`).join("");
 
   if (D.demo.length) $("demos").innerHTML = `12/10에 실제로 돌린 결과 ` + D.demo.map((d, i) => `<button type="button" data-i="${i}">${d.product.market === "ko" ? "한국판" : "세포라판"}</button>`).join("");
-  $$("#demos button").forEach(b => b.onclick = () => { const d = D.demo[b.dataset.i], m = d.product.market === "ko" ? "ko" : "us"; if (m !== MODE) setMode(m); renderResult(d, "12/10에 실제로 돌린 결과"); });
+  $$("#demos button").forEach(b => b.onclick = () => { const d = D.demo[b.dataset.i], m = d.product.market === "ko" ? "ko" : "us"; if (m !== MODE) setMode(m); renderResult(d, "12/10에 실제로 돌린 저장 결과(새로 묻지 않음)"); });
   setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");
   const st = OFF ? null : await get("api/runs");
   LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; $("go").disabled = !LIVE;   // 내 노트북 시연판은 비밀번호가 필요 없다
+  if (!LIVE) { $("go").textContent = "패널에게 묻기 (발표자 노트북에서만)"; $("go").title = "공개 주소에서는 AI를 새로 부르지 않아요. 오른쪽 저장 결과를 눌러 보세요"; }
   if (!SHOWN && !BUSY) idle();
 })();
 </script>
