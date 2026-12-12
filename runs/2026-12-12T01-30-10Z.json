@@ -1,0 +1,142 @@
+{
+ "time": "2026-12-12T01-30-10Z",
+ "model": "claude-opus-5-5",
+ "tester": "QR용 사전 실행(12/12)",
+ "market": "us",
+ "product": {
+  "market": "us",
+  "product_name": "Hyaluronic acid hydrating toner (toner 200ml)",
+  "brand_name": "NewBrand",
+  "question": "Is this a must-have or something you would skip?",
+  "price_usd": 26
+ },
+ "summary": {
+  "combination": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "dry": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "normal": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "oily": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "control": {
+   "avg_rating": 4.0,
+   "recommend_rate": 0.67,
+   "n": 3
+  }
+ },
+ "results": {
+  "combination": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I really like this toner. It feels like water going on and soaks in fast. My cheeks don't feel tight after cleansing anymore, and my T-zone doesn't get greasy. For $26 and 200ml it lasts a long time.",
+    "answer": "For me it's a must-have now. It's a cheap, easy way to add hydration without making my oily areas worse."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's a nice, gentle toner with no real scent and no breakouts, which matters since my chin breaks out easily. My skin feels softer and my moisturizer goes on smoother after it. I just haven't seen any big change beyond that, so I'm giving it 4 stars.",
+    "answer": "It's nice to have but not essential. If you already have a hydrating serum, you could probably skip it."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "Honestly it felt like any other hyaluronic toner. My dry patches were still there after three weeks. It also left a slightly sticky film that pilled under my sunscreen. I didn't see any difference, so I won't repurchase.",
+    "answer": "I'd skip it. Plenty of cheaper drugstore toners do the same thing or better."
+   }
+  ],
+  "dry": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "My skin gets so tight and flaky in the winter, and this toner has helped a lot. I pat it in right after cleansing and my moisturizer goes on so much smoother. No scent and no stinging on my sensitive cheeks. For $26 and a big 200ml bottle, I'm happy.",
+    "answer": "For me it's a must-have in the colder months. My skin just feels more hydrated with it than without it."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's a nice, lightweight hydrating toner. My skin feels soft and plump right after I use it. I can't say I've seen a huge long-term change after a few weeks, but it layers well under my serum and makeup without pilling.",
+    "answer": "It's nice to have but not essential. If you already use a good hyaluronic serum, you could probably skip it."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to love this, but on my very dry skin it didn't do much. The hydration was gone within minutes, and on cold days it almost made my skin feel tighter unless I put cream on right away. It didn't irritate me, though, so it might work better for someone who's less dry.",
+    "answer": "I'd skip it. A richer essence or just a good moisturizer did more for my dryness."
+   }
+  ],
+  "normal": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I use this right after cleansing, and my skin feels plump and soft instead of tight. It's very lightweight, sinks in fast, and isn't sticky at all. My moisturizer goes on smoother on top of it. For $26 and a big 200ml bottle, it's great value.",
+    "answer": "For me it's a must-have now. My skin noticeably drinks up everything I put on after it."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's a nice, gentle hydrating toner with no strong scent, and it didn't break me out. My skin feels soft and fresh after I use it. I can't say I saw any big change after a few weeks, though. It's just a solid basic.",
+    "answer": "It's nice to have but not essential. If you're on a budget, you could skip it and just use a good moisturizer."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to love this, but honestly it feels like water. My skin wasn't any more hydrated than without it, and by midday my cheeks felt a little tight. I have normal skin and expected more from a hyaluronic acid product. I'm going back to my old essence.",
+    "answer": "I'd skip it. I didn't notice any difference, so I don't think it's worth the extra step."
+   }
+  ],
+  "oily": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Love this toner! It's super watery and sinks in right away. My skin doesn't get greasy at all, and my moisturizer goes on smoother after it. For $26 and a big 200ml bottle, it's a great deal.",
+    "answer": "Must-have for me. It's an easy hydration step that doesn't make my oily skin shinier by midday."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I've been using it morning and night for about three weeks. My skin feels softer and less tight after cleansing, and it hasn't broken me out, which is rare for me. I don't see a huge change beyond that, but it does what it says.",
+    "answer": "Nice to have, but not essential. If you already have a hydrating serum you could probably skip it."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "Honestly I didn't notice any difference. It feels like water with a slightly sticky finish that pilled under my sunscreen a couple of times. I also got a few small bumps on my chin, though I can't say for sure it was this.",
+    "answer": "I'd skip it. There are plenty of hyaluronic toners out there that actually do something you can see."
+   }
+  ],
+  "control": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I have dry, slightly dehydrated skin, and this toner made a real difference within the first week. I pat it in right after cleansing, and my moisturizer goes on smoother with less of that tight feeling by midday. It has no scent and never stung, even around my nose where I get flaky.",
+    "answer": "For dry skin like mine, it's a must-have now. It's the step that makes the rest of my routine work better."
+   },
+   {
+    "rating": 3,
+    "recommend": false,
+    "review": "It's a pleasant, watery toner that feels refreshing, but on my combination skin I didn't notice much beyond a few minutes of hydration. It didn't break me out or irritate me, which is nice. At $26 I expected more visible plumping, especially since cheaper hyaluronic serums do about the same.",
+    "answer": "I'd skip it. It's fine, but nothing about it feels essential when cheaper options do the same job."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I have sensitive skin and use a retinoid, so I wanted something gentle, and this fit in easily without causing any redness. It helped calm the dryness from my retinol, though I need a few layers on harsher days. The 200ml bottle has lasted well, so the price seems fair to me.",
+    "answer": "It's a near must-have for anyone using actives and dealing with dryness. If your skin is already balanced, you could probably skip it."
+   }
+  ]
+ }
+}
