@@ -1,0 +1,142 @@
+{
+ "time": "2026-12-12T01-29-52Z",
+ "model": "claude-opus-5-5",
+ "tester": "QR용 사전 실행(12/12)",
+ "market": "us",
+ "product": {
+  "market": "us",
+  "product_name": "Gentle oat milk cream cleanser for sensitive skin (cleanser 150ml)",
+  "brand_name": "NewBrand",
+  "question": "Would you switch from your current cleanser? Why or why not?",
+  "price_usd": 18
+ },
+ "summary": {
+  "combination": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "dry": {
+   "avg_rating": 4.0,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "normal": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "oily": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "control": {
+   "avg_rating": 4.0,
+   "recommend_rate": 0.67,
+   "n": 3
+  }
+ },
+ "results": {
+  "combination": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Love this cleanser! It's super gentle and my face doesn't feel tight or stripped after washing, even in the T-zone. It has a soft, light oat smell that isn't overpowering. For $18 it's a great deal compared with what I usually spend.",
+    "answer": "Yes, I already switched. My old gel cleanser dried out my cheeks, and this one keeps them soft without making my nose oily."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Nice, creamy texture and it feels soothing, especially when my skin is irritated. My only problem is that it doesn't fully take off sunscreen or makeup, so I still have to double cleanse. My skin didn't break out, which is a plus.",
+    "answer": "Only as my morning cleanser. I'm keeping my current one for the evening because this one isn't strong enough to remove makeup."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to like it, but by midday my oily areas felt greasy, like there was a film left on my skin. I also got a couple of small bumps on my chin after the second week. It's gentle, but it's too rich for combination skin.",
+    "answer": "No. My foaming cleanser actually gets my T-zone clean, and this one left a residue that I think clogged my pores."
+   }
+  ],
+  "dry": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I've used this every night for about three weeks and my skin doesn't feel tight afterward, which is huge for me in winter. It's a creamy lotion texture that takes off light makeup and sunscreen without stripping anything. The oat smell is very faint and goes away fast. For $18 it's a really good deal.",
+    "answer": "Yes, I already switched. My old gel cleanser left my cheeks flaky, and this one leaves them soft and comfortable."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's very gentle and my sensitive skin had no redness or stinging at all. My face feels hydrated after rinsing, but it doesn't really cut through waterproof mascara or heavier foundation, so I still need a separate makeup remover. Nice as a morning cleanser or a second cleanse.",
+    "answer": "Maybe just for mornings. I'd keep my oil cleanser at night because this one can't handle my full makeup on its own."
+   },
+   {
+    "rating": 3,
+    "recommend": false,
+    "review": "Honestly it's fine, but I didn't notice any difference compared to the drugstore cream cleanser I already use. It didn't irritate me, but it left a slight film on my skin, and I had to rinse twice before my face felt clean. Not bad for the price, but nothing special.",
+    "answer": "Probably not. My current cleanser works the same way and costs less, so I don't see a reason to change."
+   }
+  ],
+  "normal": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Really nice everyday cleanser for the price. It's creamy and gentle, and my face feels soft after, not tight at all. There's a faint oaty smell that's barely noticeable. I use it morning and night and haven't had any irritation.",
+    "answer": "Yes, I'd switch. It does the same job as my $35 cleanser for half the price, and it leaves my skin more hydrated."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Gentle and comfortable, and my skin feels moisturized after rinsing. My one complaint is that it doesn't fully take off mascara or long-wear foundation, so I still have to double cleanse at night. For mornings or no-makeup days it's lovely.",
+    "answer": "Only for my morning cleanse. My oil cleanser stays for the evenings because this one can't handle makeup alone."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "It's nice and soft, but my skin never felt really clean. It left a slight film behind, and I got a few clogged pores around my chin after a couple of weeks. Probably better for truly sensitive or dry skin than for normal skin like mine.",
+    "answer": "No. I'm sticking with my gel cleanser because it rinses clean and doesn't break me out."
+   }
+  ],
+  "oily": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Honestly surprised a cream cleanser works this well on my oily skin. It takes off my sunscreen and light makeup, and my face feels clean without that tight, squeaky feeling. No new breakouts after three weeks, and for $18 I'm not complaining.",
+    "answer": "Yes, I'd switch. My gel cleanser was drying me out and making me even oilier by midday, and this one keeps my skin calmer for less money."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Really gentle and the oat smell is barely there, which I like. It's great for my morning wash, but at night it doesn't quite cut through my oil and foundation on its own, so I double cleanse. My redness around my nose has calmed down though.",
+    "answer": "Only for my morning routine. At night I'll stick with my foaming cleanser because this one doesn't leave me feeling clean enough."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to love this, but it leaves a film on my skin that I can feel after rinsing. By the end of week two I had little bumps along my chin and forehead, which usually happens when something's too rich for me. It might be great for dry, sensitive skin, but it's not for oily, acne-prone skin like mine.",
+    "answer": "No. My salicylic acid cleanser keeps my breakouts under control, and this one broke me out."
+   }
+  ],
+  "control": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "My skin is reactive and has rosacea, and this is one of the few cleansers that hasn't caused any redness or stinging. The texture is a soft, milky cream, and it takes off sunscreen and light makeup without leaving my skin tight. After three weeks my cheeks look calmer. For $18, it's a great value.",
+    "answer": "Yes, I'm switching from my pricier ceramide cleanser. This one feels just as gentle, and my skin actually looks less red."
+   },
+   {
+    "rating": 3,
+    "recommend": false,
+    "review": "It's pleasant and very gentle, but my combination-oily skin never feels fully clean after using it, especially in the T-zone. I have to double cleanse when I wear heavier sunscreen or foundation. The oat scent is faint and nice, and there was no irritation at all.",
+    "answer": "No. My gel cleanser handles oil much better, though I might keep this one for dry winter mornings."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I have dry, eczema-prone skin, and this left my face soft and comfortable instead of stripped. It's a little too gentle to remove waterproof mascara, so I use a separate eye makeup remover. 150ml is lasting well because a small amount goes a long way.",
+    "answer": "Probably yes, since it's cheaper than my current cleanser and works about as well. I'd want to see it stay this consistent for another month first."
+   }
+  ]
+ }
+}
