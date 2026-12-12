@@ -1,0 +1,142 @@
+{
+ "time": "2026-12-12T01-29-43Z",
+ "model": "claude-opus-5-5",
+ "tester": "QR용 사전 실행(12/12)",
+ "market": "us",
+ "product": {
+  "market": "us",
+  "product_name": "Niacinamide 10% pore-refining serum (serum 30ml)",
+  "brand_name": "NewBrand",
+  "question": "Does the price feel fair for what it promises?",
+  "price_usd": 24
+ },
+ "summary": {
+  "combination": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "dry": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "normal": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "oily": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "control": {
+   "avg_rating": 3.33,
+   "recommend_rate": 0.67,
+   "n": 3
+  }
+ },
+ "results": {
+  "combination": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "My T-zone used to be shiny by lunch, and after about three weeks my pores look smaller and the oil is easier to manage. It's lightweight and sinks right in, so there's no pilling under my moisturizer or sunscreen. It also seems to help my post-acne marks fade a bit.",
+    "answer": "Yes, $24 for 30ml feels fair to me, especially compared to the $60+ serums that didn't do any more than this."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Good, solid niacinamide serum. My skin feels smoother and less oily on my nose and chin, but I can't honestly say my pores got smaller. The texture is a little tacky if you use too much, so two drops is plenty.",
+    "answer": "It's fair but not a steal. You can find 10% niacinamide for less, so you're paying a bit extra for the brand and the nice bottle."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to like this, but after a week I got small bumps along my jawline and some redness around my nose. My skin may just not handle 10% well, but the label calling it 'pore-refining' didn't match what I saw. I also didn't notice any difference in oil control before I stopped using it.",
+    "answer": "Not for me. $24 is too much for a serum that broke me out when much cheaper niacinamide options exist."
+   }
+  ],
+  "dry": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I've used this every night for about four weeks and my pores around my nose look smaller. My skin is really dry, especially now that it's winter, and it didn't dry me out or cause any flaking. The texture is light and soaks in fast under my moisturizer. I'll be repurchasing!",
+    "answer": "Yes, $24 is very reasonable for a 10% niacinamide serum that actually did what it said. It's a lot cheaper than the other serums I've tried."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's a nice serum and my skin tone looks a little more even, but I wouldn't say my pores changed much. It feels slightly tacky when it dries and pilled a bit under my foundation until I started waiting longer before makeup. It's not irritating on my dry, sensitive skin, which is a plus.",
+    "answer": "For the price it's fair. I wasn't expecting miracles for $24, and it's worth trying even if the pore results are subtle."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "Honestly I didn't see any difference in my pores after three weeks. 10% was a bit much for my dry skin, which got tight and a little red around my cheeks, so I had to cut back to every other day. Maybe it works better for oily skin types.",
+    "answer": "$24 isn't expensive, but if it doesn't deliver the pore refining it's not really a deal. You can find cheaper niacinamide serums that do about the same thing."
+   }
+  ],
+  "normal": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I've used this morning and night for about four weeks, and my pores around my nose look smaller, especially once makeup is on. The texture is light and a little watery, and it soaks in fast without any pilling under moisturizer. It didn't irritate my skin at all, and I have no complaints so far.",
+    "answer": "Yes, $24 is fair for a 10% niacinamide that actually made a visible difference. It's a lot cheaper than the high-end serums I've tried."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Nice basic niacinamide serum. My skin looks a bit more even and less shiny by midday, though I wouldn't call my pores 'refined.' It feels slightly tacky for a minute after I put it on, but that goes away once I layer my cream on top. It's a solid product, nothing groundbreaking.",
+    "answer": "It's mostly fair, though you can find 10% niacinamide for less from other brands. You're paying a few extra dollars for the brand name."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to like this one, but after three weeks I saw no change in my pores. Around week two my cheeks started feeling a little tight and red, which has never happened to me with serums before. I stopped using it, and my skin went back to normal within a few days.",
+    "answer": "Not for me. Even at $24, it's not worth it if it does nothing and irritates my skin. Cheaper niacinamide serums promise the same thing."
+   }
+  ],
+  "oily": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I've used this every morning for about four weeks and my T-zone is way less greasy by lunchtime. The pores on my nose look smaller, or at least less obvious under makeup. It's watery, sinks in fast, and doesn't pill under sunscreen. It's now part of my routine.",
+    "answer": "Yes, $24 is fair for how much it cut down my oil. A bottle will probably last me a couple of months, too."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's a nice lightweight serum and it definitely helped calm my post-breakout redness. My pores haven't changed much, honestly, so the 'pore-refining' claim is a bit of a stretch for me. The first week I got a little tingling, but that went away. Overall it's solid and nothing about it bothers me.",
+    "answer": "Mostly fair, but you can find 10% niacinamide for less. You're paying a bit extra for the brand."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I really wanted to love this, but after two weeks I got little bumps around my chin that I never get. I stopped using it, and they cleared up, so I'm pretty sure it was the serum. It also left a slightly tacky film that made my skin look shinier, not less. Maybe 10% is just too strong for me.",
+    "answer": "Not for me. $24 isn't a ton, but it's still wasted money when it broke me out and the drugstore versions do the same thing."
+   }
+  ],
+  "control": [
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I have combination skin with visible pores on my nose and cheeks. After about three weeks my T-zone looks less shiny by midday and my pores seem a bit smaller, though not dramatically. The texture is light and sits fine under sunscreen with no pilling.",
+    "answer": "Mostly, yes. $24 sits in the middle for a 10% niacinamide serum, and I saw enough oil control to feel it was worth it, even though cheaper versions exist."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "My skin is sensitive, and 10% niacinamide gave me some redness and a tingly feeling for the first week. I cut back to every other day, which helped, but I never saw the pore refining it promises. It's not a bad formula, it just didn't suit my skin.",
+    "answer": "Not for me. You can get niacinamide serums for under $10, so paying $24 for something that irritated me and didn't shrink my pores feels steep."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I mostly bought this for post-acne marks and uneven tone. After four weeks my skin looks more even and a little brighter, and I've had fewer small breakouts. It has no fragrance and absorbs quickly, so it's easy to use morning and night.",
+    "answer": "For a 30ml bottle that lasts about two months, $24 feels fair. I'd still like to know more about what makes it better than the budget brands."
+   }
+  ]
+ }
+}
