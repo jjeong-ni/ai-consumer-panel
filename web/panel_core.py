@@ -41,6 +41,11 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
+# 질문을 함께 받으면 리뷰에 더해 그 질문에 대한 답(answer)도 받는다. 질문이 없으면 검증 때와 같은 SCHEMA 그대로.
+SCHEMA_Q = json.loads(json.dumps(SCHEMA))
+SCHEMA_Q["properties"]["reviews"]["items"]["properties"]["answer"] = {"type": "string"}
+SCHEMA_Q["properties"]["reviews"]["items"]["required"].append("answer")
+
 CONTROL_SYSTEM = "You are a simulated panel of Sephora shoppers."
 
 
@@ -81,6 +86,7 @@ def persona_system_ko(card: dict) -> str:
 
 
 def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = None, k: int = 3, market: str = "us") -> list[dict]:
+    q = str(product.get("question") or "").strip()
     """product: {product_name, brand_name, price_usd 또는 price_krw}. card=None 이면 대조군(근거 없는 AI).
     market="ko" 면 한국어 프롬프트 + 원화 (한국판 페르소나)."""
     if market == "ko":
@@ -88,6 +94,8 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
         brand = f" ({product['brand_name']})" if product.get("brand_name") else ""
         user = (f"신제품 컨셉: {product['product_name']}{brand} / 가격 {int(product['price_krw']):,}원.\n"
                 f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요.")
+        if q:
+            user += f"\n그리고 각자 이 질문에 자기 입장에서 1~2문장으로 답하세요(answer): {q}"
     else:
         system = persona_system(card) if card else CONTROL_SYSTEM
         user = (
@@ -95,6 +103,8 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
             f"Imagine {k} different panel members each bought and used it for a few weeks. "
             "For each, give a star rating (1-5), whether they recommend it, and a 2-4 sentence review in English."
         )
+        if q:
+            user += f"\nAlso have each answer this question in 1-2 sentences from their own point of view (answer): {q}"
     resp = client.beta.messages.create(
         model=MODEL,
         max_tokens=4000,
@@ -104,7 +114,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
         messages=[{"role": "user", "content": user}],
         cache_control={"type": "ephemeral"},  # 같은 페르소나 설명 반복 → 캐시 단가
         output_config={"effort": "low",  # 비용 절약
-                       "format": {"type": "json_schema", "schema": SCHEMA}},
+                       "format": {"type": "json_schema", "schema": SCHEMA_Q if q else SCHEMA}},
     )
     if resp.stop_reason == "refusal":
         return []

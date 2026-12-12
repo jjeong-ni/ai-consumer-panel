@@ -107,6 +107,24 @@
   details.opts { display: block; } details.opts[open] { display: flex; } details.opts summary { flex-basis: 100%; cursor: pointer; min-height: 32px; } 
   .opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 10px; font-size: 15px; color: var(--dim); } .opts input:not([type=checkbox]) { height: 40px; border: 0; border-radius: 10px; background: var(--ink2); color: #fff; padding: 0 10px; font-size: 16px; } .opts input::placeholder { color: #a9cfc4; }
   input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--mint); vertical-align: -5px; margin: 0 4px 0 0; } .opts .sp { margin-left: auto; display: flex; gap: 6px; align-items: center; } .opts .sp button { border: 2px solid #4d7c70; background: none; color: #fff; border-radius: 99px; min-height: 40px; padding: 0 14px; font-weight: 700; } .opts .sp button:hover { border-color: var(--mint); }
+  .askbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; } .askbar .t { display: block; font-size: 15px; color: var(--dim); }
+  #now-name { display: block; font: 800 clamp(22px, 2.3vw, 38px)/1.25 var(--disp); letter-spacing: -.015em; color: var(--mint); } .askbar .q { display: block; margin-top: 4px; font-size: 18px; color: #fff; } .askbar .q:empty { display: none; }
+  .askbar .big { background: var(--mint); color: var(--ink); min-height: 64px; font-size: 22px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; font-size: 15px; color: var(--dim); } .picks button { border: 2px solid #4d7c70; background: none; color: #fff; border-radius: 99px; min-height: 44px; padding: 0 14px; font-weight: 700; font-size: 15px; } .picks button:hover, .picks button.on { border-color: var(--mint); color: var(--mint); } .picks button:disabled { opacity: .5; }
+  dialog.askd { width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 28px 28px 20px; background: #fff; color: var(--ink); text-align: left; } dialog.askd h2 { font-size: 26px; margin: 0 0 14px; }
+  .askd .x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: none; font-size: 30px; line-height: 1; color: #48615a; cursor: pointer; }
+  .askd .lb { display: block; margin: 14px 0 6px; font-size: 15px; color: #48615a; } .askd .lb small { color: #7a8f89; }
+  .askd textarea, .askd input:not([type=checkbox]) { box-sizing: border-box; width: 100%; border: 1.5px solid #d5e2de; border-radius: 12px; background: #fff; color: var(--ink); padding: 12px 14px; font: 500 17px/1.45 Pretendard, "Malgun Gothic", system-ui, sans-serif; } .askd textarea { resize: vertical; min-height: 92px; } .askd input:not([type=checkbox]) { height: 52px; }
+  .askd textarea:focus, .askd input:focus { outline: 0; border-color: var(--ink2); }
+  .askd .mk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .askd .mk button { height: 56px; border: 1.5px solid #d5e2de; border-radius: 12px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 700; cursor: pointer; } .askd .mk button small { font-weight: 500; color: #7a8f89; } .askd .mk button.on { border: 2px solid var(--ink2); background: var(--tint); }
+  .askd .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; } .askd .g3 .lb { margin-bottom: 0; } .askd .g3 input { margin-top: 6px; }
+  .askd .adv { margin-top: 14px; font-size: 15px; color: #48615a; } .askd .adv summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; } .askd .adv[open] { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; } .askd .adv[open] summary { grid-column: 1 / -1; } .askd .adv input:not([type=checkbox]) { height: 44px; margin-top: 4px; } .askd .adv input[type=checkbox] { accent-color: var(--ink2); }
+  .askd #passcode { margin-top: 12px; } .askd .note { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--tint); font-size: 15px; color: #1d4a40; }
+  .askd .go { display: block; width: 100%; height: 60px; margin-top: 18px; border: 0; border-radius: 12px; background: var(--ink2); color: #fff; font-size: 19px; font-weight: 700; cursor: pointer; } .askd .go:hover { background: var(--ink); } .askd .go:disabled { opacity: .5; cursor: wait; }
+  dialog.askd form { text-align: left; margin: 0; } dialog.askd #f-name { font: 500 17px/1.45 Pretendard, "Malgun Gothic", system-ui, sans-serif; color: var(--ink); letter-spacing: 0; padding: 12px 14px; border: 1.5px solid #d5e2de; max-height: none; field-sizing: fixed; } dialog.askd #f-name:focus { border-color: var(--ink2); } dialog.askd #f-name::selection { background: var(--tint); color: var(--ink); }
+  .askd .cap { margin: 10px 0 0; text-align: center; font-size: 14px; color: #48615a; }
+  .say small { display: block; margin-top: 6px; opacity: .7; font-size: .85em; }
+  dialog .all .ans { grid-column: 2; margin-top: -6px; padding-left: 10px; border-left: 3px solid rgba(6,35,29,.25); }
   #live-msg { min-height: 34px; padding-top: 8px; text-align: center; font: 800 20px/1.3 var(--disp); letter-spacing: 0; color: var(--mint); } #live-msg.err { color: #ffb199; }
   .stage { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: end; }
   .actor { --c: var(--control); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; height: 100%; border: 0; background: none; padding: 0; color: #fff; width: 100%; } .actor:disabled { cursor: default; color: #fff; }
@@ -139,7 +157,7 @@
   @media (max-width: 1000px) { .bar { height: auto; flex-wrap: wrap; padding: 8px 16px; gap: 4px; } nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; } section { padding: 12px 16px 40px; }
     #home.on { height: auto; min-height: calc(100vh - 112px); padding: 0 16px 12px; } .cta { position: static; width: auto; } #home.on { grid-template-rows: auto 1fr auto; } #home h1 { align-self: start; margin: 20px 0; font-size: 17vw; } .crowd { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 4vw; margin: 24px auto 0; align-self: end; } .crowd .ch { height: 30vw; max-height: 220px; }
     #how.on, #runs.on { display: block; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; } pre.code { height: auto; max-height: 480px; margin-top: 16px; font-size: 14px; } .badges { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 16px; } .badge { height: 508px; } .badge::before { height: 60px; }
-    .ask { grid-template-columns: minmax(0, 1fr); gap: 10px; } #f-name { font-size: 22px; } .opts .sp, .spec .sp { margin: 0; } .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; } .stage.idle { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .stage.idle .nm small { display: none; } .stage.idle .nm { font-size: 14px; }
+    .askbar { grid-template-columns: minmax(0, 1fr); } .picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .picks button { flex: none; } .askd .adv[open] { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; } .stage.idle { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .stage.idle .nm small { display: none; } .stage.idle .nm { font-size: 14px; }
     .tri, .duo, .cols { grid-template-columns: minmax(0, 1fr); } .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } .count { font-size: 120px; } .race > div { grid-template-columns: 84px minmax(0, 1fr); font-size: 15px; gap: 10px; } .race { --h: 44px; } }
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; } }
 </style>
@@ -169,25 +187,11 @@
   <section id="panel"><div class="badges" id="cards"></div></section>
 
   <section id="live">
-    <form class="ask" id="concept">
-      <label class="t" id="lbl-name" for="f-name"></label>
-      <textarea name="product_name" id="f-name" rows="2" autocomplete="off" spellcheck="false" placeholder="예: 지성·트러블 피부를 위한 가벼운 세라마이드 수분 젤"></textarea>
-      <button class="big" id="go" disabled>패널에게 물어보기</button>
-      <div class="spec">
-        <label>카테고리 <select name="category" id="f-cat"><option value="">선택 안 함</option><option data-en="toner">토너·스킨</option><option data-en="serum">세럼·앰플</option><option data-en="moisturizer">크림·로션</option><option data-en="cleanser">클렌저</option><option data-en="sunscreen">선케어</option><option data-en="mask">마스크팩</option></select></label>
-        <label>용량 <input type="text" name="volume" id="f-vol" placeholder="50ml" style="width:84px"></label>
-        <label class="us-only">판매가($) <input type="number" name="price_usd" value="38" min="1" max="500" style="width:72px"></label>
-        <label class="ko-only" hidden>판매가(원) <input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000" style="width:110px"></label>
-        <input type="password" name="passcode" id="passcode" placeholder="시연 비밀번호" aria-label="시연 비밀번호" style="width:128px" hidden>
-        <span class="sp" id="demos"></span>
-      </div>
-      <details class="opts"><summary>고급 분석 설정</summary>
-        <label>브랜드 <input type="text" name="brand_name" id="f-brand" style="width:112px"></label>
-        <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:54px"> 명</label>
-        <label><input type="checkbox" name="with_control" checked>근거 없는 AI와 비교</label>
-        <input type="text" name="tester" placeholder="테스터 이름" aria-label="테스터 이름(기록용)" style="width:112px">
-      </details>
-    </form>
+    <div class="askbar">
+      <div class="now"><span class="t" id="lbl-name">지금 물어본 컨셉</span><b id="now-name"></b><span class="q" id="now-q"></span></div>
+      <button class="big" id="open-ask" type="button">직접 입력해 보기</button>
+    </div>
+    <div class="picks" id="demos"></div>
     <div id="live-msg" role="status"></div>
     <div class="stage idle" id="stage"></div>
   </section>
@@ -223,6 +227,35 @@
     </div>
   </section>
 </main>
+<dialog id="ask-dlg" class="askd" aria-labelledby="ask-h">
+  <form id="concept">
+    <button type="button" class="x" id="ask-x" aria-label="닫기">×</button>
+    <h2 id="ask-h">어떤 제품을 검토할까요?</h2>
+    <div class="lb">분석 대상 시장</div>
+    <div class="mk"><button type="button" data-m="ko">한국 시장 ₩</button><button type="button" data-m="us">글로벌 시장 $ <small>세포라</small></button></div>
+    <label class="lb" for="f-name">제품 컨셉</label>
+    <textarea name="product_name" id="f-name" rows="3" autocomplete="off" spellcheck="false" placeholder="예: 홈케어 디바이스 사용 후 피부 진정을 위한 아줄렌 앰플"></textarea>
+    <div class="g3">
+      <label class="lb">카테고리<input type="text" name="category" id="f-cat" list="cats" placeholder="앰플"></label>
+      <label class="lb">용량<input type="text" name="volume" id="f-vol" placeholder="30ml"></label>
+      <label class="lb us-only">판매가 ($)<input type="number" name="price_usd" value="38" min="1" max="500"></label>
+      <label class="lb ko-only" hidden>판매가 (원)<input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000"></label>
+    </div>
+    <datalist id="cats"><option value="토너"><option value="세럼"><option value="앰플"><option value="크림"><option value="클렌저"><option value="선케어"><option value="마스크팩"><option value="미스트"></datalist>
+    <label class="lb" for="f-q">소비자에게 물어보고 싶은 질문 <small>(선택)</small></label>
+    <input type="text" name="question" id="f-q" maxlength="200" placeholder="예: 이 제품을 구매하지 않는다면 그 이유는 무엇인가요?">
+    <details class="adv"><summary>고급 분석 설정</summary>
+      <label>브랜드 <input type="text" name="brand_name" id="f-brand"></label>
+      <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:64px"> 명</label>
+      <label><input type="checkbox" name="with_control" checked> 근거 없는 AI와 비교</label>
+      <label>테스터 이름 <input type="text" name="tester" aria-label="테스터 이름(기록용)"></label>
+    </details>
+    <input type="password" name="passcode" id="passcode" placeholder="시연 비밀번호" aria-label="시연 비밀번호" hidden>
+    <p class="note" id="ask-note" hidden>공개 주소에서는 AI를 새로 부르지 않아요. 미리 물어본 컨셉 가운데 입력과 가장 비슷한 결과를 보여 드려요.</p>
+    <button class="go" id="go">패널에게 물어보기</button>
+    <p class="cap">실제 리뷰에 근거한 가상 소비자 반응 분석</p>
+  </form>
+</dialog>
 <dialog id="dlg"></dialog>
 
 <script>
@@ -307,7 +340,7 @@ function show(t) {
 const go = (t, e) => { if ($(t) && t !== TAB) swap(() => show(t), e); };
 $$("[data-t]:not(body)").forEach(b => b.onclick = e => go(b.dataset.t, e));
 $$("#mode button").forEach(b => b.onclick = e => { if (b.dataset.m !== MODE && !BUSY) swap(() => setMode(b.dataset.m), e); });
-addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, dialog")) return; if (e.key === "0") return $$(".brand")[0].click(); const b = /^[1-6]$/.test(e.key) && $$("#tabs button")[e.key - 1]; if (b) b.click(); });
+addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, dialog")) return; if (e.key === "0") return $$(".brand")[0].click(); const b = /^[1-6]$/.test(e.key) && $$("#tabs button")[e.key - 1]; if (b) b.click(); });
 
 const segsOf = P => ORDER.filter(s => s in P);
 const panelOf = () => MODE === "ko" ? D.PK : D.P;
@@ -323,7 +356,8 @@ function setMode(m) {
   $$(".us-only").forEach(e => e.hidden = m !== "us"); $$(".ko-only").forEach(e => e.hidden = m !== "ko");
   $$(".us-only input, .ko-only input").forEach(i => i.disabled = i.closest("[hidden]") !== null);
   const M = MODES[m], P = panelOf(), segs = segsOf(P);
-  $("lbl-name").textContent = M.name; $("f-name").value = M.product; $("f-brand").value = M.brand;
+  $("f-name").value = M.product; $("f-brand").value = M.brand; $("f-q").value = ""; $("f-cat").value = ""; $("f-vol").value = "";
+  $$(".askd .mk button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); nowShow(M.product, ""); picks();
   $("limits").innerHTML = M.limits.map(x => `<li>${x}</li>`).join("");
   $("mock").hidden = !(m === "us" && D.mock);
   $("crowd").innerHTML = [...segs, "control"].map((s, i) => `<div style="--i:${i}">${ch(s)}</div>`).join("");
@@ -354,35 +388,58 @@ $("cards").onclick = e => { const b = e.target.closest(".badge"); if (!b) return
 const actor = (s, inner = "", foot = "", at = 0, cls = "", off = true) => `<button type="button" class="actor ${cls}" data-s="${s}" style="--c:${color(s)};--at:${at}s" ${off ? "disabled" : ""}>${inner}<span class="pic">${ch(s)}</span>${foot}<span class="nm">${SKIN[s]}<small>${NAME[s]}</small></span></button>`;
 const team = () => [...segsOf(panelOf()), ...($("concept").with_control.checked ? ["control"] : [])];
 function say(t, err) { $("live-msg").textContent = t; $("live-msg").classList.toggle("err", !!err); }
-function idle() { SHOWN = null; $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(LIVE === false ? "실시간 호출은 발표자 노트북에서만 됩니다. 실제로 돌린 결과를 눌러 보세요" : ""); }
+function idle() { SHOWN = null; $$(".picks button").forEach(b => b.classList.remove("on")); $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(LIVE === false ? "‘직접 입력해 보기’로 컨셉을 적거나, 미리 물어본 컨셉을 눌러 보세요" : "‘직접 입력해 보기’를 눌러 컨셉을 적어 주세요"); }
+function nowShow(name, q) { $("now-name").textContent = name; $("now-q").textContent = q ? `Q. ${q}` : ""; }
+const shortName = s => { s = s.replace(/\s*\([^)]*\)\s*$/, ""); return s.length > 22 ? s.slice(0, 21) + "…" : s; };
+function picks() {   // 미리 물어본 컨셉(현재 시장만)
+  const list = D.demo.map((d, i) => [d, i]).filter(([d]) => (d.product.market === "ko" ? "ko" : "us") === MODE);
+  $("demos").innerHTML = list.length ? `미리 물어본 컨셉 ${list.length}개 ` + list.map(([d, i]) => `<button type="button" data-i="${i}" title="${esc(d.product.product_name)}">${esc(shortName(d.product.product_name))}</button>`).join("") : "";
+  $$("#demos button").forEach(b => b.onclick = () => { if (BUSY) return; renderResult(D.demo[b.dataset.i], "미리 물어본 저장 결과(새로 묻지 않음)"); $$("#demos button").forEach(x => x.classList.toggle("on", x === b)); });
+}
+function nearest(text, q = "", cat = "") {   // 공개 주소: 입력과 글자 조각(2글자)이 가장 많이 겹치는 저장 결과
+  const bi = s => { s = s.toLowerCase().replace(/[^0-9a-z가-힣]+/g, " "); const out = new Set(); s.split(" ").forEach(w => { if (w.length < 2) { if (w) out.add(w); return; } for (let i = 0; i < w.length - 1; i++) out.add(w.slice(i, i + 2)); }); return out; };
+  const sim = (A, B) => { let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.sqrt((A.size || 1) * (B.size || 1)); };
+  const A = bi(text), Q = bi(q); let best = null, bs = -1;   // 컨셉이 주, 질문은 보조(0.3)
+  D.demo.forEach(d => { if ((d.product.market === "ko" ? "ko" : "us") !== MODE) return; const pc = (d.product.product_name.match(/\(([^)]*)\)\s*$/) || [, ""])[1].toLowerCase(), sc = sim(A, bi(d.product.product_name)) + (cat && pc.includes(cat.toLowerCase()) ? .25 : 0) + (q ? .3 * sim(Q, bi(d.product.question || "")) : 0); if (sc > bs) { bs = sc; best = d; } });
+  return best;
+}
 $("f-name").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("concept").requestSubmit(); } };
 $("concept").with_control.onchange = () => { if (!BUSY) idle(); };
 function shoot() {   // 질문이 다섯 명에게 날아간다
-  if (CALM) return; const a = $("go").getBoundingClientRect();
+  if (CALM) return; const a = $("open-ask").getBoundingClientRect();
   $$(".actor .pic").forEach((p, i) => { const b = p.getBoundingClientRect(), d = document.createElement("i"), x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 3; d.className = "shot"; document.body.append(d);
     d.animate([{ transform: `translate(${x0}px,${y0}px) scale(1.6)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 40}px) scale(1.2)`, offset: .45 }, { transform: `translate(${x1}px,${y1}px) scale(.4)` }], { duration: 620, delay: i * 70, easing: "ease-in", fill: "backwards" }).onfinish = () => d.remove(); setTimeout(() => d.remove(), 1500); });
 }
 function renderResult(d, msg) {
   const list = ORDER.filter(s => d.results[s] && d.results[s].length), gap = CALM ? 0 : .42; SHOWN = d;
   $("f-name").value = d.product.product_name; $("f-brand").value = d.product.brand_name; const F = $("concept");   // 저장된 결과를 열면 입력칸도 그 제품으로 맞춘다(입력과 결과가 어긋나 보이지 않게)
-  F.category.value = ""; F.volume.value = "";
+  F.category.value = ""; F.volume.value = ""; F.question.value = d.product.question || ""; nowShow(d.product.product_name, d.product.question);
   if (d.product.price_krw != null) F.price_krw.value = Math.round(d.product.price_krw); if (d.product.price_usd != null) F.price_usd.value = d.product.price_usd;
   $("stage").className = "stage"; $("stage").innerHTML = list.map((s, i) => { const r = [...d.results[s]].sort((a, b) => a.rating - b.rating)[0];
-    return actor(s, `<span class="say"><span>${esc(r.review)}</span></span>`, `<span class="score">0</span>`, i * gap, "hop", false); }).join("");
+    return actor(s, `<span class="say"><span>${esc(r.answer || r.review)}</span></span>`, `<span class="score">0</span>`, i * gap, "hop", false); }).join("");
   list.forEach((s, i) => { const a = $$(".actor")[i], avg = mean(d.results[s].map(r => r.rating)); a.setAttribute("aria-label", `${SKIN[s]} 평균 ${avg.toFixed(1)}점, 모든 답 보기`); count(a.querySelector(".score"), avg, 1, 700, i * gap * 1000); setTimeout(() => a.isConnected && setMood(a, moodOf(avg)), i * gap * 1000 + 250); });
-  say(`${msg} · 말풍선은 가장 낮은 점수를 준 사람, 숫자는 평균`);
+  say(`${msg} · 말풍선은 가장 낮은 점수를 준 사람의 ${d.product.question ? "질문 답" : "리뷰"}, 숫자는 평균 별점`);
 }
 $("stage").onclick = e => { const a = e.target.closest(".actor"); if (!a || !SHOWN) return; const s = a.dataset.s, g = $("dlg"); g.style.setProperty("--c", color(s));
-  g.innerHTML = `<h2>${SKIN[s]} ${SHOWN.results[s].length}명의 답</h2><div class="all">${[...SHOWN.results[s]].sort((x, y) => x.rating - y.rating).map(r => `<div><b>${r.rating}점</b><span>${esc(r.review)} ${r.recommend ? "<strong>추천</strong>" : ""}</span></div>`).join("")}</div><form method="dialog"><button class="big">닫기</button></form>`; g.showModal(); };
+  g.innerHTML = `<h2>${SKIN[s]} ${SHOWN.results[s].length}명의 답</h2><div class="all">${[...SHOWN.results[s]].sort((x, y) => x.rating - y.rating).map(r => `<div><b>${r.rating}점</b><span>${esc(r.review)} ${r.recommend ? "<strong>추천</strong>" : ""}</span>${r.answer ? `<span class="ans">Q. ${esc(r.answer)}</span>` : ""}</div>`).join("")}</div><form method="dialog"><button class="big">닫기</button></form>`; g.showModal(); };
 $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("concept").onsubmit = async e => {
-  e.preventDefault(); if (!LIVE || BUSY) return;
-  const f = new FormData(e.target), body = Object.fromEntries(f), lock = v => { BUSY = v; $("go").disabled = v; $$("#demos button").forEach(b => b.disabled = v); };
+  e.preventDefault(); if (BUSY) return;
+  const f = new FormData(e.target), body = Object.fromEntries(f), lock = v => { BUSY = v; $("go").disabled = v; $("open-ask").disabled = v; $$("#demos button").forEach(b => b.disabled = v); };
   body.with_control = f.get("with_control") === "on"; body.market = MODE;
-  const cat = $("f-cat").selectedOptions[0], extra = [cat && cat.value ? (MODE === "us" ? cat.dataset.en : cat.value) : "", String(body.volume || "").trim()].filter(Boolean).join(" ");
+  const extra = [String(body.category || "").trim(), String(body.volume || "").trim()].filter(Boolean).join(" ");
   const idea = String(body.product_name || "").trim().replace(/\s*\n+\s*/g, " ");
-  if (!idea) { say("컨셉을 한 줄 적어 주세요", true); $("f-name").focus(); return; }
-  body.product_name = idea + (extra ? ` (${extra})` : ""); delete body.category; delete body.volume; lock(true); SHOWN = null;
+  if (!idea) { $("f-name").setCustomValidity("컨셉을 한 줄 적어 주세요"); $("f-name").reportValidity(); $("f-name").setCustomValidity(""); return; }
+  body.product_name = idea + (extra ? ` (${extra})` : ""); delete body.category; delete body.volume; body.question = String(body.question || "").trim();
+  $("ask-dlg").close(); nowShow(body.product_name, body.question);
+  if (!LIVE) {   // 공개 주소: 새로 묻지 않고 가장 비슷한 저장 결과를 보여 준다(그렇다고 분명히 적는다)
+    const d = nearest(body.product_name, body.question, String(f.get("category") || "").trim()); if (!d) { say("이 시장은 미리 물어본 결과가 없어요", true); return; }
+    lock(true); const t = team(); $("stage").className = "stage"; $("stage").innerHTML = t.map(s => actor(s, `<span class="say dots"><i></i><i></i><i></i></span>`, "", .55, "think")).join(""); shoot(); say("미리 물어본 컨셉에서 가장 비슷한 것을 찾는 중");
+    await new Promise(res => setTimeout(res, CALM ? 0 : 1100)); lock(false);
+    renderResult(d, `공개 주소라 새로 묻지 않고, 미리 물어본 컨셉 중 가장 비슷한 “${shortName(d.product.product_name)}” 결과를 보여 줘요`);
+    $$("#demos button").forEach(x => x.classList.toggle("on", D.demo[x.dataset.i] === d)); $("stage").scrollIntoView({ behavior: CALM ? "auto" : "smooth", block: "nearest" }); return;
+  }
+  lock(true); SHOWN = null;
   const t = team(); $("stage").className = "stage"; $("stage").innerHTML = t.map(s => actor(s, `<span class="say dots"><i></i><i></i><i></i></span>`, "", .55, "think")).join(""); shoot();
   const t0 = Date.now(), tick = () => say(`${t.length}팀이 써 보는 중 ${Math.round((Date.now() - t0) / 1000)}초`), timer = setInterval(tick, 1000); tick();
   try {
@@ -390,7 +447,7 @@ $("concept").onsubmit = async e => {
     const d = await r.json().catch(() => ({ error: "서버가 답하지 않았어요" }));
     if (!r.ok) throw new Error(d.error || r.status);
     clearInterval(timer); renderResult(d, `${Math.round(d.seconds)}초 만에 대답${d.saved && !String(d.saved).startsWith("error") ? ", GitHub에 기록됨" : ""}`);
-  } catch (err) { clearInterval(timer); idle(); say(`${err.message}. 위의 실제로 돌린 결과를 눌러 주세요`, true); }
+  } catch (err) { clearInterval(timer); idle(); say(`${err.message}. 위의 미리 물어본 컨셉을 눌러 주세요`, true); }
   finally { lock(false); }
 };
 
@@ -437,12 +494,13 @@ async function loadRuns() {
   $("biz-flow").innerHTML = [["컨셉 작성", "문구와 가격을 적는다 (예시 12안)", 12], ["패널 테스트", "피부 타입 4팀이 1분 안에 반응", 12, 1], ["자동 기록", "누가 무엇을 돌렸는지 GitHub에", 12, 1], ["컨셉 비교", "약한 안을 탈락시킨다", 2], ["실제 조사", "남은 1~2안만 설문과 FGI", 2], ["다시 검증", "출시 후 실제 리뷰로 매달", 1]]
     .map(([t, d, n, us], i) => `<li class="${us ? "us" : ""}" style="--i:${i}"><h3>${t}</h3>${d}<div class="pile" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i class="${k < n ? "" : "off"}" style="--j:${k}"></i>`).join("")}</div></li>`).join("");
 
-  if (D.demo.length) $("demos").innerHTML = `12/10에 실제로 돌린 결과 ` + D.demo.map((d, i) => `<button type="button" data-i="${i}">${d.product.market === "ko" ? "한국판" : "세포라판"}</button>`).join("");
-  $$("#demos button").forEach(b => b.onclick = () => { const d = D.demo[b.dataset.i], m = d.product.market === "ko" ? "ko" : "us"; if (m !== MODE) setMode(m); renderResult(d, "12/10에 실제로 돌린 저장 결과(새로 묻지 않음)"); });
+  $("open-ask").onclick = () => { $("ask-dlg").showModal(); $("f-name").focus(); $("f-name").select(); };
+  $("ask-x").onclick = () => $("ask-dlg").close(); $("ask-dlg").onclick = e => { if (e.target === $("ask-dlg")) $("ask-dlg").close(); };
+  $$(".askd .mk button").forEach(b => b.onclick = () => { if (b.dataset.m !== MODE && !BUSY) setMode(b.dataset.m); });
   setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");
   const st = OFF ? null : await get("api/runs");
-  LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; $("go").disabled = !LIVE;   // 내 노트북 시연판은 비밀번호가 필요 없다
-  if (!LIVE) { $("go").textContent = "패널에게 물어보기 (발표자 노트북에서만)"; $("go").title = "공개 주소에서는 AI를 새로 부르지 않아요. 오른쪽 저장 결과를 눌러 보세요"; }
+  LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; $("go").disabled = false;   // 내 노트북 시연판은 비밀번호가 필요 없다
+  $("ask-note").hidden = LIVE;   // 공개 주소: 저장 결과에서 가장 비슷한 것을 보여 준다고 미리 알린다
   if (!SHOWN && !BUSY) idle();
 })();
 </script>

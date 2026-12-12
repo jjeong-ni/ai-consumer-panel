@@ -22,6 +22,9 @@ class handler(BaseHTTPRequestHandler):
             "product_name": str(body.get("product_name", ""))[:400],
             "brand_name": str(body.get("brand_name", ""))[:60],
         }
+        q = str(body.get("question", "")).strip()[:200]
+        if q:
+            product["question"] = q
         if market == "ko":
             product["price_krw"] = int(float(body.get("price_krw", 0) or 0))
         else:
