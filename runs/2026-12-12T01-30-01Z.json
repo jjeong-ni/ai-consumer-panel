@@ -1,0 +1,142 @@
+{
+ "time": "2026-12-12T01-30-01Z",
+ "model": "claude-opus-5-5",
+ "tester": "QR용 사전 실행(12/12)",
+ "market": "us",
+ "product": {
+  "market": "us",
+  "product_name": "Retinal night cream for first-time retinoid users (moisturizer 50ml)",
+  "brand_name": "NewBrand",
+  "question": "What worries you most about trying it?",
+  "price_usd": 68
+ },
+ "summary": {
+  "combination": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "dry": {
+   "avg_rating": 4.0,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "normal": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "oily": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "control": {
+   "avg_rating": 3.33,
+   "recommend_rate": 0.67,
+   "n": 3
+  }
+ },
+ "results": {
+  "combination": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "This was my first retinoid and I was scared, but it's been really gentle. The texture is light and doesn't get greasy on my T-zone, and my cheeks wake up soft instead of flaky. After about 4 weeks my texture is smoother and my pores look a bit smaller. Pricey, but worth it to me.",
+    "answer": "I was mostly worried about the purging and peeling everyone talks about. I got a couple of small bumps on my chin the first week and that was it."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's nice and hydrating, and it sinks in fast without feeling sticky. I had a little dryness around my nose and mouth at first, so I went down to every other night. My skin looks a little brighter, but I wouldn't call it dramatic yet. There's a faint smell that goes away quickly.",
+    "answer": "I worry that it's too gentle to really do anything, and that I'm paying $68 for a fancy moisturizer. I'll know after a few more months."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "It felt too heavy for my oily T-zone, and I broke out on my forehead in week two. I can't tell if that was purging or just clogged pores, and after three weeks it hadn't calmed down. My dry cheeks did feel softer, but that's not enough for the price. I'm going back to my old moisturizer.",
+    "answer": "Breakouts were my biggest worry because my skin is acne-prone, and sadly that's exactly what happened."
+   }
+  ],
+  "dry": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I was nervous to start a retinoid because my skin gets so dry and flaky in the winter, but this one has been really gentle. I use it every other night and my skin feels soft and hydrated in the morning, not tight at all. After about 4 weeks my texture is smoother and my makeup goes on better. Pricey, but I'll probably repurchase.",
+    "answer": "I was mostly worried about peeling and flaking on top of my already dry skin. Starting slow made a big difference for me."
+   },
+   {
+    "rating": 3,
+    "recommend": false,
+    "review": "It's a decent moisturizer, but I got some dryness and flaking around my nose and mouth in the second week. It calmed down once I added a heavier cream on top, but that kind of defeats the point of a night cream. I haven't seen much change in fine lines yet, and at $68 I expected more.",
+    "answer": "Irritation, honestly. My skin is dry and a bit sensitive, and I didn't want to wreck my moisture barrier in the middle of winter."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Good intro retinal for a beginner. It's creamy, doesn't have much smell, and doesn't pill under my morning products. I noticed my skin looking a bit brighter after a few weeks, but it's not a dramatic change yet. Taking one star off because 50ml for this price feels small.",
+    "answer": "I was worried about paying $68 for something that wouldn't really do anything, since it's a new brand I'd never tried. So far it seems worth it, but I'm still waiting to see longer-term results."
+   }
+  ],
+  "normal": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "My first retinoid ever, and I was nervous, but this was so gentle. I started at every other night and now use it nightly with no peeling at all. The texture is a light cream that sinks in, and I wake up with soft, smooth skin. After about 4 weeks my skin looks brighter and the texture on my forehead is better.",
+    "answer": "I was mostly worried about the purging and flaking everyone talks about. I didn't want to look like a lizard for a month."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Nice moisturizing night cream and I had barely any irritation, just a little dryness around my nose the first week. I can't say I see a big change yet after 3 weeks, but my skin feels softer in the morning. $68 is a lot for 50ml, so I'll wait and see if the results are worth repurchasing.",
+    "answer": "Honestly the price. I worried I'd pay $68 for something too weak to do anything, since it's made for beginners."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I have normal skin and never react to anything, but this made my cheeks red and tight after about a week and a half. I cut back to twice a week and it was still drying, so I had to add an extra moisturizer on top. No real results to show for it. Going back to my old night cream.",
+    "answer": "I worried it would irritate my skin, and it did. I also didn't know this brand, so I wasn't sure how strong the retinal really was."
+   }
+  ],
+  "oily": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "This was my first time using any kind of retinoid and I was nervous, but this was so easy to start with. The texture is light and it sinks in fast, so I don't wake up greasy like I do with most night creams. After about four weeks my skin looks smoother and my pores look a little smaller. I'd recommend it to anyone who's just starting out!",
+    "answer": "I was mainly scared of the purging and peeling everyone talks about. I only got a little flaking around my nose for the first week."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I really like how soft my skin feels in the morning, and it doesn't make me break out, which is huge for my oily, acne-prone skin. I did get some dryness and a few small bumps around my chin in week two, but that cleared up. It's not a miracle and $68 is a lot for 50ml, but I can see a difference in my texture.",
+    "answer": "My biggest worry was that a cream this rich would clog my pores and give me more breakouts on top of the retinal irritation."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to love this, but it was way too heavy for my oily skin, and I woke up shiny every morning. I also got a few new whiteheads, and I can't tell if it was purging or just the cream. After a few weeks I didn't see enough change to justify the price. It might work better on someone with normal or dry skin.",
+    "answer": "I was most worried about spending $68 on a new brand with no track record and not seeing results, and that's pretty much what happened."
+   }
+  ],
+  "control": [
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "This was my first retinoid and I was nervous, but the cream is rich and cushiony, so I barely flaked. After about four weeks my skin looks smoother and the texture on my cheeks has calmed down. I started at two nights a week and slowly worked up to every other night, which I think made the difference. The only reason it's not 5 stars is the price for 50ml.",
+    "answer": "I was most worried about the purging and peeling you always hear about with retinoids. I didn't want to wreck my skin barrier right before a wedding."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "My sensitive, combination skin did not love this. Even using it twice a week I got stinging around my nose and some dry patches on my chin by week two. It also felt a bit heavy and left me congested on my T-zone. Maybe it works for drier skin, but $68 is a lot to gamble on a new brand.",
+    "answer": "With my reactive skin, I worry most about irritation and redness that hangs around for days. I also didn't know this brand, so I had no idea how strong the retinal really was."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I'm in my late 30s and wanted something gentler than prescription tretinoin, and this fits the bill. My fine lines around my eyes look a little softer and my skin has more glow in the morning. The packaging is an airless pump, which I love because it keeps the retinal stable. I wish they printed the exact retinal percentage on the box.",
+    "answer": "Honestly, I worry about paying $68 for something that's too weak to show results. I also worry about sun sensitivity, so I've been very careful with SPF."
+   }
+  ]
+ }
+}
