@@ -1,0 +1,142 @@
+{
+ "time": "2026-12-12T01-29-34Z",
+ "model": "claude-opus-5-5",
+ "tester": "QR용 사전 실행(12/12)",
+ "market": "us",
+ "product": {
+  "market": "us",
+  "product_name": "Mineral SPF 50 tinted sunscreen, no white cast (sunscreen 50ml)",
+  "brand_name": "NewBrand",
+  "question": "What would stop you from buying it?",
+  "price_usd": 32
+ },
+ "summary": {
+  "combination": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "dry": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "normal": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "oily": {
+   "avg_rating": 3.67,
+   "recommend_rate": 0.67,
+   "n": 3
+  },
+  "control": {
+   "avg_rating": 4.0,
+   "recommend_rate": 0.67,
+   "n": 3
+  }
+ },
+ "results": {
+  "combination": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Finally a mineral SPF that doesn't make me look like a ghost! The tint blends right in on my light-medium skin, and it doesn't get greasy on my T-zone by midday. I've been wearing it alone on no-makeup days and it works fine as a light primer under foundation too.",
+    "answer": "Only if they changed the formula or the tint came out darker. At $32 for 50ml the price is reasonable for a mineral sunscreen."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I like how it feels. It's lightweight and gives a nice soft finish, and my dry cheeks don't feel tight. The only downside is my nose and forehead get a little shiny after about 4 hours, so I have to blot. It hasn't broken me out, and that's a big deal for me with mineral formulas.",
+    "answer": "If I had fairer or deeper skin I'd be worried, because there's only one tint shade. I'd also skip it if it started causing clogged pores over time."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "The 'no white cast' claim is mostly true, but the tint is way too orange on me and it looks patchy over my dry spots. It also pilled when I layered it over my moisturizer. I gave it a few weeks but I keep going back to my old sunscreen.",
+    "answer": "The shade range. One tint can't work for everyone. The pilling with the rest of my skincare routine is a dealbreaker too."
+   }
+  ],
+  "dry": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I've used this every morning for about three weeks and honestly I love it. My skin is really dry, especially now that it's winter, and this doesn't cling to dry patches or make them look flaky like most mineral sunscreens do. The tint blends right in with no white cast on my medium skin, and I skip foundation most days now. For $32 that's a win.",
+    "answer": "Only if they changed the formula or if the shade range doesn't work for my sister, since she's a lot deeper than me. If they kept it the same, I'd rebuy."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Nice texture, and it really doesn't leave a white cast, which surprised me for a mineral SPF 50. It's a little drying by the end of the day, so I have to put a good moisturizer under it or my cheeks feel tight. No irritation on my sensitive skin, which is a big deal for me. Overall a solid daily sunscreen.",
+    "answer": "If I had to buy a separate heavy moisturizer just to wear it comfortably, I'd think twice about the total cost. A more hydrating version would make it a 5 for me."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to love this, but on my dry skin it settled into my flaky areas around my nose and looked patchy by midday. There's no white cast, but the tint came out a bit orange on my fair skin. It didn't break me out, so it might work better for normal or oily skin.",
+    "answer": "The shade match and the way it clings to dry patches are what stop me. If there were a lighter shade and a more moisturizing finish, I'd try it again."
+   }
+  ],
+  "normal": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Honestly the best mineral sunscreen I've tried. Zero white cast on my medium skin, and the tint evens me out enough that I skip foundation on most days. It feels light and doesn't pill under makeup. For $32 I'm really happy with it.",
+    "answer": "Only if they changed the formula or the tint got darker or lighter. Right now nothing would stop me from repurchasing."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "Nice lightweight texture and it really doesn't leave a white cast like most mineral ones do. My normal skin stays comfortable, but by midday my T-zone gets a little shiny. The tint is slightly too warm for me, though it blends out fine. It's good, just not perfect.",
+    "answer": "There's only one shade, so if you're very fair or deep it might not match. I'd want more shade options before I buy it for my sister."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I wanted to love this, but it settled into the dry patches around my nose, and after a couple weeks my skin felt kind of tight. There's no white cast, but the tint oxidized a bit orange on me by the afternoon. I have normal skin and never had trouble with sunscreens before. I'm going back to my old one.",
+    "answer": "The drying feeling and the color shift. For $32 from a brand I don't know, I'd want a sample first before buying the full size."
+   }
+  ],
+  "oily": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "Finally a mineral sunscreen that doesn't make me look like a ghost! The tint blends right into my medium skin and it sets down to a soft finish instead of a greasy one. I've worn it alone and under foundation and it hasn't pilled. My T-zone still gets a little shiny by mid-afternoon, but that happens with everything.",
+    "answer": "If they don't add more shades. The tint works for me, but I can see it being too dark or too light for a lot of people."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "I like it overall. It's light and doesn't feel heavy on my oily skin, and there's no white cast like the ad says. I took off a star because it gets kind of shiny on my nose after a few hours and I have to blot. It hasn't broken me out at all, which is a big deal for me.",
+    "answer": "The shine. If I could find something with the same coverage that stays matte longer, I'd probably switch."
+   },
+   {
+    "rating": 2,
+    "recommend": false,
+    "review": "I really wanted to love this, but about two weeks in I started getting little bumps along my jawline and chin. The texture is thick going on, and by lunch my face looked like an oil slick. The tint is nice and it really doesn't leave a white cast, but that doesn't help much if it breaks me out.",
+    "answer": "Breakouts. Anything that clogs my pores is a hard no, no matter how pretty the finish is."
+   }
+  ],
+  "control": [
+   {
+    "rating": 5,
+    "recommend": true,
+    "review": "I have light-medium olive skin, and this is the first mineral SPF that didn't turn me gray. The tint blends out in seconds and evens out redness enough that I skip foundation on weekends. It's a little dewy, but it hasn't broken me out after three weeks of daily wear.",
+    "answer": "Only if they changed the formula or the price jumped a lot. At $32 for 50ml, it's in line with the other mineral sunscreens I've used."
+   },
+   {
+    "rating": 3,
+    "recommend": false,
+    "review": "The texture is lovely and it does feel lightweight, but there's only one shade and it's too light for my deep skin. It leaves an ashy, slightly orange tone unless I rub it in very thoroughly. The protection seemed fine, since I didn't burn on a beach day.",
+    "answer": "The shade range. Until they release deeper tints, the 'no white cast' claim doesn't really apply to me."
+   },
+   {
+    "rating": 4,
+    "recommend": true,
+    "review": "It's a solid daily sunscreen for my combination, acne-prone skin, and it didn't clog my pores. It does get shiny on my T-zone by mid-afternoon, so I have to blot or powder over it. It also pills a bit over some serums, but it works well over a simple moisturizer.",
+    "answer": "I'm hesitant because NewBrand is unknown to me and $32 is a lot for 50ml when I go through sunscreen fast. I'd want to see more reviews or a bigger size before I commit."
+   }
+  ]
+ }
+}
