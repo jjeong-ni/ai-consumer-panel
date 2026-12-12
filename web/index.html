@@ -340,7 +340,9 @@ function show(t) {
 const go = (t, e) => { if ($(t) && t !== TAB) swap(() => show(t), e); };
 $$("[data-t]:not(body)").forEach(b => b.onclick = e => go(b.dataset.t, e));
 $$("#mode button").forEach(b => b.onclick = e => { if (b.dataset.m !== MODE && !BUSY) swap(() => setMode(b.dataset.m), e); });
-addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, dialog")) return; if (e.key === "0") return $$(".brand")[0].click(); const b = /^[1-6]$/.test(e.key) && $$("#tabs button")[e.key - 1]; if (b) b.click(); });
+addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, dialog")) return; if (e.key === "0") return $$(".brand")[0].click(); const b = /^[1-6]$/.test(e.key) && $$("#tabs button")[e.key - 1]; if (b) return b.click();
+  // → / ← : 홈 → 1 → … → 6 순서로 넘기기 (발표 슬라이드 안에 넣었을 때는 슬라이드 넘기기가 우선이라 끔)
+  if (window.parent === window && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !document.querySelector("dialog[open]")) { const order = ["home", ...$$("#tabs button").map(x => x.dataset.t)], j = order.indexOf(TAB) + (e.key === "ArrowRight" ? 1 : -1); if (order[j]) { e.preventDefault(); go(order[j]); } } });
 
 const segsOf = P => ORDER.filter(s => s in P);
 const panelOf = () => MODE === "ko" ? D.PK : D.P;

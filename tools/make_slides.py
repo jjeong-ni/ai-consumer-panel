@@ -27,3 +27,10 @@ for i, page in enumerate(pdf, 1):
 html = (pathlib.Path(__file__).parent / "slides_template.html").read_text(encoding="utf-8")
 (OUT / "index.html").write_text(html.replace("/*SLIDES*/[]", json.dumps(slides, ensure_ascii=False)), encoding="utf-8")
 print(f"OK {len(slides)}장 → {OUT}  (대시보드 슬라이드: {sorted(DASH)})")
+
+# 보기용 한 파일(그림을 안에 넣음): 더블클릭으로 열면 대시보드 자리는 화면 캡처로 보인다. 학번이 있어 제출/(gitignore)에만 둔다
+import base64
+emb = [dict(s, img="data:image/jpeg;base64," + base64.b64encode((OUT / s["img"]).read_bytes()).decode()) for s in slides]
+view = ROOT / "제출" / "발표슬라이드_보기용.html"
+view.write_text(html.replace("/*SLIDES*/[]", json.dumps(emb, ensure_ascii=False)), encoding="utf-8")
+print(f"OK 보기용 → {view} ({view.stat().st_size // 1024}KB)")
