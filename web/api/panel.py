@@ -31,7 +31,7 @@ class handler(BaseHTTPRequestHandler):
             product["price_usd"] = float(body.get("price_usd", 0) or 0)
         if not product["product_name"]:
             return self._send(400, {"error": "제품 컨셉을 입력하세요"})
-        k = max(1, min(5, int(body.get("k", 3))))
+        k = max(1, min(10, int(body.get("k", 8))))
         t0 = time.time()
         try:
             results = run_panel(product, k, bool(body.get("with_control", True)), market)

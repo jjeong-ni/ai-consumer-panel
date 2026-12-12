@@ -107,7 +107,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
             user += f"\nAlso have each answer this question in 1-2 sentences from their own point of view (answer): {q}"
     resp = client.beta.messages.create(
         model=MODEL,
-        max_tokens=4000,
+        max_tokens=6000,  # 팀당 최대 10명 + 질문 답
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",  # 안전 필터에 걸리면 대체 모델이 이어서 답한다
         system=system,
@@ -125,7 +125,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
     return reviews
 
 
-def run_panel(product: dict, k: int = 3, with_control: bool = True, market: str = "us") -> dict:
+def run_panel(product: dict, k: int = 8, with_control: bool = True, market: str = "us") -> dict:
     client = anthropic.Anthropic()  # 키는 Vercel 환경변수 ANTHROPIC_API_KEY
     jobs = dict(PERSONAS_KO if market == "ko" else PERSONAS)
     if with_control:

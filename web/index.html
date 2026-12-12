@@ -124,6 +124,16 @@
   dialog.askd form { text-align: left; margin: 0; } dialog.askd #f-name { font: 500 17px/1.45 Pretendard, "Malgun Gothic", system-ui, sans-serif; color: var(--ink); letter-spacing: 0; padding: 12px 14px; border: 1.5px solid #d5e2de; max-height: none; field-sizing: fixed; } dialog.askd #f-name:focus { border-color: var(--ink2); } dialog.askd #f-name::selection { background: var(--tint); color: var(--ink); }
   .askd .cap { margin: 10px 0 0; text-align: center; font-size: 14px; color: #48615a; }
   .say small { display: block; margin-top: 6px; opacity: .7; font-size: .85em; }
+  /* 팀원 답 = 리뷰 카드 가로 스크롤 */
+  dialog#dlg { width: min(1100px, 94vw); }
+  dialog .rsum { margin: -8px 0 16px; font-size: 17px; } dialog .rsum b { font-weight: 800; }
+  dialog .rv { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 14px; margin: 0 -4px 6px; text-align: left; overscroll-behavior-x: contain; }
+  dialog .rv article { flex: 0 0 min(310px, 78vw); scroll-snap-align: start; background: #fff; border-radius: 20px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+  dialog .rv header { display: flex; align-items: center; gap: 10px; } dialog .rv header i { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; color: var(--ink); }
+  dialog .rv header span { display: flex; flex-direction: column; font-weight: 700; font-size: 15px; line-height: 1.25; } dialog .rv header small { font-weight: 500; font-size: 13px; color: #48615a; }
+  dialog .rv header em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; } dialog .rv em.y { background: var(--ink); color: var(--mint); } dialog .rv em.n { background: #eef2f1; color: #48615a; }
+  dialog .rv .st { color: #f5a524; font-size: 19px; letter-spacing: 2px; } dialog .rv p { margin: 0; font-size: 16px; line-height: 1.55; }
+  dialog .rv p.ans { background: var(--tint); border-radius: 12px; padding: 10px 12px; font-size: 15px; } dialog .rv p.ans b { display: block; font-size: 13px; color: #48615a; margin-bottom: 2px; }
   dialog .all .ans { grid-column: 2; margin-top: -6px; padding-left: 10px; border-left: 3px solid rgba(6,35,29,.25); }
   #live-msg { min-height: 34px; padding-top: 8px; text-align: center; font: 800 20px/1.3 var(--disp); letter-spacing: 0; color: var(--mint); } #live-msg.err { color: #ffb199; }
   .stage { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: end; }
@@ -191,7 +201,7 @@
       <div class="now"><span class="t" id="lbl-name">지금 물어본 컨셉</span><b id="now-name"></b><span class="q" id="now-q"></span></div>
       <button class="big" id="open-ask" type="button">직접 입력해 보기</button>
     </div>
-    <div class="picks" id="demos"></div>
+    <div class="picks" id="demos" hidden></div>   <!-- 미리 물어본 컨셉 버튼: 화면에는 숨김(입력과 가장 비슷한 결과를 찾을 때만 씀) -->
     <div id="live-msg" role="status"></div>
     <div class="stage idle" id="stage"></div>
   </section>
@@ -246,7 +256,7 @@
     <input type="text" name="question" id="f-q" maxlength="200" placeholder="예: 이 제품을 구매하지 않는다면 그 이유는 무엇인가요?">
     <details class="adv"><summary>고급 분석 설정</summary>
       <label>브랜드 <input type="text" name="brand_name" id="f-brand"></label>
-      <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:64px"> 명</label>
+      <label>팀당 <input type="number" name="k" value="8" min="1" max="10" style="width:64px"> 명</label>
       <label><input type="checkbox" name="with_control" checked> 근거 없는 AI와 비교</label>
       <label>테스터 이름 <input type="text" name="tester" aria-label="테스터 이름(기록용)"></label>
     </details>
@@ -390,7 +400,7 @@ $("cards").onclick = e => { const b = e.target.closest(".badge"); if (!b) return
 const actor = (s, inner = "", foot = "", at = 0, cls = "", off = true) => `<button type="button" class="actor ${cls}" data-s="${s}" style="--c:${color(s)};--at:${at}s" ${off ? "disabled" : ""}>${inner}<span class="pic">${ch(s)}</span>${foot}<span class="nm">${SKIN[s]}<small>${NAME[s]}</small></span></button>`;
 const team = () => [...segsOf(panelOf()), ...($("concept").with_control.checked ? ["control"] : [])];
 function say(t, err) { $("live-msg").textContent = t; $("live-msg").classList.toggle("err", !!err); }
-function idle() { SHOWN = null; $$(".picks button").forEach(b => b.classList.remove("on")); $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(LIVE === false ? "‘직접 입력해 보기’로 컨셉을 적거나, 미리 물어본 컨셉을 눌러 보세요" : "‘직접 입력해 보기’를 눌러 컨셉을 적어 주세요"); }
+function idle() { SHOWN = null; $$(".picks button").forEach(b => b.classList.remove("on")); $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say("‘직접 입력해 보기’를 눌러 컨셉을 적어 주세요"); }
 function nowShow(name, q) { $("lbl-name").textContent = "지금 물어본 컨셉"; $("now-name").textContent = name; $("now-q").textContent = q ? `Q. ${q}` : ""; }
 const shortName = s => { s = s.replace(/\s*\([^)]*\)\s*$/, ""); return s.length > 22 ? s.slice(0, 21) + "…" : s; };
 function picks() {   // 미리 물어본 컨셉(현재 시장만)
@@ -423,7 +433,11 @@ function renderResult(d, msg) {
   say(`${msg} · 말풍선은 가장 낮은 점수를 준 사람의 ${d.product.question ? "질문 답" : "리뷰"}, 숫자는 평균 별점`);
 }
 $("stage").onclick = e => { const a = e.target.closest(".actor"); if (!a || !SHOWN) return; const s = a.dataset.s, g = $("dlg"); g.style.setProperty("--c", color(s));
-  g.innerHTML = `<h2>${SKIN[s]} ${SHOWN.results[s].length}명의 답</h2><div class="all">${[...SHOWN.results[s]].sort((x, y) => x.rating - y.rating).map(r => `<div><b>${r.rating}점</b><span>${esc(r.review)} ${r.recommend ? "<strong>추천</strong>" : ""}</span>${r.answer ? `<span class="ans">Q. ${esc(r.answer)}</span>` : ""}</div>`).join("")}</div><form method="dialog"><button class="big">닫기</button></form>`; g.showModal(); };
+  const R = [...SHOWN.results[s]].sort((x, y) => x.rating - y.rating), star = n => "★".repeat(n) + "☆".repeat(5 - n);
+  // 리뷰 카드 가로 스크롤. AI가 만든 가상 소비자의 답이라는 걸 카드마다 밝힌다(실제 사람 리뷰처럼 꾸미지 않음)
+  g.innerHTML = `<h2>${SKIN[s]} ${R.length}명의 답</h2><p class="rsum">평균 <b>${mean(R.map(r => r.rating)).toFixed(1)}점</b> · 추천 <b>${Math.round(100 * mean(R.map(r => r.recommend ? 1 : 0)))}%</b> · AI 가상 소비자 리뷰 · 옆으로 넘겨 보기 →</p>
+    <div class="rv">${R.map((r, i) => `<article><header><i style="background:${color(s)}">${i + 1}</i><span>가상 소비자 ${i + 1}<small>${SKIN[s]} 피부</small></span><em class="${r.recommend ? "y" : "n"}">${r.recommend ? "추천" : "비추천"}</em></header><div class="st" aria-label="${r.rating}점">${star(r.rating)}</div><p>${esc(r.review)}</p>${r.answer ? `<p class="ans"><b>Q. ${esc(SHOWN.product.question || "")}</b>${esc(r.answer)}</p>` : ""}</article>`).join("")}</div><form method="dialog"><button class="big">닫기</button></form>`;
+  g.showModal(); };
 $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("concept").onsubmit = async e => {
   e.preventDefault(); if (BUSY) return;
@@ -451,7 +465,9 @@ $("concept").onsubmit = async e => {
     const d = await r.json().catch(() => ({ error: "서버가 답하지 않았어요" }));
     if (!r.ok) throw new Error(d.error || r.status);
     clearInterval(timer); renderResult(d, `${Math.round(d.seconds)}초 만에 대답${d.saved && !String(d.saved).startsWith("error") ? ", GitHub에 기록됨" : ""}`);
-  } catch (err) { clearInterval(timer); idle(); say(`${err.message}. 위의 미리 물어본 컨셉을 눌러 주세요`, true); }
+  } catch (err) { clearInterval(timer); lock(false);   // 호출이 안 되면: 미리 물어본 것 중 가장 비슷한 결과로 대신 보여 준다(그렇다고 적는다)
+    const d = nearest(body.product_name, body.question, String(f.get("category") || "").trim());
+    if (d) renderResult(d, `AI 호출이 안 돼서(${err.message}) 미리 물어본 비슷한 컨셉 “${shortName(d.product.product_name)}” 결과를 대신 보여 줘요`); else { idle(); say(`${err.message}. 잠시 뒤 다시 눌러 주세요`, true); } }
   finally { lock(false); }
 };
 
