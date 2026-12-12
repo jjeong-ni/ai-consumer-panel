@@ -61,6 +61,7 @@ function onKey(e, inDash) {
 }
 addEventListener("keydown", e => onKey(e, false));
 $("slide").onclick = () => goTo(cur + 1);
+addEventListener("hashchange", () => goTo((parseInt(location.hash.slice(1)) || 1) - 1));   // 주소의 #번호로 바로 이동
 $("slide").oncontextmenu = e => { e.preventDefault(); goTo(cur - 1); };
 $("dash").onload = () => { const d = dashDoc(); if (d) d.addEventListener("keydown", e => onKey(e, true), true); };
 
