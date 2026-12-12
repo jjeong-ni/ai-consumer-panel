@@ -101,8 +101,10 @@
   /* 3 라이브 무대 */
   #live.on { display: flex; flex-direction: column; padding-bottom: 12px; background: radial-gradient(70% 46% at 50% 100%, #1c5a4c 0, transparent 100%); }
   .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: center; } .ask label.t { grid-column: 1 / -1; font-size: 15px; color: var(--dim); }
-  #f-name { width: 100%; border: 0; outline: 0; background: none; padding: 2px 0 6px; font: 800 clamp(24px, 2.7vw, 44px)/1.2 var(--disp); letter-spacing: -.015em; color: var(--mint); border-bottom: 3px solid #2c5a4e; transition: border-color .2s; } #f-name:focus { border-color: var(--mint); }
+  #f-name { width: 100%; resize: none; field-sizing: content; min-height: 1.3em; max-height: 3.8em; border: 0; outline: 0; background: none; padding: 2px 0 6px; font: 800 clamp(22px, 2.3vw, 38px)/1.25 var(--disp); letter-spacing: -.015em; color: var(--mint); border-bottom: 3px solid #2c5a4e; transition: border-color .2s; } #f-name:focus { border-color: var(--mint); }
   .ask .big { background: var(--mint); color: var(--ink); min-height: 68px; font-size: 24px; } .ask .big:disabled { background: #274d43; color: #b5d0c8; transform: none; cursor: not-allowed; }
+  .spec { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 14px; font-size: 16px; color: var(--dim); } .spec input, .spec select { height: 44px; border: 0; border-radius: 10px; background: var(--ink2); color: #fff; padding: 0 10px; font-size: 16px; } .spec input::placeholder { color: #a9cfc4; } .spec .sp { margin-left: auto; display: flex; gap: 6px; align-items: center; } .spec .sp button { border: 2px solid #4d7c70; background: none; color: #fff; border-radius: 99px; min-height: 44px; padding: 0 14px; font-weight: 700; } .spec .sp button:hover { border-color: var(--mint); }
+  details.opts { display: block; } details.opts[open] { display: flex; } details.opts summary { flex-basis: 100%; cursor: pointer; min-height: 32px; } 
   .opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 10px; font-size: 15px; color: var(--dim); } .opts input:not([type=checkbox]) { height: 40px; border: 0; border-radius: 10px; background: var(--ink2); color: #fff; padding: 0 10px; font-size: 16px; } .opts input::placeholder { color: #a9cfc4; }
   input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--mint); vertical-align: -5px; margin: 0 4px 0 0; } .opts .sp { margin-left: auto; display: flex; gap: 6px; align-items: center; } .opts .sp button { border: 2px solid #4d7c70; background: none; color: #fff; border-radius: 99px; min-height: 40px; padding: 0 14px; font-weight: 700; } .opts .sp button:hover { border-color: var(--mint); }
   #live-msg { min-height: 34px; padding-top: 8px; text-align: center; font: 800 20px/1.3 var(--disp); letter-spacing: 0; color: var(--mint); } #live-msg.err { color: #ffb199; }
@@ -137,7 +139,7 @@
   @media (max-width: 1000px) { .bar { height: auto; flex-wrap: wrap; padding: 8px 16px; gap: 4px; } nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; } section { padding: 12px 16px 40px; }
     #home.on { height: auto; min-height: calc(100vh - 112px); padding: 0 16px 12px; } .cta { position: static; width: auto; } #home.on { grid-template-rows: auto 1fr auto; } #home h1 { align-self: start; margin: 20px 0; font-size: 17vw; } .crowd { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 4vw; margin: 24px auto 0; align-self: end; } .crowd .ch { height: 30vw; max-height: 220px; }
     #how.on, #runs.on { display: block; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; } pre.code { height: auto; max-height: 480px; margin-top: 16px; font-size: 14px; } .badges { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 16px; } .badge { height: 508px; } .badge::before { height: 60px; }
-    .ask { grid-template-columns: minmax(0, 1fr); gap: 10px; } #f-name { font-size: 22px; } .opts .sp { margin: 0; } .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; } .stage.idle { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .stage.idle .nm small { display: none; } .stage.idle .nm { font-size: 14px; }
+    .ask { grid-template-columns: minmax(0, 1fr); gap: 10px; } #f-name { font-size: 22px; } .opts .sp, .spec .sp { margin: 0; } .stage { grid-template-columns: minmax(0, 1fr); gap: 32px; } .stage.idle { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .stage.idle .nm small { display: none; } .stage.idle .nm { font-size: 14px; }
     .tri, .duo, .cols { grid-template-columns: minmax(0, 1fr); } .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } .count { font-size: 120px; } .race > div { grid-template-columns: 84px minmax(0, 1fr); font-size: 15px; gap: 10px; } .race { --h: 44px; } }
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; } }
 </style>
@@ -169,18 +171,22 @@
   <section id="live">
     <form class="ask" id="concept">
       <label class="t" id="lbl-name" for="f-name"></label>
-      <input type="text" name="product_name" id="f-name" autocomplete="off" spellcheck="false">
-      <button class="big" id="go" disabled>패널에게 묻기</button>
-      <div class="opts">
-        <label>브랜드 <input type="text" name="brand_name" id="f-brand" style="width:112px"></label>
-        <label class="us-only">가격($) <input type="number" name="price_usd" value="38" min="1" max="500" style="width:72px"></label>
-        <label class="ko-only" hidden>가격(원) <input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000" style="width:100px"></label>
-        <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:54px"> 명</label>
-        <label><input type="checkbox" name="with_control" checked>근거 없는 AI와 비교</label>
-        <input type="text" name="tester" placeholder="테스터 이름" aria-label="테스터 이름(기록용)" style="width:112px">
+      <textarea name="product_name" id="f-name" rows="2" autocomplete="off" spellcheck="false" placeholder="예: 지성·트러블 피부를 위한 가벼운 세라마이드 수분 젤"></textarea>
+      <button class="big" id="go" disabled>패널에게 물어보기</button>
+      <div class="spec">
+        <label>카테고리 <select name="category" id="f-cat"><option value="">선택 안 함</option><option data-en="toner">토너·스킨</option><option data-en="serum">세럼·앰플</option><option data-en="moisturizer">크림·로션</option><option data-en="cleanser">클렌저</option><option data-en="sunscreen">선케어</option><option data-en="mask">마스크팩</option></select></label>
+        <label>용량 <input type="text" name="volume" id="f-vol" placeholder="50ml" style="width:84px"></label>
+        <label class="us-only">판매가($) <input type="number" name="price_usd" value="38" min="1" max="500" style="width:72px"></label>
+        <label class="ko-only" hidden>판매가(원) <input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000" style="width:110px"></label>
         <input type="password" name="passcode" id="passcode" placeholder="시연 비밀번호" aria-label="시연 비밀번호" style="width:128px" hidden>
         <span class="sp" id="demos"></span>
       </div>
+      <details class="opts"><summary>고급 분석 설정</summary>
+        <label>브랜드 <input type="text" name="brand_name" id="f-brand" style="width:112px"></label>
+        <label>팀당 <input type="number" name="k" value="3" min="1" max="5" style="width:54px"> 명</label>
+        <label><input type="checkbox" name="with_control" checked>근거 없는 AI와 비교</label>
+        <input type="text" name="tester" placeholder="테스터 이름" aria-label="테스터 이름(기록용)" style="width:112px">
+      </details>
     </form>
     <div id="live-msg" role="status"></div>
     <div class="stage idle" id="stage"></div>
@@ -349,6 +355,7 @@ const actor = (s, inner = "", foot = "", at = 0, cls = "", off = true) => `<butt
 const team = () => [...segsOf(panelOf()), ...($("concept").with_control.checked ? ["control"] : [])];
 function say(t, err) { $("live-msg").textContent = t; $("live-msg").classList.toggle("err", !!err); }
 function idle() { SHOWN = null; $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(LIVE === false ? "실시간 호출은 발표자 노트북에서만 됩니다. 실제로 돌린 결과를 눌러 보세요" : ""); }
+$("f-name").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("concept").requestSubmit(); } };
 $("concept").with_control.onchange = () => { if (!BUSY) idle(); };
 function shoot() {   // 질문이 다섯 명에게 날아간다
   if (CALM) return; const a = $("go").getBoundingClientRect();
@@ -358,6 +365,7 @@ function shoot() {   // 질문이 다섯 명에게 날아간다
 function renderResult(d, msg) {
   const list = ORDER.filter(s => d.results[s] && d.results[s].length), gap = CALM ? 0 : .42; SHOWN = d;
   $("f-name").value = d.product.product_name; $("f-brand").value = d.product.brand_name; const F = $("concept");   // 저장된 결과를 열면 입력칸도 그 제품으로 맞춘다(입력과 결과가 어긋나 보이지 않게)
+  F.category.value = ""; F.volume.value = "";
   if (d.product.price_krw != null) F.price_krw.value = Math.round(d.product.price_krw); if (d.product.price_usd != null) F.price_usd.value = d.product.price_usd;
   $("stage").className = "stage"; $("stage").innerHTML = list.map((s, i) => { const r = [...d.results[s]].sort((a, b) => a.rating - b.rating)[0];
     return actor(s, `<span class="say"><span>${esc(r.review)}</span></span>`, `<span class="score">0</span>`, i * gap, "hop", false); }).join("");
@@ -370,7 +378,11 @@ $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("concept").onsubmit = async e => {
   e.preventDefault(); if (!LIVE || BUSY) return;
   const f = new FormData(e.target), body = Object.fromEntries(f), lock = v => { BUSY = v; $("go").disabled = v; $$("#demos button").forEach(b => b.disabled = v); };
-  body.with_control = f.get("with_control") === "on"; body.market = MODE; lock(true); SHOWN = null;
+  body.with_control = f.get("with_control") === "on"; body.market = MODE;
+  const cat = $("f-cat").selectedOptions[0], extra = [cat && cat.value ? (MODE === "us" ? cat.dataset.en : cat.value) : "", String(body.volume || "").trim()].filter(Boolean).join(" ");
+  const idea = String(body.product_name || "").trim().replace(/\s*\n+\s*/g, " ");
+  if (!idea) { say("컨셉을 한 줄 적어 주세요", true); $("f-name").focus(); return; }
+  body.product_name = idea + (extra ? ` (${extra})` : ""); delete body.category; delete body.volume; lock(true); SHOWN = null;
   const t = team(); $("stage").className = "stage"; $("stage").innerHTML = t.map(s => actor(s, `<span class="say dots"><i></i><i></i><i></i></span>`, "", .55, "think")).join(""); shoot();
   const t0 = Date.now(), tick = () => say(`${t.length}팀이 써 보는 중 ${Math.round((Date.now() - t0) / 1000)}초`), timer = setInterval(tick, 1000); tick();
   try {
@@ -430,7 +442,7 @@ async function loadRuns() {
   setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");
   const st = OFF ? null : await get("api/runs");
   LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; $("go").disabled = !LIVE;   // 내 노트북 시연판은 비밀번호가 필요 없다
-  if (!LIVE) { $("go").textContent = "패널에게 묻기 (발표자 노트북에서만)"; $("go").title = "공개 주소에서는 AI를 새로 부르지 않아요. 오른쪽 저장 결과를 눌러 보세요"; }
+  if (!LIVE) { $("go").textContent = "패널에게 물어보기 (발표자 노트북에서만)"; $("go").title = "공개 주소에서는 AI를 새로 부르지 않아요. 오른쪽 저장 결과를 눌러 보세요"; }
   if (!SHOWN && !BUSY) idle();
 })();
 </script>

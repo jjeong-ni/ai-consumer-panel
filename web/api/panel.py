@@ -19,7 +19,7 @@ class handler(BaseHTTPRequestHandler):
             return self._send(400, {"error": "한국판 페르소나(data/personas_ko.json)가 아직 없어요"})
         product = {
             "market": market,
-            "product_name": str(body.get("product_name", ""))[:200],
+            "product_name": str(body.get("product_name", ""))[:400],
             "brand_name": str(body.get("brand_name", ""))[:60],
         }
         if market == "ko":
