@@ -89,18 +89,21 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
     q = str(product.get("question") or "").strip()
     """product: {product_name, brand_name, price_usd 또는 price_krw}. card=None 이면 대조군(근거 없는 AI).
     market="ko" 면 한국어 프롬프트 + 원화 (한국판 페르소나)."""
+    bf = product.get("brief") or {}
     if market == "ko":
         system = persona_system_ko(card) if card else CONTROL_SYSTEM_KO
         brand = f" ({product['brand_name']})" if product.get("brand_name") else ""
         user = (f"신제품 컨셉: {product['product_name']}{brand} / 가격 {int(product['price_krw']):,}원.\n"
-                f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요.")
+                + "".join(f"{lab}: {bf[key]}\n" for key, lab in (("target", "타깃"), ("ingredients", "핵심 성분"), ("texture", "제형·사용감"), ("claim", "핵심 효능(소구점)"), ("diff", "차별점")) if bf.get(key))
+                + f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요.")
         if q:
             user += f"\n그리고 각자 이 질문에 자기 입장에서 1~2문장으로 답하세요(answer): {q}"
     else:
         system = persona_system(card) if card else CONTROL_SYSTEM
         user = (
             f"Product: {product['product_name']} by {product['brand_name']}, ${product['price_usd']}.\n"
-            f"Imagine {k} different panel members each bought and used it for a few weeks. "
+            + "".join(f"{lab}: {bf[key]}\n" for key, lab in (("target", "Target"), ("ingredients", "Key ingredients"), ("texture", "Texture"), ("claim", "Key claim"), ("diff", "Differentiator")) if bf.get(key))
+            + f"Imagine {k} different panel members each bought and used it for a few weeks. "
             "For each, give a star rating (1-5), whether they recommend it, and a 2-4 sentence review in English."
         )
         if q:

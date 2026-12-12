@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "data" / "demo_results.json"
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int)
+ap.add_argument("--k", type=int, default=8, help="팀당 가상 소비자 수")
+ap.add_argument("--redo", action="store_true", help="팀당 k명보다 적은 저장 결과를 k명으로 다시 돌려 그 자리에 바꿔 넣는다")
 args = ap.parse_args()
 
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}   # API 키로 새지 않게
@@ -75,6 +77,16 @@ data = json.load(open(OUT, encoding="utf-8")) if OUT.exists() else []
 key = lambda p: (p.get("market", "us"), p["product_name"], p.get("question", ""))
 have = {key(d["product"]) for d in data}
 done = 0
+if args.redo:   # 기존 저장 결과(12/10 것 포함)를 같은 제품·질문으로 다시 돌린다
+    for i, d in enumerate(data):
+        if min(len(v) for v in d["results"].values()) >= args.k: continue
+        if args.limit is not None and done >= args.limit: break
+        t = time.time(); print(f"- (다시) {d['product']['product_name'][:40]} …", flush=True)
+        results = panel_core.run_panel(d["product"], args.k, True, d["product"].get("market", "us"))
+        if not all(results.values()): print("   ! 빈 답이 있어 그대로 둠"); continue
+        data[i] = {"product": d["product"], "results": results, "time": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "model": panel_core.MODEL}
+        json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        done += 1; print(f"   바꿈 ({time.time() - t:.0f}초, 팀당 {min(len(v) for v in results.values())}명)", flush=True)
 for m, idea, cat, vol, price, q in CONCEPTS:
     product = {"market": m, "product_name": f"{idea} ({cat} {vol})", "brand_name": "뉴브랜드" if m == KO else "NewBrand", "question": q,
                **({"price_krw": price} if m == KO else {"price_usd": price})}
@@ -83,7 +95,7 @@ for m, idea, cat, vol, price, q in CONCEPTS:
     if args.limit is not None and done >= args.limit:
         break
     t = time.time(); print(f"- {idea} …", flush=True)
-    results = panel_core.run_panel(product, 3, True, m)
+    results = panel_core.run_panel(product, args.k, True, m)
     if not all(results.values()):
         print("   ! 빈 답이 있어 저장 안 함"); continue
     data.append({"product": product, "results": results, "time": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "model": panel_core.MODEL})

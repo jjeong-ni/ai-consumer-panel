@@ -22,6 +22,12 @@ class handler(BaseHTTPRequestHandler):
             "product_name": str(body.get("product_name", ""))[:400],
             "brand_name": str(body.get("brand_name", ""))[:60],
         }
+        # 기획안: 타깃·핵심 성분·제형·핵심 효능·차별점 (각 150자까지)
+        bf = body.get("brief") if isinstance(body.get("brief"), dict) else {}
+        brief = {k: str(bf.get(k, "")).strip()[:150] for k in ("target", "ingredients", "texture", "claim", "diff")}
+        brief = {k: v for k, v in brief.items() if v}
+        if brief:
+            product["brief"] = brief
         q = str(body.get("question", "")).strip()[:200]
         if q:
             product["question"] = q

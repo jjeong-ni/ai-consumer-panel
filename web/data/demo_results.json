@@ -11,88 +11,215 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 T존 번들거림 없이 촉촉해요. 젤이라 바르자마자 쏙 흡수되고 끈적임 없어서 아침에 화장 전에 쓰기 딱 좋네요. 자극도 없어서 계속 쓸 듯!"
+     "review": "복합성인데 T존 번들거림 없이 촉촉해요. 흡수 진짜 빨라서 아침에 바르고 바로 선크림 올려도 안 밀려요!"
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "젤 제형이라 끈적임 없고 산뜻해요. 턱에 올라오던 트러블이 좀 잠잠해진 느낌? 계속 써볼게요~"
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "가볍고 흡수 빨라서 여름엔 이거 하나면 충분할 것 같아요. 근데 볼 쪽은 겨울엔 좀 건조해서 크림 덧발라야 돼요. 트러블은 확실히 덜 올라오는 느낌이에요."
+     "review": "자극 없이 순해서 좋아요. 근데 볼은 겨울엔 좀 건조해서 위에 크림 하나 더 발라요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "수분감 괜찮고 가벼워요. 다만 50ml에 28,000원은 뉴브랜드치곤 살짝 비싼 듯해요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "제형은 산뜻하고 좋은데 보습력이 생각보다 약해요. 50ml에 28,000원이면 뉴브랜드치고 가격이 좀 있는 편이라 재구매는 고민돼요."
+     "review": "흡수는 빠른데 보습 지속력이 약해요. 오후 되면 볼이 당겨요. 여름용으로는 괜찮을 듯."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "예민한 피부라 걱정했는데 따가움 하나도 없었어요. 세라마이드라 그런지 피부결도 정돈되는 느낌이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "저는 바르고 며칠 뒤에 좁쌀이 올라왔어요ㅠ 제형은 맘에 들었는데 아쉽네요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "여름에 쓰기 딱 좋은 젤이에요. 유분기 많은 날도 무겁지 않아서 데일리로 손이 가요. 용량만 더 컸으면!"
     }
    ],
    "dry": [
     {
      "rating": 3,
      "recommend": false,
-     "review": "건성인데 세라마이드 들었다길래 샀어요. 흡수는 빠른데 바르고 좀 지나면 금방 당겨요. 건성은 크림 따로 덧발라야 해요."
+     "review": "지성용이라 그런지 건성인 저한텐 보습이 많이 부족해요. 바르고 30분 지나면 당기네요. 크림을 꼭 덧발라야 해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "끈적임 없이 쏙 흡수돼서 아침에 화장 전에 쓰기 좋아요. 보습은 약한 편이라 겨울엔 위에 크림 하나 더 발라요. 트러블은 안 났어요."
+     "review": "흡수는 진짜 빨라요. 끈적임 없어서 아침에 화장 전에 쓰기 좋아요. 건성이라 위에 크림 하나 더 올려요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "50ml에 28,000원이면 싼 편은 아닌데 건성 피부엔 촉촉한 느낌이 거의 없네요. 지성용이라 그런지 저한텐 안 맞았어요."
+     "review": "건성피부에는 촉촉한 느낌이 거의 없어요. 세라마이드라 기대했는데 그냥 물 바르는 느낌이에요. 28,000원 주기엔 아까워요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "턱에 트러블이 자주 나는데 이거 쓰고 좀 가라앉았어요. 가볍게 수분감 채워주고 자극도 없네요. 여름엔 이거 하나면 충분할 듯해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "수부지 남편 쓰라고 샀는데 저도 같이 써요. 저는 건성이라 레이어링용으로 괜찮아요. 젤이라 쿨링감 있어서 좋아요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "순하고 흡수 잘 되는 건 좋아요. 근데 50ml에 이 가격이면 좀 비싼 편이에요. 겨울엔 확실히 부족해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "무거운 크림 쓰면 좁쌀 올라와서 고민이었는데 이건 괜찮아요. 속건조가 좀 덜해진 느낌이에요. 재구매 의사 있어요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "바르고 나서 각질이 더 일어나요. 건조한 피부엔 안 맞는 듯해요. 뉴브랜드라 기대했는데 실망이에요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "젤이라 바르자마자 쏙 흡수돼요. 지성인데 번들거림 없고 속은 촉촉해서 여름 내내 이것만 쓸 듯요. 턱 트러블도 좀 덜 올라오네요."
+     "review": "흡수 진짜 빨라요. 바르고 바로 쏙 들어가서 번들거림 없어요. 지성인데 이거 하나로 여름 버팀."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "젤 타입인데 속당김이 없어요. 세라마이드라 그런지 겉은 보송한데 속은 촉촉해요. 재구매 의사 있음."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "흡수 빠르고 끈적임 없어서 좋아요. 자극도 없고 향도 거의 없어서 무난해요. 근데 50ml에 28,000원은 좀 비싸서 세일할 때 살래요."
+     "review": "트러블 올라오던 거 좀 잠잠해졌어요. 자극 없고 따가움도 없네요. 근데 50ml에 28000원은 좀 비싸요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 화장 전에 발라도 밀림 없고 베이스 잘 먹어요. 양이 금방 줄어드는 게 아쉬움."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "가볍긴 한데 보습은 좀 약해요. 겨울엔 이거만으론 부족해서 크림 덧발라야 해요. 그럼 굳이 이걸 살 이유가..."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "수부지라 뭘 발라도 번들거렸는데 이건 오후까지 유분 덜 올라와요. 흡수력이 제일 맘에 들어요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "가볍긴 한데 보습이 너무 약해요. 오후 되면 겉은 번들거리고 속은 땡겨요. 트러블 진정도 잘 모르겠네요."
+     "review": "바르고 며칠 뒤에 좁쌀 올라왔어요. 트러블 피부용이라더니 저한텐 안 맞네요. 뉴브랜드라 믿음도 좀 안 가고요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "끈적임 없어서 아침에 쓰기 딱이에요. 효과는 아직 잘 모르겠지만 자극 없어서 계속 써볼게요. 세일하면 쟁일 듯."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 새 브랜드는 늘 걱정되는데 이건 따가움 없이 잘 맞았어요. 젤이라 가볍고 끈적임이 없어서 여름에도 쓰기 좋을 것 같아요. 트러블도 안 올라왔어요."
+     "review": "피부가 예민해서 새 브랜드는 늘 걱정되는데 이건 따가움 없이 잘 맞아요. 젤이라 가볍고 끈적임도 없어요. 트러블도 안 올라왔어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "세라마이드 들어가서 골랐는데 자극은 없고 순해요. 근데 건조한 날엔 수분감이 좀 부족해서 크림을 덧발라야 해요. 50ml에 28,000원은 살짝 비싼 느낌이에요."
-    },
-    {
-     "rating": 2,
-     "recommend": false,
-     "review": "성분 보고 기대했는데 저는 바르고 나서 볼이 좀 화끈거렸어요. 향도 은근 있어서 예민한 피부엔 별로네요. 진정 효과는 잘 모르겠어요."
-    }
-   ],
-   "control": [
-    {
-     "rating": 4,
-     "recommend": true,
-     "review": "지성이라 젤 타입을 찾고 있었는데 바르자마자 흡수가 빠르고 끈적임이 없어서 아침에 쓰기 좋아요. 세라마이드가 들어 있어서 그런지 속당김도 줄었어요. 다만 50ml에 28,000원은 뉴브랜드치고 조금 비싸게 느껴져요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "산뜻한 건 좋은데 겨울에는 수분감이 금방 날아가서 위에 크림을 하나 더 발라야 했어요. 트러블이 새로 나지는 않았지만 진정 효과가 크게 느껴지지도 않았어요."
+     "review": "세라마이드 들어가서 샀어요. 수분감은 괜찮은데 겨울엔 좀 부족해서 크림 하나 더 바르게 되네요. 자극은 없어요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "턱 쪽 좁쌀 때문에 고민이었는데 3주 정도 쓰니까 확실히 덜 올라오고 피지도 덜 번들거려요. 향이 거의 없어서 예민한 날에도 부담 없이 쓰고 있고, 재구매할 생각이에요."
+     "review": "지성이라 무거운 거 못 쓰는데 산뜻하게 흡수돼요. 성분도 순한 편이고 향이 거의 없어서 좋아요. 재구매 의사 있어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감한 피부인데 바르고 나서 볼이 살짝 화끈거렸어요. 며칠 써봤는데 좁쌀이 올라와서 중단했어요. 저랑은 안 맞나 봐요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "트러블 진정 효과는 크게 모르겠는데 자극 없이 무난하게 써요. 흡수 빨라서 아침에 쓰기 좋아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "50ml에 28,000원은 좀 비싼 거 같아요. 사용감은 가볍고 괜찮은데 금방 써요. 할인할 때나 살 듯요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "예민해서 아무거나 못 쓰는데 이건 붉은기도 덜해지고 속당김이 줄었어요. 화장 밀림도 없어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향이 살짝 있는데 거슬릴 정도는 아니에요. 수분 젤인데 바르고 나면 번들거림 없이 촉촉해요. 순한 편이에요."
+    }
+   ],
+   "control": [
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "지성 피부인데 끈적임 없이 쏙 흡수돼서 아침에 바르기 딱 좋아요. 몇 주 쓰니 턱 쪽 트러블이 확실히 덜 올라와요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "가볍지만 속당김은 잡아줘서 만족해요. 다만 겨울엔 이것만으로는 조금 부족해서 위에 크림을 하나 더 발라요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "사용감은 무난한데 뉴브랜드라 그런지 50ml에 28,000원은 좀 비싸게 느껴져요. 트러블 개선 효과는 잘 모르겠어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "수부지라 수분 젤을 여러 개 써봤는데 이건 화장 밀림이 없어서 좋아요. 향이 거의 없는 것도 장점이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감한 편인데 처음 며칠은 좁쌀이 좀 올라왔어요. 제 피부랑은 안 맞는 것 같아 중간에 그만 썼어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "번들거림이 줄고 피부결이 차분해졌어요. 튜브 용기라 위생적이고 쓰기 편한 점도 마음에 들어요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "제형은 정말 가볍고 산뜻한데 보습 지속력이 짧아요. 여름용이나 지성 남자 피부한테는 추천할 만해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "세라마이드 들어간 젤 중에 이렇게 산뜻한 건 처음이에요. 할인할 때 사면 재구매 의향 있어요."
     }
    ]
-  }
+  },
+  "time": "2026-12-12",
+  "model": "claude-opus-5-5"
  },
  {
   "product": {
@@ -106,88 +233,215 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "This gel cream sinks in really fast and doesn't leave my T-zone greasy, which is rare for me. My cheeks still feel soft and hydrated by the afternoon. No scent at all, and it layers fine under sunscreen and makeup. Going to repurchase."
+     "review": "This has become my everyday moisturizer. The gel texture sinks in fast and my T-zone doesn't get shiny by lunch, but my cheeks still feel hydrated. Love that it's fragrance free."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I bought this after over-exfoliating, and my redness and tight patches calmed down within about a week. Makeup goes on smoothly over it with no pilling. For $38 it's a solid barrier cream."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "Nice lightweight texture and it didn't break me out, which was my main worry. My skin barrier feels calmer after a few weeks, especially around my nose where I get flaky. Honestly I'm not sure it's doing anything dramatically different from my drugstore ceramide cream though, and $38 for 50ml is a little steep."
+     "review": "Nice lightweight gel cream that feels refreshing and absorbs quickly. It works great in the morning, but at night my dry areas want something richer. I'd still repurchase it for summer."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "My skin feels soft and plump in the morning, and it doesn't feel sticky at all. There's basically no smell, which I appreciate. It plays well with my serums."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "It's good, but honestly it's not that different from other ceramide moisturizers that cost less. The texture is lovely and it doesn't break me out. 50ml goes faster than I expected, though."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "It felt nice at first but my dry patches needed more than this gel could give, and by midday my forehead was shiny anyway. I also got a couple of small bumps on my chin that went away after I stopped using it. Not for me at this price."
+     "review": "I wanted to love it, but I got little closed comedones along my chin after two weeks. It might just be my skin, but I'm acne prone and had to stop using it. The texture itself was nice."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "It's fine. It's hydrating for a couple of hours, but then my cheeks feel dry again, and it didn't do much for my barrier that I could notice. Not bad, just not worth $38 to me."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "Finally, a moisturizer for combo skin that doesn't make me greasy or leave me flaky. It's light, fragrance free, and there was no irritation even with retinol. My skin looks more even and less irritated overall."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "My skin gets super dry and flaky every winter, and this gel cream has been a lifesaver. It sinks in fast and isn't greasy, but my face still feels soft and hydrated in the morning. No fragrance and no irritation on my sensitive cheeks. Already on my second jar!"
+     "review": "My skin gets super dry and flaky in winter, and this gel cream has been a lifesaver. It sinks in fast and leaves my face soft and hydrated without feeling greasy. Fragrance-free is a huge plus for my sensitive skin."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I've used this morning and night for about three weeks and my skin barrier feels so much stronger. My redness has calmed down and makeup goes on smoothly over it. Will definitely repurchase!"
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "I really like the texture. It's light enough to wear under makeup and doesn't pill under my primer. On really cold days it isn't quite enough for my dry patches, so I put a richer cream on top at night. Good price for a ceramide cream."
+     "review": "Really nice lightweight texture and no irritation at all. For my very dry cheeks I have to layer a richer cream on top at night, but during the day it's perfect. Good price for what you get."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "It's fine, but honestly it's just too light for my dry skin. It feels hydrating at first, then by midday I'm tight again. Might work better for combination skin."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "Love this! It feels like a drink of water for my skin and my flaky patches around my nose are gone. It works great under foundation too, with no pilling."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "I didn't notice a dramatic change, but my skin feels smoother and more comfortable overall. No breakouts and no reactions, which is rare for me. I'd buy it again."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "I wanted to love this, but it's just too light for my very dry skin. It felt nice for about an hour, then I was tight again and my flaky spots around my nose never went away. It didn't break me out, but I didn't notice any difference after three weeks. Could work for combo skin, I guess."
+     "review": "I wanted to love it, but it pilled under my sunscreen almost every time. It also didn't do much for my dryness after a few weeks. For $38 I expected more."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "My sensitive, dehydrated skin finally feels calm. The gel cream is soothing, absorbs fast, and my skin looks plumper in the morning. It's in my routine for good now."
     }
    ],
    "normal": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "Really nice lightweight gel cream for my normal skin. It sinks in fast with no greasy film, so it works well under makeup. My skin feels soft and hydrated all day, and I'm glad it doesn't have any fragrance. Good price for what you get."
+     "review": "Perfect lightweight daily moisturizer for my normal skin. It sinks in fast with no greasy film, and it sits nicely under makeup. Love that it's fragrance-free."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "My skin feels soft and plump all day. I used it morning and night for three weeks and the dry patches around my nose went away. Great price for what you get."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "I like the texture a lot. It's bouncy, light and not shiny at all. It's great for daytime, but now that it's winter I need something thicker at night because my cheeks get a little tight. It's solid for $38, though I didn't notice any big barrier 'repair' effect."
+     "review": "Nice gel texture, very refreshing and doesn't feel heavy. It's not quite enough for me on cold winter nights, so I layer a richer cream on top. Still a solid daytime pick."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "Honestly as good as some of the $70+ barrier creams I've tried. Hydrating without being shiny, and no breakouts. Will repurchase."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "It's fine but I didn't notice much of a difference. Hydration seems to fade after a few hours and my skin felt a little tight by the afternoon. Nothing wrong with it, just nothing special either."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "Light, absorbs fast, and doesn't pill under sunscreen. I wish the jar were bigger for the price since I go through it quickly. My skin does look smoother though."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "I wanted to love this, but it just didn't give me enough moisture. After a couple of weeks my skin felt drier than with my usual cream, and it pilled when I put sunscreen on top. It's light and fragrance-free, but it didn't do much for me."
+     "review": "I wanted to like this, but it left a slightly sticky layer on my skin and I got a few small bumps on my chin. Maybe it's fine for oily skin, but my normal skin didn't love it. Going back to my old moisturizer."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "No scent, no irritation, just simple hydration. My skin feels calm and soft every morning. Exactly what a basic moisturizer should be."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "Finally a moisturizer that doesn't make me look like a grease ball by noon! It sinks in super fast and layers really well under sunscreen and makeup. My skin feels soft and hydrated but not heavy at all. Love that it's fragrance free too."
+     "review": "Finally a moisturizer that doesn't turn my T-zone into an oil slick by noon! It sinks in super fast and feels like nothing's on my face. No fragrance is a huge plus for me too."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I've been using this for about three weeks and my skin barrier feels so much calmer. I'd been over-exfoliating and had red, tight patches, and this fixed it without clogging my pores. Love it under makeup too."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "I've been using this morning and night for about three weeks and my skin barrier feels a lot calmer, with less redness around my nose. It's really lightweight, almost watery, so on drier winter days I sometimes need a second layer. No new breakouts, which is huge for my acne-prone skin. Good price for what you get."
+     "review": "Really nice gel texture and it hydrates well for oily skin. It's not life-changing, but my skin feels soft and balanced. I took off a star because the 50ml jar goes fast for $38."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "I wanted to love this, but around week two I started getting little bumps along my jawline and chin. The texture is nice and it isn't greasy, but it pilled a bit when I put foundation over it. I didn't see much difference in my skin either, so for $38 I'll stick with my old gel cream."
+     "review": "I wanted to love this but I broke out in little bumps along my jawline after about a week and a half. Might be something in the formula that doesn't agree with acne-prone skin. Texture was nice though."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "Lightweight, fragrance-free, and plays well with my retinol. My skin used to get dry and flaky in some spots and greasy in others, and this evened it out. Will repurchase."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "It's fine. It absorbs fast and doesn't feel greasy, but I honestly didn't notice much change in my skin after a few weeks. For the price I'd probably go back to my drugstore ceramide cream."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "Great as a morning moisturizer under sunscreen, no pilling and no shine. In winter I found I needed something a bit richer at night. Overall a solid pick for oily skin."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "My skin is oily AND sensitive, so finding something that doesn't sting or break me out is rare. This one checks every box. My redness has gone down and my skin feels plump and smooth in the morning."
     }
    ],
    "control": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "My combination skin has been flaking around my nose all winter, and this calmed it down in about a week. The gel texture sinks in fast and doesn't pill under sunscreen or makeup. Since it's fragrance-free, my sensitive cheeks didn't react at all. I'm already on my second jar."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "It's a nice, lightweight cream and it didn't break me out, but my dry skin needed more. By midafternoon I felt tight again and ended up layering a richer moisturizer on top. For $38 and only 50ml, I expected it to do more for barrier repair."
+     "review": "My combination skin has finally stopped feeling tight after cleansing. The gel-cream texture sinks in fast and works well under sunscreen without pilling. After three weeks my cheeks are noticeably less red."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "I have oily, acne-prone skin and most ceramide creams feel too heavy for me, but this one stays light and doesn't leave me greasy. My redness after retinol nights has gone down noticeably. I took off a star because the jar runs out quickly and the price adds up."
+     "review": "It's a nice lightweight moisturizer for my oily T-zone and it didn't break me out. It isn't quite rich enough for my dry patches around the nose, so I layer a balm there at night. I'm glad it's fragrance-free."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "My skin is very dry and this just wasn't enough. It felt nice going on, but by midday I was flaky again. For $38 I expected more hydration."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I'm on tretinoin and this calmed the irritation better than my old drugstore cream. No stinging, no scent, and it plays well with my other products. I'm already on my second jar."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "It's a solid, basic barrier moisturizer, but nothing about it blew me away. The texture is pleasant and it absorbs quickly. Fifty ml goes fast, so the price feels a bit high for the size."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "My sensitive skin reacts to almost everything, and this caused zero issues. It leaves a soft, slightly dewy finish that isn't greasy. I took off one star because the jar packaging feels less hygienic than a pump."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "I got small closed comedones along my jawline about a week in. I stopped using it and they cleared up, so I'm fairly sure it was this cream. It might work for others, but my acne-prone skin didn't like it."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "It's great for winter as a morning moisturizer under makeup, and my foundation sits smoothly on top. My skin feels more resilient after a few weeks, especially against the wind. I'd love a bigger size at a better price."
     }
    ]
-  }
+  },
+  "time": "2026-12-12",
+  "model": "claude-opus-5-5"
  },
  {
   "product": {
@@ -202,100 +456,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 고주파 기기 쓰고 나면 볼이 화끈거렸거든요. 이거 바르면 열감이 금방 가라앉아요! 끈적임 없이 쏙 흡수돼서 좋아요~",
-     "answer": "안 산다면 가격 때문일 것 같아요. 30ml에 35,000원이면 디바이스 쓸 때마다 넉넉하게 바르기엔 좀 부담돼요."
+     "review": "복합성인데 디바이스 쓰고 나면 볼이 확 달아오르거든요. 이거 바르면 열감이 금방 가라앉아요. 흡수도 빨라서 끈적임 없어요!",
+     "answer": "안 산다면 3만5천원이 30ml치고 좀 비싸서예요. 근데 효과 보니까 재구매할 듯요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극 없이 순해요. 제형이 묽어서 흡수는 빠른데 건조한 볼 쪽은 보습이 좀 부족해서 크림을 꼭 덧발라요. 진정 효과는 괜찮은 편이에요.",
-     "answer": "뉴브랜드라 성분이나 후기가 아직 부족해서 망설여져요. 이미 쓰는 시카 앰플이 있으면 굳이 바꿀 이유가 없어요."
+     "review": "파란색 앰플이라 처음엔 신기했어요ㅋ 자극 없고 순해요. 근데 건조한 볼은 이거 하나로는 보습이 좀 부족해요.",
+     "answer": "보습력이 아쉬워서 크림을 꼭 덧발라야 하는 게 좀 번거로워요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "T존 번들거려서 무거운 거 싫어하는데 물처럼 쏙 흡수돼요. 고주파 쓰고 바로 바르는데 다음날 붉은기가 덜해요.",
+     "answer": "디바이스 없는 사람은 굳이 살 이유가 없을 것 같아요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "지복합성인데 T존은 괜찮았고 붉은기는 크게 달라진 거 못 느꼈어요. 아줄렌이라 파란색 기대했는데 그냥 무난해요. 가격 생각하면 아쉬워요.",
-     "answer": "디바이스 안 쓰는 날엔 쓸 일이 별로 없어서요. 이 가격이면 차라리 대용량 진정 토너를 사겠어요."
+     "review": "진정은 되는 거 같은데 확 느껴지진 않아요. 그냥 무난한 앰플 느낌이에요. 가격 생각하면 애매해요.",
+     "answer": "시중에 아줄렌 제품 저렴한 게 많아서 뉴브랜드에 35,000원은 망설여져요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "제형이 묽어서 잘 펴발려요. 예민한 날 써도 따가운 거 없었어요. 스포이드라 양 조절도 편해요.",
+     "answer": "용량이 적어서 금방 써요. 50ml였으면 좋겠어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "저는 바르고 좀 따끔했어요ㅠ 디바이스 직후라 그런지 모르겠지만 볼 쪽이 살짝 붉어졌어요. 흡수는 빨라요.",
+     "answer": "자극 있어서요. 성분 확인하고 패치테스트 해보시는 게 좋겠어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "LED 마스크 후에 쓰는데 피부결이 차분해져요. 지복합성인데 트러블도 안 올라왔어요. 만족!",
+     "answer": "뉴브랜드라 처음엔 믿음이 안 가서 망설였어요. 리뷰 많아지면 다들 살 듯요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "흡수 빠르고 산뜻해서 여름에 특히 좋을 것 같아요. 진정 효과는 괜찮은데 드라마틱하진 않아요.",
+     "answer": "기존에 쓰던 시카 진정템이랑 큰 차이를 못 느끼면 안 살 것 같아요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "고주파 디바이스 쓰고 나면 얼굴이 화끈거렸는데 이거 바르면 금방 가라앉아요. 건성인데도 당기지 않고 촉촉하게 남아서 좋네요. 흡수도 빨라요.",
-     "answer": "이미 다 써서 재구매할 거라 안 살 이유는 딱히 없어요. 굳이 꼽자면 용량이 좀 작아서 금방 써요."
+     "answer": "이미 다른 진정 앰플을 쓰고 있었다면 굳이 안 바꿨을 것 같아요. 근데 저는 만족해서 재구매할 거예요.",
+     "review": "고주파 디바이스 쓰고 나면 얼굴이 화끈거렸는데 바르니까 금방 가라앉아요. 건성인데 당김도 덜하고 촉촉해요. 흡수도 빨라서 좋네요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "진정은 확실히 되는 거 같아요. 근데 건성 피부엔 이거 하나로는 보습이 부족해서 크림 꼭 덧발라야 해요. 산뜻한 거 좋아하면 맞을 듯해요.",
-     "answer": "보습이 약해서 단독으로 쓰기엔 애매해요. 30ml에 35,000원이면 뉴브랜드치고 좀 비싼 느낌이에요."
+     "answer": "3만5천원이면 30ml치고 좀 비싸서 고민돼요. 할인할 때 살 것 같아요.",
+     "review": "진정은 확실히 되는 느낌이에요. 붉은기 빨리 빠져요. 근데 건성한테는 이거 하나론 부족해서 크림 꼭 덧발라야 해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "answer": "보습이 약해서요. 건성은 진정보다 촉촉함이 더 중요해서 다른 거 살 것 같아요.",
+     "review": "진정은 그럭저럭인데 촉촉한 느낌은 별로 없어요. 금방 날아가는 느낌이에요. 건성피부엔 좀 아쉽네요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "answer": "뉴브랜드라 처음엔 믿음이 안 갔어요. 써보니 괜찮아서 그 이유는 없어졌어요.",
+     "review": "디바이스 쓰고 나서 바르면 열감이 쏙 내려가요. 묽은데 끈적임 없이 쏙 흡수돼요. 아침에 피부결이 매끈해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "answer": "디바이스 없는 사람은 굳이 살 이유가 없을 것 같아요. 일반 진정 앰플이랑 큰 차이는 모르겠어요.",
+     "review": "스포이드라 쓰기 편하고 양 조절 잘돼요. 진정은 괜찮고 수분감도 적당해요. 용량이 좀 적어서 금방 써요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "디바이스 쓰고 발랐는데 진정 효과는 잘 모르겠어요. 건조한 피부라 그런지 바르고 좀 지나면 오히려 당겨요. 그냥 평범한 앰플 같아요.",
-     "answer": "효과도 잘 모르겠고 처음 듣는 브랜드에 이 가격은 부담돼요. 그 돈이면 원래 쓰던 시카 제품 살래요."
+     "answer": "효과 대비 가격이 안 맞아요. 저렴한 시카 제품이 오히려 나았어요.",
+     "review": "아줄렌이라 기대했는데 효과를 잘 모르겠어요. 바르고 좀 지나면 오히려 건조해요. 가격 생각하면 실망이에요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "answer": "사용 안 할 이유는 딱히 없는데 용량 대비 가격이 조금 부담이에요.",
+     "review": "건조하고 예민한 피부인데 자극 하나도 없어요. 촉촉하게 진정되고 다음날 화장도 잘 먹어요. 아주 만족합니다^^"
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "answer": "제 피부엔 안 맞아서요. 테스트 없이 사기엔 리스크가 커요.",
+     "review": "바르자마자 따끔거려서 며칠 쓰다 말았어요. 진정 제품인데 오히려 붉어졌어요. 보습감도 거의 없어요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "고주파 기기 쓰고 나면 얼굴이 화끈거렸는데 이거 바르면 열감이 금방 가라앉아요. 흡수가 빨라서 지성인 저도 끈적임 없이 산뜻하네요. 다음 날 붉은기도 덜해요.",
-     "answer": "딱히 안 살 이유는 없는데 굳이 꼽자면 30ml에 3만5천원은 좀 비싸요. 기기 매일 쓰면 금방 떨어질 것 같아요."
+     "review": "고주파 디바이스 쓰고 바르면 화끈거리는 게 금방 가라앉아요. 흡수 빨라서 지성인데도 겉돌지 않고 끈적임 없어요. 재구매 의사 있어요.",
+     "answer": "딱히 없는데 굳이 꼽자면 30ml에 35,000원은 좀 비싸다고 느껴질 수 있어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "진정은 확실히 되는 것 같아요. 향도 거의 없어서 자극 걱정은 없었고요. 근데 바르고 시간 지나면 살짝 번들거려서 지성은 양 조절해야 할 듯요.",
-     "answer": "뉴브랜드라 처음엔 믿음이 안 갔어요. 리뷰 더 쌓이고 할인할 때 사는 게 나을 것 같아요."
+     "review": "진정 효과는 확실히 있어요. 붉은기 덜 올라와요. 근데 저녁에 바르면 살짝 번들거림이 남네요.",
+     "answer": "유분 많은 날엔 번들거려서 여름엔 손이 덜 갈 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "아줄렌이라 그런지 자극 하나도 없어요. 물처럼 쫙 스며들고 속당김도 없어요. 지성한테 딱이에요.",
+     "answer": "가격이 부담돼서 할인할 때만 살 것 같아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "진정은 되는데 다른 진정 앰플이랑 큰 차이 모르겠어요. 향이 약간 있는데 호불호 있을 듯해요.",
+     "answer": "이미 쓰는 시카 앰플이 있고 뉴브랜드라 굳이 갈아탈 이유를 못 느꼈어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "디바이스 쓰고 나서 따끔한 거 잡아줘요. 흡수력 좋아서 바로 다음 단계 올리기 편해요. 보습은 좀 약해서 크림 꼭 덧발라야 해요.",
+     "answer": "보습이 약해서 단독으로는 부족하다는 점이 아쉬워요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "앰플이라 그런지 생각보다 묵직해요. 흡수가 더뎌서 겉돌고 번들거려요. 진정 효과는 그냥 시카 토너랑 별 차이 못 느꼈어요.",
-     "answer": "지성 피부엔 유분감이 부담스럽고 가격 대비 효과가 확실하지 않아서요. 홈케어 기기 없으면 더더욱 살 이유 없어요."
+     "review": "저는 바르고 좀 따가웠어요. 트러블도 두 개 올라옴. 지성 피부엔 안 맞는 듯해요.",
+     "answer": "민감할 때 오히려 자극이 와서 안 사요. 성분 검증된 브랜드 쓰고 싶어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "번들거림 없이 산뜻해요. 아침에 피부결 차분해진 게 보여요. 디바이스랑 세트로 쓰기 좋아요.",
+     "answer": "디바이스 안 쓰는 사람한텐 굳이 필요 없을 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "효과는 괜찮은데 양이 너무 빨리 줄어요. 한 달도 못 쓰네요. 흡수는 진짜 빨라요.",
+     "answer": "용량 대비 가격이요. 50ml 나오면 살게요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "고주파 디바이스 쓰고 나면 얼굴이 화끈거렸는데 이거 바르면 금방 가라앉아요. 피부가 예민해서 걱정했는데 따가움 없이 트러블도 안 났어요. 향도 거의 없어서 좋아요.",
-     "answer": "굳이 이유를 꼽자면 뉴브랜드라 처음엔 믿음이 안 갔던 거요. 써보니 괜찮아서 재구매할 생각이에요."
+     "review": "고주파 디바이스 쓰고 나면 얼굴이 화끈거렸는데 이거 바르면 금방 가라앉아요. 예민한 피부인데 따가움 하나도 없었어요.",
+     "answer": "이미 쓰던 진정 앰플이 있으면 굳이 안 샀을 것 같아요. 근데 지금은 재구매 생각 있어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "진정은 확실히 되는 편이에요. 근데 보습력은 좀 약해서 위에 크림 꼭 덧발라야 해요. 끈적임 없이 흡수는 잘 돼요.",
-     "answer": "30ml에 35,000원은 좀 비싸다고 느껴요. 할인이나 쿠폰 없으면 망설일 것 같아요."
-    },
-    {
-     "rating": 2,
-     "recommend": false,
-     "review": "아줄렌이라 순할 줄 알았는데 바르니까 살짝 따끔거렸어요. 제 피부엔 안 맞는지 볼에 좁쌀도 올라왔네요. 진정 효과는 잘 모르겠어요.",
-     "answer": "성분표 보니 아줄렌 함량이 얼마나 되는지 안 나와 있고 첨가물이 좀 있어서요. 예민한 피부엔 순하지 않은 것 같아서 안 살 것 같아요."
-    }
-   ],
-   "control": [
-    {
-     "rating": 4,
-     "recommend": true,
-     "review": "고주파 디바이스 쓰고 나서 바르면 열감이 확실히 빨리 가라앉아요. 제형이 묽어서 흡수도 빠르고 끈적임이 없어요. 다만 30ml라 매일 쓰면 한 달 조금 넘게 가요.",
-     "answer": "디바이스를 매일 쓰는 게 아니라면 굳이 전용 진정 앰플을 따로 살 필요는 없을 것 같아요."
+     "review": "아줄렌이라 파란색인데 손에 물들 정도는 아니에요. 진정은 확실히 되는데 보습은 좀 약해서 크림 꼭 덧발라요.",
+     "answer": "보습까지 한 번에 되길 바라는 사람은 안 살 것 같아요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "진정 효과는 무난한데 기존에 쓰던 시카 앰플이랑 큰 차이는 못 느꼈어요. 파란색 제형이 예쁘긴 한데 30ml에 35,000원은 좀 비싸게 느껴져요.",
-     "answer": "처음 들어보는 브랜드라 이 가격이면 차라리 검증된 브랜드의 진정 앰플을 고를 것 같아요."
+     "review": "30ml에 35,000원은 좀 비싸요. 순하긴 한데 효과가 그렇게 특별한지는 모르겠어요.",
+     "answer": "가격이요. 뉴브랜드라 믿음도 아직 없고 세일할 때나 살 듯해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레이저 받은 다음날 썼는데 붉은기가 확 줄었어요. 향도 거의 없어서 좋아요. 성분표 확인했는데 자극 성분 없어서 안심했어요.",
+     "answer": "디바이스 안 쓰는 사람한텐 굳이 필요 없을 것 같아요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감성인데 바르고 나서 살짝 따끔거렸어요. 진정 앰플이라 해서 샀는데 저한텐 안 맞네요.",
+     "answer": "자극 있었던 게 제일 커요. 샘플로 먼저 써보고 살걸 그랬어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "예민한 피부인데 레이저 홈케어 후에 따가움 없이 잘 맞았어요. 다음 날 붉은기가 덜 올라와서 만족합니다. 향이 거의 없어서 좋아요.",
-     "answer": "성분 함량이나 임상 결과가 확실히 공개되지 않았다면 망설였을 것 같아요."
+     "review": "제형이 가볍고 흡수 빨라서 끈적임 없어요. 트러블 없이 2주째 쓰고 있어요.",
+     "answer": "용량이 적어서 금방 써요. 대용량 나오면 좋겠어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "피부 예민해서 아무거나 못 쓰는데 이건 괜찮아요. 디바이스 후에 바르면 열감이 빨리 내려가요.",
+     "answer": "후기 없는 신생 브랜드라 처음엔 망설였어요. 그거 말곤 딱히 없어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향 거의 없고 순해요. 진정은 좋은데 드라마틱하진 않아요. 쿠폰 쓰면 살 만해요.",
+     "answer": "정가로는 부담돼서 할인 없으면 안 살 것 같아요."
+    }
+   ],
+   "control": [
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "고주파 디바이스 쓰고 나면 볼이 화끈거렸는데, 이걸 바르면 열감이 금방 가라앉아요. 제형이 묽어서 흡수도 빨라요.",
+     "answer": "다 쓰고 나서 재구매를 안 한다면, 30ml가 금방 줄어서 가격이 부담돼서일 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "파란색 앰플이라 처음엔 신기했는데 진정 효과는 확실히 있는 편이에요. 다만 드라마틱한 차이까지는 모르겠어요.",
+     "answer": "이미 쓰던 시카 앰플이 있어서 굳이 바꿀 이유가 크지 않다면 안 살 것 같아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "무난하게 순하긴 한데, 일반 진정 앰플이랑 뭐가 다른지 잘 모르겠어요. 디바이스 전용이라는 게 마케팅 같기도 해요.",
+     "answer": "뉴브랜드라 성분이나 효과 데이터가 아직 부족해서 3만 5천 원 내기엔 확신이 없어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "민감성 피부인데 자극 없이 잘 맞았어요. 디바이스 쓴 날 밤에 바르고 자면 다음 날 붉은기가 덜해요.",
+     "answer": "용량 대비 가격이 조금 비싸서 할인할 때만 살 것 같아요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "저는 진정 효과를 크게 못 느꼈고, 약간 끈적임이 남아서 디바이스 후 레이어링이 불편했어요.",
+     "answer": "디바이스를 매일 쓰지 않아서 전용 앰플까지 따로 살 필요를 못 느껴요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "LED 마스크 후에 꼭 바르는 루틴이 됐어요. 향이 거의 없고 속당김이 줄어서 만족해요.",
+     "answer": "딱히 안 살 이유는 없지만, 디바이스 브랜드에서 세트 앰플을 준다면 그걸 쓸 수도 있어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "순하고 괜찮은데 3만 5천 원이면 올리브영에서 더 큰 용량 진정 앰플을 살 수 있어요. 가성비가 아쉬워요.",
+     "answer": "비슷한 아줄렌 제품이 더 싸게 많아서 굳이 이걸 살 이유가 없어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "레이저 시술 후 홈케어용으로도 써 봤는데 자극 없이 잘 진정됐어요. 스포이드 용기도 위생적이라 좋아요.",
+     "answer": "뉴브랜드라 오프라인에서 테스트해 볼 수 없으면 선뜻 사기 망설여질 것 같아요."
     }
    ]
   },
@@ -315,100 +719,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 무기자차치고 진짜 백탁 거의 없어요! 톤업도 자연스럽고 T존 번들거림도 덜해서 좋네요. 눈시림 없는 것도 맘에 들어요.",
-     "answer": "무기자차는 뭉치거나 때처럼 밀리는 경우가 많아서 그게 제일 걱정이었어요. 근데 이건 다행히 잘 펴발려요."
+     "review": "복합성인데 무기자차치고 진짜 백탁 거의 없어요! 톤업도 자연스럽고 T존 번들거림도 덜해요. 데일리로 계속 쓸듯요.",
+     "answer": "무기자차라 모공 막힐까 걱정했는데 아직 트러블은 없어요. 장기적으로 좀 더 지켜봐야 할 것 같아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극 없이 순해서 데일리로 쓰기 좋아요. 근데 볼 쪽은 좀 건조하게 느껴져서 수분크림 꼭 깔아야 돼요. 흡수는 무난한 편이에요.",
-     "answer": "복합성이라 볼은 당기고 이마는 번들거릴까 봐 걱정했어요. 건조한 부위엔 보습을 따로 챙겨야 할 것 같아요."
+     "review": "흡수 빠르고 끈적임 없어서 좋아요. 근데 볼은 살짝 건조해서 수분크림 꼭 먼저 발라요.",
+     "answer": "볼 쪽 건조함이요. 겨울엔 단독으로 쓰기엔 보습이 좀 부족할 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "자극 없어서 놀랐어요. 유기자차 쓰면 눈 시렸는데 이건 괜찮네요. 톤업 은은해서 생얼에 딱!",
+     "answer": "눈시림이나 따가움이 제일 걱정이었는데 이건 문제없었어요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "백탁 없다고 해서 샀는데 바로 바르면 살짝 하얗게 떠요. 몇 분 지나면 자리 잡긴 하는데 흡수가 느린 편이에요. 24,000원이면 좀 비싼 듯해요.",
-     "answer": "무기자차라 흡수가 느리고 화장 전에 밀릴까 봐 제일 걱정돼요. 이 가격이면 더 가벼운 제품이 많으니까요."
+     "review": "백탁 없다더니 처음 바를 땐 살짝 하얘요. 몇 분 지나면 괜찮아지긴 하는데 펴바르기가 좀 뻑뻑해요.",
+     "answer": "제형이 뻑뻑해서 밀림이 걱정돼요. 메이크업 전에 바르면 때처럼 밀릴 때가 있었어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "오후 되면 T존 살짝 올라오긴 하는데 무너짐은 덜해요. 톤업 자연스러워서 만족해요.",
+     "answer": "유분기요. 지복합성이라 여름엔 번들거림이 더 심할까 봐 걱정돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "턱 쪽에 좁쌀이 올라왔어요. 백탁은 진짜 없는데 저랑은 안 맞나봐요.",
+     "answer": "트러블이요. 무기자차는 클렌징 꼼꼼히 안 하면 바로 올라와서 그게 제일 걱정이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "50ml에 24,000원이면 나쁘지 않아요. 순하고 흡수 잘 돼요. 뉴브랜드라 반신반의했는데 괜찮네요.",
+     "answer": "뉴브랜드라 자차 수치나 지속력을 믿어도 되나 걱정돼요. 실제 차단 테스트 결과가 궁금해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "수분감 있어서 당김 없고 톤업이 화사해요. 세안할 때 잘 지워지는 것도 좋아요.",
+     "answer": "톤업이 회색빛으로 뜰까 걱정했는데 제 피부톤엔 잘 맞았어요. 어두운 톤은 어떨지 모르겠어요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "무기자차인데 진짜 백탁 거의 없어요. 건성이라 무기자차는 늘 뻑뻑했는데 이건 촉촉하게 발리고 톤업도 자연스러워요. 24,000원이면 괜찮은 편이에요.",
-     "answer": "무기자차는 보통 건조하고 각질이 부각되는 게 제일 걱정이었어요. 다행히 이건 수분감이 꽤 있었어요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "백탁은 진짜 없는데 오후 되면 볼이 당겨요. 건성피부엔 보습이 좀 부족한 듯해요. 따로 크림을 꼭 먼저 발라야 해요.",
-     "answer": "건성이라 시간 지나면 건조해지고 들뜨는 게 제일 걱정돼요. 보습력이 좀 더 있었으면 좋겠어요."
+     "review": "건성인데 무기자차치고 진짜 안 건조해요. 톤업도 자연스럽고 백탁도 거의 없어요. 화장 전에 바르기 좋아요.",
+     "answer": "무기자차는 보통 뻑뻑하고 당겨서 그게 제일 걱정됐어요. 근데 이건 괜찮았어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "발림성 괜찮고 흡수도 빠른 편이에요. 톤업이 은은해서 화장 안 하는 날 이거 하나만 발라요. 근데 뉴브랜드라 양 대비 가격이 살짝 아쉬워요.",
-     "answer": "처음 보는 브랜드라 자외선 차단 효과를 믿어도 되나 싶어요. 그리고 톤업이 회색빛으로 뜨지 않을지도 걱정됐어요."
+     "review": "촉촉하게 발리고 흡수도 빨라요. 다만 오후 되니 볼 쪽이 살짝 건조해지네요. 수분크림 꼭 먼저 발라야 돼요.",
+     "answer": "시간 지나면 건조해지는 거요. 각질 부각될까 봐 걱정했어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "백탁 없다더니 진짜예요. 톤업이 은은해서 쌩얼로 다녀도 돼요. 이 가격에 만족합니다^^",
+     "answer": "톤업이 너무 하얗게 뜰까 봐 걱정했는데 자연스러웠어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "백탁은 없는데 건성한텐 좀 뻑뻑해요. 잘 안 펴발려서 밀려요. 그냥 그래요.",
+     "answer": "발림성이요. 무기자차라 뻑뻑해서 밀리는 게 제일 걱정돼요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "순하고 눈시림 없어요. 보습은 보통이고 흡수는 괜찮아요. 뉴브랜드라 걱정했는데 무난해요.",
+     "answer": "신생 브랜드라 성분이랑 자차 지수 믿을 수 있는지가 걱정이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "바르고 나면 얼굴이 당기고 각질이 올라와요. 톤업은 예쁜데 건성엔 안 맞네요. 가격도 좀 있어요.",
+     "answer": "건조함이요. 건성 피부엔 무기자차가 너무 말리는 느낌이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "50ml에 24,000원이면 적당해요. 촉촉하고 윤기 있게 마무리돼요. 지울 때 클렌징 두 번 해야 하는 건 귀찮아요.",
+     "answer": "세정력이 걱정돼요. 톤업이라 잘 안 지워질까 봐요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "건조한 피부인데 하루 종일 편해요. 피부결이 매끈해 보여서 친구들이 피부 좋아졌대요. 재구매할래요.",
+     "answer": "보습력이 제일 걱정이었는데 오히려 촉촉해서 만족해요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "무기자차인데 진짜 백탁 거의 없어요. 흡수도 빨리 되고 톤업이 자연스러워서 파데 안 바르고 나가는 날 많아졌네요. 지성인데 오후에도 번들거림 덜해서 만족해요.",
-     "answer": "무기자차는 보통 뻑뻑하고 모공 막힐까 봐 걱정인데, 지성이라 트러블 날까 그게 제일 신경 쓰였어요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "백탁은 확실히 적은데 바르고 두세 시간 지나면 코랑 이마가 번들거려요. 흡수는 그럭저럭 괜찮아요. 24,000원이면 좀 비싼 느낌이네요.",
-     "answer": "유분 컨트롤이 제일 걱정돼요. 톤업 제품은 시간 지나면 무너지고 번들거리는 게 많아서요."
+     "review": "무기자차인데 진짜 백탁 거의 없어요. 흡수도 빨라서 지성인 저한테 딱이네요. 톤업도 자연스러워요.",
+     "answer": "무기자차는 보통 뻑뻑하고 번들거려서 그게 제일 걱정됐어요. 근데 이건 괜찮았어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "톤업 커버력 적당하고 눈시림 없어서 좋았어요. 근데 문지르면 약간 밀리는 느낌 있어서 소량씩 두드려 발라야 해요. 향 거의 없는 건 장점이에요.",
-     "answer": "뉴브랜드라 자극 테스트가 제대로 됐는지 걱정됐어요. 예민할 때 따갑거나 뾰루지 올라올까 봐요."
+     "review": "톤업이 은은하게 돼서 쌩얼로 나가기 좋아요. 오후 되면 살짝 번들거리긴 해요. 가격은 좀 있는 편이에요.",
+     "answer": "유분 올라오는 거요. 지성은 오후에 무너지는 게 제일 신경 쓰여요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "순해서 트러블 안 났어요. 눈시림도 없고요. 커버력 은근 있어서 파데 생략해요.",
+     "answer": "뉴브랜드라 성분이나 자극이 걱정됐어요. 몇 주 써보니 괜찮네요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "백탁은 없는데 흡수가 좀 느려요. 바르고 한참 겉도는 느낌이에요. 지성한텐 좀 무거워요.",
+     "answer": "흡수력이요. 무기자차는 겉도는 느낌이 있어서 그게 제일 걱정이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "톤업 자연스럽고 회색빛 안 돌아요. 수분감은 좀 부족한데 지성이라 오히려 좋아요. 향도 거의 없어요.",
+     "answer": "톤업 제품은 얼굴만 하얗게 뜰까 봐 걱정돼요. 이건 목이랑 차이 별로 안 났어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "바르고 나니 좁쌀이 올라왔어요. 모공 막히는 느낌이에요. 저한텐 안 맞네요.",
+     "answer": "모공 막혀서 트러블 나는 거요. 지성은 이게 제일 무서워요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "산뜻하고 금방 스며들어요. 메이크업 밀림도 없어요. 재구매할 거예요.",
+     "answer": "화장 밀리는 거요. 근데 이건 위에 쿠션 올려도 괜찮았어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "백탁 없는 건 인정해요. 근데 50ml에 24,000원이면 좀 비싸요. 세일하면 또 살 듯요.",
+     "answer": "가격 대비 용량이요. 선크림은 듬뿍 발라야 하는데 금방 써요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 유기자차 쓰면 눈시림 있었는데 이건 무기자차라 그런지 따가움 없어요. 백탁도 거의 없고 톤업이 자연스러워요. 몇 주째 트러블 없이 잘 쓰고 있어요.",
-     "answer": "뉴브랜드라 성분이랑 자극 테스트가 제대로 됐는지 제일 걱정됐어요. 써보니 괜찮긴 했는데 처음엔 불안했어요."
+     "review": "피부가 예민해서 유기자차 쓰면 눈 시렸는데 이건 괜찮아요. 백탁도 거의 없고 톤업이 자연스러워요. 트러블 없이 3주째 잘 쓰고 있어요.",
+     "answer": "무기자차라도 성분에 향료나 알코올 들어갔을까 봐 걱정했어요. 전성분부터 확인했어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극은 없는데 좀 건조해요. 수분크림 꼭 바르고 올려야 들뜨지 않아요. 백탁은 진짜 없어서 그건 만족해요.",
-     "answer": "무기자차는 보통 뻑뻑하고 건조해서 각질 부각될까봐 걱정돼요. 보습력이 제일 신경 쓰여요."
+     "review": "순하고 자극 없어요. 근데 톤업이라 살짝 하얗게 뜨는 날도 있어요. 백탁 없다는 건 반쯤 맞는 듯요.",
+     "answer": "백탁 없다는 말이 진짜인지가 제일 걱정이었어요. 피부 톤 어두운 사람은 좀 뜰 수도 있어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "뉴브랜드라 반신반의했는데 생각보다 좋네요. 바르고 나서 따가움 하나도 없어요. 보습도 적당해요.",
+     "answer": "처음 보는 브랜드라 테스트 데이터가 믿을 만한지 걱정됐어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 너무 건조해요. 무기자차 특유의 뻑뻑함이 있어요. 오후 되면 각질 올라와요.",
+     "answer": "무기자차는 늘 건조하고 뻑뻑한 게 걱정이에요. 이것도 수분감은 부족했어요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "톤업 들어간 거라 그런지 볼 쪽이 살짝 붉어지고 가려웠어요. 향도 은근 나서 예민한 피부엔 별로네요. 24,000원이면 싼 편도 아닌데 아쉬워요.",
-     "answer": "톤업 성분이랑 향료가 예민한 피부에 자극될까봐 제일 걱정돼요. 전성분 꼭 확인하고 사세요."
+     "review": "민감피부인데 볼에 좁쌀 올라왔어요. 순하다고 해서 샀는데 저랑은 안 맞나 봐요. 24,000원이면 싼 것도 아니고요.",
+     "answer": "톤업 성분이나 커버 성분 때문에 모공 막힐까 봐 걱정했는데 그게 맞았어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 메이크업 전에 바르면 밀림 없이 잘 먹어요. 가격은 조금 아쉬워요.",
+     "answer": "50ml에 24,000원이면 매일 듬뿍 바르기엔 부담돼요. 가성비가 걱정이에요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "홍조 있는 피부인데 톤업돼서 붉은기 가려줘요. 자극 없고 클렌징도 쉽게 지워져요. 재구매할게요.",
+     "answer": "무기자차는 잘 안 지워져서 세안할 때 문지르는 게 자극될까 걱정이었어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "순하고 바르기 편해요. 근데 자차 효과가 제대로 되는지는 모르겠어요. 일단 트러블은 없어요.",
+     "answer": "백탁 줄이느라 자외선 차단 성분 함량이 낮아진 건 아닌지 걱정돼요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "무기자차인데 정말 허옇게 뜨지 않고 자연스럽게 톤업돼서 출근 전에 쓰기 좋았어요. 다만 오후가 되면 약간 건조해지는 느낌이 있어서 보습을 따로 챙겨야 해요.",
-     "answer": "무기자차 특유의 뻑뻑함 때문에 화장이 밀리지 않을까 걱정됐는데, 실제로 파운데이션이랑 겹치면 살짝 밀릴 때가 있었어요."
+     "review": "무기자차인데 정말 하얗게 뜨지 않고 자연스럽게 톤업돼서 놀랐어요. 눈시림이 없어서 출근 전에 바르기 편해요.",
+     "answer": "톤업 제품이라 목이랑 얼굴 색이 달라 보일까 봐 걱정됐는데, 양 조절하면 괜찮았어요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "톤업은 괜찮은데 제 피부(21호 웜톤)에는 살짝 회색빛이 돌아서 아쉬웠어요. 발림성은 무기자차치고 부드러운 편이에요.",
-     "answer": "'백탁 없음'이라는 말이 피부톤마다 다르게 느껴질 수 있어서, 제 피부색에 맞을지가 가장 걱정이었어요."
+     "review": "백탁은 거의 없지만 지성인 저한테는 오후 되면 번들거림이 올라와요. 화장 밑에서 살짝 밀리는 날도 있었어요.",
+     "answer": "무기자차 특유의 뻑뻑함이나 유분 때문에 메이크업이 무너질까 봐 제일 걱정돼요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "민감성이라 유기자차 쓰면 따가웠는데 이건 자극 없이 잘 맞았어요. 톤업도 과하지 않아서 생얼 커버용으로 딱이에요.",
+     "answer": "뉴브랜드라 성분이나 실제 자외선 차단 지수를 믿어도 될지가 가장 걱정이었어요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "제형은 괜찮은데 50ml에 24,000원은 매일 듬뿍 바르기엔 조금 부담돼요. 클렌징도 꼼꼼히 해야 하더라고요.",
+     "answer": "가격 대비 용량이 적어서 충분한 양을 바르기 어렵다는 점이 걱정돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "웜톤 피부인 제게는 톤업이 살짝 회색빛으로 떠 보였어요. 백탁 없다는 말을 기대했는데 아쉬워요.",
+     "answer": "피부톤이 어두운 편이라 '백탁 없음'이 저한테도 해당될지가 제일 걱정이에요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "민감성 피부인데 몇 주 써도 따가움이나 트러블이 없어서 만족해요. 50ml에 24,000원이라 조금 비싸게 느껴지지만 순한 걸 생각하면 괜찮아요.",
-     "answer": "처음 보는 신생 브랜드라 성분이나 자외선 차단 지수를 믿을 수 있을지가 제일 걱정됐어요."
+     "review": "발림성이 생각보다 촉촉하고 건조함이 없어요. 겨울에 써도 각질 부각이 적어서 만족해요.",
+     "answer": "무기자차는 건조하다는 인식이 있어서 당김이 걱정됐는데 생각보다 괜찮았어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "아이랑 같이 쓰려고 샀는데 순해서 좋아요. 톤업 효과는 은은하고 덧바르기도 무난해요.",
+     "answer": "덧바를 때 밀림이나 뭉침이 생기지 않을지가 가장 신경 쓰여요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "야외 운동할 때 썼더니 땀에 좀 지워지는 느낌이었어요. 일상용으론 괜찮지만 레저용으론 부족해요.",
+     "answer": "워터프루프 성능이나 지속력이 충분한지가 제일 걱정돼요."
     }
    ]
   },
@@ -428,100 +982,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 세안하고 나서 당김이 거의 없어요. 젤 제형이라 거품이 부드럽고 눈에 들어가도 안 따가워요. 자극 없어서 아침저녁으로 계속 쓰는 중!",
-     "answer": "네 바꿀 거예요. 지금 쓰는 건 세안 후에 좀 당겼는데 이건 촉촉하게 마무리돼서 좋아요."
+     "review": "복합성인데 T존 유분은 잘 닦이고 볼은 안 당겨요. 약산성이라 그런지 세안 후 붉은기도 없어요. 데일리로 딱이에요!",
+     "answer": "네 바꿀래요. 지금 쓰던 폼보다 덜 건조해서 만족해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "젤 제형이라 거품은 적은데 미끌림 없이 잘 헹궈져요. 자극 하나도 없고 세안하고 나서 촉촉해요~",
+     "answer": "다 쓰면 이걸로 갈아탈 생각이에요. 아침세안용으로 특히 좋아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "약산성이라 순하고 트러블 안 올라와서 좋아요. 근데 T존 피지는 좀 덜 닦이는 느낌? 여름엔 아쉬울 것 같아요.",
-     "answer": "저녁 세안용으로는 바꿀 의향 있어요. 기름 많은 날엔 지금 쓰는 거랑 번갈아 쓸 듯해요."
+     "review": "순하고 좋아요. 근데 세정력은 살짝 약해서 선크림 바른 날은 이중세안 해야 돼요.",
+     "answer": "아침용으로는 바꿀 의향 있어요. 저녁엔 원래 쓰던 거랑 같이 쓸 듯요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "민감한 날에도 따갑지 않아서 좋아요. 200ml에 16,000원이면 괜찮은 편이에요. 향이 거의 없는 것도 맘에 들어요.",
+     "answer": "네, 가격도 적당하고 자극이 없어서 바꿀 것 같아요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "순한 건 인정하는데 세정력이 약해요. 선크림 바른 날은 이중세안 필수예요. 200ml에 16,000원이면 뉴브랜드치고 좀 비싼 느낌이네요.",
-     "answer": "딱히 바꿀 생각은 없어요. 지금 쓰는 게 더 싸고 잘 닦여서 할인하면 다시 고민해볼게요."
+     "review": "자극은 없는데 이마랑 코 피지는 좀 남는 느낌이에요. 여름에는 아쉬울 것 같아요.",
+     "answer": "잘 모르겠어요. 지금 쓰는 게 세정력이 더 좋아서 그냥 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "트러블 올라올 때 쓰려고 샀는데 진정되는 느낌이에요. 세안 후 당김이 없어서 토너 바르기 전까지 편해요. 재구매 할게요!",
+     "answer": "바로 바꿨어요. 저자극 클렌저 찾고 있었거든요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "뉴브랜드라 기대했는데 저한텐 헹굼 후 미끈한 막이 남는 느낌이에요. 펌핑 용기면 더 좋았을 것 같아요.",
+     "answer": "아니요, 원래 쓰던 클렌저 계속 쓸 거예요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "무난하게 순해요. 건조하지도 않고 그렇다고 기름지지도 않아서 복합성한테 맞는 듯해요. 용량이 좀 더 크면 좋겠어요.",
+     "answer": "세일하면 바꿀 의향 있어요. 정가 16,000원은 조금 고민돼요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성이라 세안하고 나면 늘 땅겼는데 이건 덜 땅겨요. 거품은 적지만 순하고 세안 후에도 촉촉한 느낌이 남아서 좋네요.",
-     "answer": "네, 바꿀 생각 있어요. 지금 쓰는 폼클렌저보다 덜 건조해서 이걸로 정착할 것 같아요."
+     "review": "건성이라 세안 후 당김이 제일 싫었는데 이건 덜 땡겨요. 거품은 적은데 순해서 아침에 쓰기 좋아요.",
+     "answer": "네 바꿀 의향 있어요. 지금 쓰는 폼보다 덜 건조해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극 없이 순하게 잘 씻겨요. 근데 건성피부한테 엄청 촉촉한 정도는 아니라 세안하고 바로 토너 발라야 돼요. 16,000원이면 용량 생각하면 괜찮은 편이에요.",
-     "answer": "세일하면 바꿔볼 의향은 있어요. 지금 쓰는 거랑 크게 차이는 없어서 가격 보고 정할래요."
+     "review": "약산성이라 그런지 자극 없고 촉촉하게 마무리돼요. 근데 세안 후 바로 토너 안 바르면 살짝 건조해요.",
+     "answer": "아침용으로는 바꿀 것 같아요. 저녁엔 지금 쓰는 거랑 같이 쓰려구요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "200ml에 16,000원이면 가격 괜찮네요. 펌프식이라 쓰기 편하고 피부 뒤집어진 거 없어요.",
+     "answer": "네, 다 쓰면 이걸로 재구매할 생각이에요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "순하긴 한데 세정력이 좀 약해요. 선크림 바른 날은 개운하지가 않네요.",
+     "answer": "완전히 바꾸진 않을 것 같아요. 이중세안 해야 해서 번거로워요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "젤 제형이라 미끄덩하게 잘 펴지고 헹굼도 깔끔해요. 건조한 볼도 덜 당겨서 만족해요.",
+     "answer": "바꿀 의향 있어요. 겨울에 특히 괜찮을 듯해요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "약산성이라 해서 샀는데 저한테는 세안 후 당김이 꽤 있네요. 젤 타입이라 잘 안 씻기는 느낌도 있고 뉴브랜드인데 가격도 좀 있어요.",
-     "answer": "아니요, 지금 쓰는 크림 타입 클렌저가 훨씬 촉촉해서 다시 그걸로 쓸 거예요."
+     "review": "저자극이라길래 샀는데 촉촉한 느낌은 별로 없어요. 세안하고 나면 그냥 평범하게 건조해요.",
+     "answer": "아니요, 지금 쓰는 크림 클렌저가 더 보습돼요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "예민하고 건조한 편인데 따가움 하나도 없어요. 각질 일어나던 거도 좀 덜해진 느낌이에요.",
+     "answer": "네 이미 바꿨어요. 뉴브랜드라 걱정했는데 괜찮네요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 보습은 무난한 정도인데 가격 생각하면 괜찮아요.",
+     "answer": "할인하면 바꿔볼 의향 있어요. 아직은 고민 중이에요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "지성이라 세안 후 당김 없이 개운한 게 제일 중요한데 이거 딱 좋아요. 젤이라 거품 금방 나고 헹굼도 깔끔하네요. 트러블도 안 올라와서 재구매 예정이에요.",
-     "answer": "네 바꿀 거예요. 지금 쓰는 폼클렌저보다 덜 당기고 자극도 없어서요."
+     "review": "지성이라 젤 클렌저 좋아하는데 이거 거품 적당하고 자극 없어요. 세안 후에 당김 없고 번들거림도 덜해요.",
+     "answer": "네 바꿀래요. 지금 쓰던 거보다 덜 당겨서 계속 쓸 듯요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "약산성이라 순하긴 한데 유분이 많은 날은 좀 덜 씻긴 느낌이에요. 향은 거의 없어서 좋고요. 16,000원이면 용량 대비 나쁘지 않네요.",
-     "answer": "아침용으로는 바꿀 의향 있어요. 저녁엔 피지 잡는 기존 클렌저랑 같이 쓸 것 같아요."
+     "review": "약산성이라 순하긴 해요. 근데 유분 많은 날은 좀 덜 씻기는 느낌? 이중세안 하면 괜찮아요.",
+     "answer": "아침 세안용으로는 바꿀 의향 있어요. 저녁엔 기존 거랑 같이 쓸 것 같네요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "트러블 올라오던 거 좀 가라앉았어요. 향도 거의 없어서 좋고요. 200ml에 16,000원이면 괜찮은 편.",
+     "answer": "이미 바꿨어요. 자극 없는 게 제일 커요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "저자극은 맞는데 지성한테는 세정력이 약해요. 씻고 나서도 미끈한 느낌이 남아서 한 번 더 씻게 되네요. 뉴브랜드인데 가격도 살짝 있는 편이에요.",
-     "answer": "아니요, 지금 쓰는 게 더 뽀득해서 그냥 쓸래요. 할인하면 서브로는 살 수도 있고요."
+     "review": "순한 건 알겠는데 세정력이 약해요. 지성은 뽀득한 맛이 있어야 하는데 좀 미끌거리는 느낌 남아요.",
+     "answer": "글쎄요. 저는 원래 쓰던 폼클렌저가 더 개운해서 안 바꿀 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "세안 후 피부 편안하고 속당김 없어요. 근데 뉴브랜드라 그런지 용기 펌프가 좀 불편함.",
+     "answer": "가격 비슷하면 바꿀 의향 있어요. 할인하면 바로 갈아탈 듯."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "예민한 지성인데 따가움 하나도 없었어요. 각질도 덜 일어나고 화장도 잘 먹어요.",
+     "answer": "네 바꿉니다. 저자극 찾고 있었는데 딱이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "저는 쓰고 나서 오히려 턱에 좁쌀 올라왔어요. 안 맞는 성분이 있나 봐요. 향은 무난했어요.",
+     "answer": "아니요. 저한텐 안 맞아서 원래 쓰던 걸로 돌아갔어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "양 많고 조금만 써도 거품 잘 나요. 오후 번들거림은 그대로지만 세안 직후 느낌은 산뜻해요.",
+     "answer": "지금 거 다 쓰면 한 번 더 사볼 생각이에요. 완전 갈아탈지는 좀 더 써보고요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 클렌저 바꾸면 꼭 뒤집어지는데 이건 몇 주 써도 트러블 없어요. 세안 후에 당김도 별로 없고 촉촉해요. 향도 거의 없어서 좋아요.",
-     "answer": "네, 지금 쓰는 것보다 자극이 덜해서 다 쓰면 이걸로 바꿀 거예요."
+     "review": "피부가 예민해서 클렌저 고르기 힘든데 이건 세안 후에 당김이 없어요. 몇 주 써도 트러블 하나 없었어요. 약산성이라 그런지 순해요.",
+     "answer": "네, 지금 쓰는 거 다 쓰면 이걸로 바꿀 거예요. 순한 거에 비해 가격도 괜찮아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "젤 타입이라 거품은 적은데 세정력은 충분해요. 향이 거의 없어서 좋아요. 홍조 있는 피부인데 자극 없었어요.",
+     "answer": "바꿀 의향 있어요. 무향인 게 제일 마음에 들어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "약산성이라 순하긴 한데 세정력은 좀 약해요. 선크림 바른 날은 이중세안 해야 돼요. 200ml에 16,000원이면 가격은 괜찮은 편이에요.",
-     "answer": "아침 세안용으로는 바꿀 의향 있어요. 저녁엔 지금 쓰는 거랑 같이 쓸 것 같아요."
+     "review": "순하긴 한데 선크림 바른 날은 이중세안 해야 돼요. 그래도 세안 후 촉촉해서 좋아요.",
+     "answer": "아침 세안용으로는 바꿀 생각 있어요. 저녁엔 오일이랑 같이 써야 할 듯해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "성분표 보고 샀는데 자극 성분이 별로 없어서 안심됐어요. 200ml에 16,000원이면 무난해요. 쿠폰 쓰면 더 좋을 듯해요.",
+     "answer": "할인하면 바꿀게요. 뉴브랜드라 좀 더 써보고 정할래요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "아토피 있어서 아무거나 못 쓰는데 이건 따가움이 없었어요. 헹굴 때 미끈거림도 금방 없어져요.",
+     "answer": "네, 바로 바꿨어요. 지금 쓰던 것보다 덜 건조해요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "저자극이라고 해서 샀는데 눈가에 들어가니까 좀 따가웠어요. 성분표 보니까 향료가 들어가 있네요. 뉴브랜드라 믿음이 아직 안 가요.",
-     "answer": "글쎄요, 지금 쓰는 클렌저가 몇 년째 문제없어서 굳이 바꾸진 않을 것 같아요."
+     "review": "자극은 없는데 세정력이 좀 약해요. 메이크업한 날은 개운하지가 않아요. 그냥 무난한 정도예요.",
+     "answer": "지금 쓰는 거랑 별 차이 없어서 굳이 바꿀 생각은 없어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "순하다고 해서 샀는데 저는 눈가가 좀 따가웠어요. 예민한 피부라 그런지 볼에 좁쌀도 올라왔어요. 저랑은 안 맞나 봐요.",
+     "answer": "아니요, 원래 쓰던 클렌저로 돌아갈 거예요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "약산성이라 세안 후 당김이 확실히 덜해요. 근데 젤이 묽어서 양이 금방 줄어요. 가격은 그냥 무난해요.",
+     "answer": "고민 중이에요. 용량만 더 크면 바꿀 것 같아요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "민감성 피부라 세안 후 당김이 제일 신경 쓰였는데, 몇 주 써 보니 당김이 거의 없고 붉어짐도 없었어요. 거품은 적은 편이지만 순해서 아침 세안용으로 딱 좋아요.",
-     "answer": "지금 쓰는 약산성 클렌저랑 비슷한 가격이라 다 쓰면 이걸로 바꿔 볼 생각이에요. 다만 뉴브랜드라 성분표를 한 번 더 확인해 보려고요."
+     "review": "세안하고 나서 당기는 느낌이 거의 없어요. 젤이 묽은 편이라 처음엔 양 조절이 좀 어려웠어요.",
+     "answer": "지금 쓰는 약산성 클렌저랑 비슷한 가격대라 바꿔볼 의향이 있어요. 한 통 더 써보고 정할게요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "순하긴 한데 지성 피부인 저한테는 세정력이 좀 약해요. 저녁에 선크림 바른 날은 개운한 느낌이 덜해서 이중세안이 꼭 필요했어요.",
-     "answer": "메인 클렌저로 바꿀 생각은 없고, 아침용으로 하나 더 두는 정도면 몰라도요. 200ml에 16,000원이면 올리브영 세일 때 기존 제품이 더 싸서 고민돼요."
+     "review": "순하긴 한데 거품이 적어서 씻긴 건지 잘 모르겠어요. 지성이라 저녁엔 개운한 느낌이 좀 부족했어요.",
+     "answer": "아침 세안용으로만 쓸 것 같고, 메인 클렌저를 바꾸진 않을 거예요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "민감성이라 클렌저 바꾸면 늘 뒤집어졌는데 이건 몇 주 써도 붉은기가 안 올라왔어요. 무향이라 더 좋아요.",
+     "answer": "네, 바로 바꿀 거예요. 지금 쓰는 것보다 자극이 확실히 덜해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "젤 제형이 적은 양으로도 잘 풀리고 향이 거의 없어서 좋았어요. 200ml라 생각보다 오래 쓰고 있어요.",
-     "answer": "할인이나 1+1 행사를 하면 바꿀 의향이 있어요. 정가 16,000원은 처음 보는 브랜드 치고 살짝 부담돼요."
+     "review": "200ml에 16,000원이면 괜찮은 편이고, 촉촉하게 마무리돼요. 펌프형이 아닌 점은 아쉬워요.",
+     "answer": "세일할 때 사면 바꿀 의향 있어요. 정가로는 조금 고민돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "자외선 차단제가 잘 안 지워져서 결국 이중세안을 해야 했어요. 저자극인 건 맞지만 세정력이 아쉬워요.",
+     "answer": "지금 쓰는 폼클렌저가 더 깔끔해서 바꾸지 않을 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "건성인데 세안 후 바로 보습 안 발라도 괜찮을 정도예요. 들어본 적 없는 브랜드라 반신반의했는데 기대보다 좋았어요.",
+     "answer": "바꿀 의향 있어요. 다만 신생 브랜드라 리뷰가 더 쌓이는 걸 보고 싶긴 해요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "무난하게 순하고 트러블은 없었어요. 그런데 비슷한 약산성 젤 클렌저가 워낙 많아서 특별한 차별점은 잘 모르겠어요.",
+     "answer": "딱히 바꿀 이유가 없어서 지금 쓰는 걸 계속 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "여드름 피부인데 세안 후 따가움이 없고 트러블도 진정됐어요. 미끄덩한 느낌 없이 깔끔하게 헹궈져요.",
+     "answer": "네, 이미 갈아탔어요. 대용량이 나오면 더 좋겠어요."
     }
    ]
   },
@@ -541,100 +1245,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 레티놀 처음 써봐요. 0.1%라 그런지 따가움 거의 없었고 흡수도 빨라서 끈적임 없어요. 몇 주 쓰니까 피부결이 좀 매끈해진 느낌!",
-     "answer": "제일 걱정됐던 건 각질 일어나고 빨갛게 뒤집어지는 거였어요. 근데 이건 순해서 괜찮았어요."
+     "review": "복합성인데 레티놀 처음 써봐요. 0.1%라 그런지 따끔거림 거의 없었어요. 흡수도 빨라서 밤에 바르고 바로 자도 끈적이지 않아요.",
+     "answer": "각질 일어나고 빨갛게 뒤집어질까 봐 제일 걱정됐어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "제형은 묽은 세럼이라 잘 펴발려요. 처음 며칠은 볼 쪽이 살짝 건조하고 간지러웠는데 격일로 쓰니까 적응됐어요. 효과는 아직 크게는 모르겠네요.",
-     "answer": "건조한 볼은 자극받고 T존은 트러블 날까 봐 걱정됐어요. 복합성이라 부위마다 반응이 달라서요."
+     "review": "첫 주엔 볼 쪽이 살짝 건조했는데 크림 덧바르니 괜찮아졌어요. 몇 주 쓰니 피부결이 좀 매끈해진 느낌이에요.",
+     "answer": "건조함이요. 볼은 건성이라 당기는 게 걱정이었어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "제형이 묽은 로션 같아서 잘 펴발려요. T존 번들거림도 없고 자극도 없어서 데일리로 쓰고 있어요.",
+     "answer": "레티놀 냄새랑 자극이요. 생각보다 순해서 다행이었어요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "자극은 없는 편인데 30ml에 42,000원이면 좀 비싸요. 뉴브랜드라 믿음도 덜 가고 보습감은 부족해서 크림 꼭 덧발라야 돼요.",
-     "answer": "자극도 걱정이지만 돈 주고 샀는데 효과 없을까 봐 그게 제일 걱정이에요."
+     "review": "자극은 없는데 효과는 아직 잘 모르겠어요. 42,000원이면 좀 비싼 편이라 재구매는 고민돼요.",
+     "answer": "돈 쓴 만큼 효과가 있을지가 제일 걱정이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "이틀 연속 바르니까 입가랑 턱이 따갑고 각질이 올라왔어요. 입문용이라길래 믿었는데 저한텐 안 맞네요.",
+     "answer": "민감한 부위 따가움이요. 진짜 몇 번 쓰는 게 맞는지 헷갈려요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "주 2~3회로 시작했더니 트러블 없이 적응했어요. 흡수 빠르고 잔여감 없어서 좋아요. 모공 쪽은 좀 더 써봐야 알 듯해요.",
+     "answer": "레티놀 반응으로 트러블 올라오는 거요. 그거 때문에 미뤄왔어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "뉴브랜드라 반신반의했는데 만족이에요. 아침에 피부가 촉촉하고 톤이 좀 맑아졌어요. 보습감 괜찮아요.",
+     "answer": "다음날 피부가 예민해져서 화장 들뜰까 봐 걱정됐어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "순하고 무난해요. 다만 용량이 30ml라 금방 쓸 것 같아요. 가격만 조금 내려가면 좋겠어요.",
+     "answer": "햇빛에 예민해지는 거요. 선크림 꼭 챙겨야 하는 게 번거로워요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "레티놀 처음인데 따가움 거의 없었어요. 건성이라 걱정했는데 바르고 자면 아침에 당기지 않고 촉촉해요. 몇 주 쓰니 피부결이 좀 매끈해진 느낌이에요.",
-     "answer": "건성이라 각질 일어나고 더 건조해질까 봐 제일 걱정됐어요. 이건 보습감이 있어서 괜찮았어요."
+     "review": "건성이라 레티놀 무서웠는데 생각보다 안 땡겨요. 아침에 일어나면 촉촉하고 결이 매끈해진 느낌이에요.",
+     "answer": "건조해지고 각질 일어나는 게 제일 걱정이었어요. 피부가 원래 당기는 편이라서요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "순하고 흡수는 빨라요. 근데 레티놀 쓰는 날엔 크림 꼭 덧발라야 해요. 혼자는 좀 건조하네요. 효과는 아직 잘 모르겠어요.",
-     "answer": "빨갛게 뒤집어지거나 따가울까 봐 걱정됐어요. 저는 이틀에 한 번씩 쓰니까 괜찮았어요."
+     "review": "흡수가 빨라서 바르고 바로 크림 올리기 좋아요. 효과는 아직 잘 모르겠는데 자극은 없어요. 가격은 좀 있네요.",
+     "answer": "따가움이나 빨개지는 거요. 처음이라 얼마나 써야 되는지도 몰랐어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "3주 정도 썼는데 잔주름이 좀 옅어진 것 같아요. 크림이랑 같이 쓰니까 건조함도 괜찮았어요.",
+     "answer": "효과 보려다 피부 뒤집어질까 봐 걱정이었어요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "30ml에 42,000원이면 좀 비싸요. 입가랑 볼에 각질이 살짝 올라왔어요. 주름 효과는 몇 주 써서는 모르겠네요.",
-     "answer": "건성 피부에 건조함이랑 각질이 제일 걱정이에요. 가격 생각하면 효과가 확실해야 할 것 같아요."
+     "review": "단독으로 쓰면 건성피부엔 좀 건조해요. 크림 꼭 덧발라야 하고 눈가 쪽은 살짝 땡겼어요.",
+     "answer": "건조함이요. 보습을 따로 신경 써야 하는 게 번거로워요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "순한 편이라 입문용으로 괜찮아요. 촉촉하진 않은데 따갑지도 않아요. 30ml에 42,000원은 좀 비싼 느낌이에요.",
+     "answer": "뉴브랜드라 성분이 믿을 만한지 그게 걱정됐어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "이틀 연속 바르니까 볼에 각질이 일어났어요. 효과도 아직 모르겠고 가격 생각하면 아쉬워요.",
+     "answer": "각질이랑 붉어짐이요. 실제로 좀 생겨서 걱정이 맞았네요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "제형이 가볍고 흡수 잘 돼요. 피부톤이 좀 맑아진 것 같아서 만족해요. 펌프라 쓰기도 편해요.",
+     "answer": "햇빛에 예민해지는 거요. 선크림 꼼꼼히 바르는 게 신경 쓰여요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "주 2~3회로 시작했는데 적응 잘 했어요. 건성이라 오일 한 방울 섞어 쓰니 딱 좋아요.",
+     "answer": "얼마나 자주 발라야 할지 몰라서 그게 제일 고민이었어요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "흡수가 빨라서 좋아요. 지성이라 세럼 끈적이면 바로 손 안 가는데 이건 금방 스며들고 번들거림 없어요. 2주쯤 지나니까 피지 덜 올라오고 피부결도 좀 매끈해진 느낌이에요.",
-     "answer": "따갑고 각질 일어나는 게 제일 걱정이었어요. 근데 0.1%라 그런지 격일로 쓰니까 자극 거의 없었어요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "처음 1주는 볼이랑 턱 쪽이 좀 따끔하고 붉어졌어요. 지금은 적응돼서 괜찮은데 효과는 아직 잘 모르겠네요. 30ml에 42,000원이면 좀 비싼 편이에요.",
-     "answer": "자극이랑 레티놀 쓰면 생긴다는 트러블이 걱정이에요. 지성이라 안 그래도 트러블 잘 나는데 더 뒤집어질까 봐요."
+     "review": "지성이라 세럼 무거우면 바로 번들거리는데 이건 흡수 빨라요. 아침에 유분도 덜 올라오는 느낌. 0.1%라 자극도 거의 없었어요.",
+     "answer": "각질 일어나고 따가울까 봐 제일 걱정됐어요. 근데 이건 순해서 괜찮았어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "향 거의 없어서 무난해요. 바르고 나서 살짝 쫀쫀한데 아침에 일어나면 유분이 덜 올라와 있어요. 보습감은 약간 부족해서 위에 가벼운 젤크림 하나 더 발라요.",
-     "answer": "건조해지는 거요. 지성이어도 속당김 오면 오히려 유분이 더 올라와서 보습 신경 써야 할 것 같아요."
+     "review": "처음 일주일은 코 옆이 살짝 붉어졌는데 격일로 쓰니까 적응됐어요. 피지가 좀 줄어든 듯. 가격은 좀 있네요.",
+     "answer": "레티놀 붉어짐이요. 지성이라 트러블까지 올라올까 봐 무서웠어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "끈적임 없이 쏙 스며들어요. 모공 쪽 결이 좀 매끈해졌어요. 입문용으로 딱이에요.",
+     "answer": "처음에 뒤집어지는 퍼징이요. 다행히 심하진 않았어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 효과도 잘 모르겠어요. 몇 주로는 티 안 나네요. 30ml에 42,000원은 비싸요.",
+     "answer": "돈 쓰고 효과 없을까 봐요. 농도가 낮으니 더 그렇네요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "흡수 좋고 향 거의 없어서 좋아요. 다음날 화장 잘 먹어요. 근데 위에 크림 바르면 좀 번들거려요.",
+     "answer": "건조해져서 크림을 덧발라야 하면 번들거릴까 봐 그게 걱정이었어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "턱 쪽에 좁쌀 올라왔어요. 지성이라 그런지 안 맞네요. 2주 쓰고 그만뒀어요.",
+     "answer": "트러블이요. 지성 피부는 레티놀 쓰면 트러블 날까 봐 제일 겁나요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레티놀 무서워서 미뤘는데 이건 따가움 하나도 없어요. 산뜻하고 바르고 바로 자도 돼요. 피부톤 좀 맑아진 듯.",
+     "answer": "따갑고 화끈거리는 거요. 민감해질까 봐 계속 미뤘어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "제형 가볍고 흡수 잘 돼요. 각질이 좀 줄었어요. 뉴브랜드라 반신반의했는데 괜찮네요.",
+     "answer": "낮에 햇빛에 예민해지는 거요. 선크림 꼭 챙겨야 해서 귀찮을까 걱정됐어요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "레티놀 처음인데 0.1%라 그런지 따가움 없이 잘 썼어요. 2주 지나니까 피부결이 좀 매끈해진 느낌이에요. 예민한 피부인데 트러블 없어서 만족해요.",
-     "answer": "각질 일어나고 빨갛게 뒤집어질까 봐 제일 걱정됐어요. 그래서 낮은 농도부터 시작하고 싶었어요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "처음 며칠은 괜찮았는데 매일 바르니까 볼 쪽이 살짝 따끔거리고 건조해졌어요. 보습감이 좀 부족해서 크림 꼭 덧발라야 해요. 뉴브랜드인데 42,000원은 좀 비싼 거 같아요.",
-     "answer": "건조함이랑 따가움이요. 민감성이라 레티놀 적응기간 버틸 수 있을지가 걱정이에요."
+     "review": "피부가 예민해서 레티놀은 엄두도 못 냈는데 0.1%라 그런지 따가움 없이 잘 쓰고 있어요. 3주쯤 되니 피부결이 매끈해진 느낌이에요.",
+     "answer": "각질 일어나고 빨갛게 뒤집어질까 봐 제일 걱정됐어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "성분표 보고 샀는데 진정 성분 같이 들어 있어서 그런지 순한 편이에요. 향이 거의 없어서 좋아요. 효과는 아직 크게 모르겠는데 자극 없는 거에 만족해요.",
-     "answer": "성분이 피부에 맞을지, 레티놀 말고 다른 첨가물 때문에 자극 오는 건 아닐지 걱정돼요."
+     "review": "처음 일주일은 살짝 건조하고 간지러웠는데 격일로 쓰니까 괜찮아졌어요. 위에 크림 꼭 발라야 해요.",
+     "answer": "건조함이랑 각질이요. 보습 신경 안 쓰면 바로 땡겨요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "순하다고 해서 샀는데 볼 쪽이 화끈거리고 붉어졌어요. 민감 피부한텐 0.1%도 자극 있는 거 같아요.",
+     "answer": "초보용이라 해도 제 피부엔 자극일까 봐요. 결국 그 걱정이 맞았네요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "향 거의 없고 발림성 가벼워서 좋아요. 트러블 없이 잘 맞아요. 성분도 자극 성분 적어서 안심됐어요.",
+     "answer": "성분표에 향료나 알코올 같은 거 같이 들어있을까 봐 걱정했어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 효과는 아직 잘 모르겠어요. 30ml에 42,000원은 뉴브랜드치고 좀 비싼 편이에요.",
+     "answer": "효과도 없는데 돈만 쓰는 거 아닐까 그게 걱정이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "레티놀 입문용으로 괜찮아요. 바르고 나서 약간 쫀쫀한데 끈적이진 않아요. 아침에 피부가 촉촉해요.",
+     "answer": "낮에 자외선 때문에 더 예민해질까 봐요. 선크림 꼭 챙기고 있어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "쿠폰 써서 저렴하게 샀어요. 예민한데 따가움 없고 모공이 좀 정돈된 느낌이에요. 재구매할게요.",
+     "answer": "레티놀 쓰면 무조건 각질 뒤집힌다고 들어서 그게 무서웠어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "처음엔 약간 따끔했는데 금방 적응됐어요. 잔주름은 아직 모르겠지만 피부톤은 좀 밝아졌어요.",
+     "answer": "다른 산성 제품이랑 같이 써도 되는지 헷갈리는 게 제일 걱정이었어요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "레티놀 입문용으로 처음 써봤는데 0.1%라 그런지 따가움 없이 2주 넘게 잘 쓰고 있어요. 초반에 코 옆이 살짝 각질 올라왔지만 금방 괜찮아졌고 피부결이 매끈해진 느낌이에요. 다만 30ml에 42,000원은 조금 부담돼요.",
-     "answer": "피부가 붉어지거나 껍질이 벗겨지는 레티놀 부작용이 제일 걱정됐어요. 회사 다니니까 얼굴 뒤집어지면 곤란하거든요."
+     "review": "레티놀 입문용으로 썼는데 처음 2주는 격일로 발랐더니 각질이 살짝 일어나는 것 말고는 괜찮았어요. 피부결이 확실히 매끈해진 느낌이에요.",
+     "answer": "따갑고 각질 뒤집어지는 '레티놀 적응기'가 제일 무서웠어요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "자극은 거의 없어서 순한 건 인정하는데, 몇 주 써도 눈에 띄는 변화는 아직 잘 모르겠어요. 뉴브랜드라 믿음도 아직 부족하고, 이 가격이면 이미 검증된 브랜드 제품을 고를 것 같아요.",
-     "answer": "돈 들인 만큼 효과가 있을지, 순하기만 하고 효과는 없는 건 아닐지가 제일 걱정이에요."
+     "review": "자극은 적은데 몇 주 써서는 효과를 잘 모르겠어요. 42,000원이면 올리브영 레티놀 세럼이랑 비교했을 때 좀 비싼 편이에요.",
+     "answer": "돈 들인 만큼 효과가 있을지, 저농도라 너무 순해서 의미 없는 건 아닌지가 걱정이었어요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "민감성 피부라 레티놀은 엄두도 못 냈는데 이건 주 2~3회부터 시작하니까 트러블 없이 적응했어요. 제형도 가볍고 흡수가 빨라서 밤에 바르고 자기 편해요. 사용법 안내가 친절해서 초보한테 딱이에요.",
-     "answer": "민감한 피부라 따가움이랑 트러블이 제일 무서웠고, 자외선 차단이나 다른 제품이랑 같이 써도 되는지도 헷갈렸어요."
+     "review": "민감성인데 홍조 없이 잘 맞았어요. 사용법 안내가 친절해서 처음 쓰는 사람한테 딱이에요.",
+     "answer": "민감한 피부라 붉어지고 뒤집어질까 봐 제일 걱정했어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "매일 바르다가 입 주변이 따갑고 건조해져서 중단했어요. 입문용이라길래 믿었는데 저한텐 자극이 있었어요.",
+     "answer": "자극이 오면 언제 멈춰야 하는지 판단이 어려운 게 걱정이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "제형이 가볍고 흡수가 빨라서 크림이랑 레이어링하기 좋아요. 모공 주변이 정돈된 느낌이 들어요.",
+     "answer": "다른 제품, 특히 비타민C나 각질제거제랑 같이 써도 되는지가 헷갈렸어요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "무난하게 잘 쓰고 있지만 뉴브랜드라 성분 안정성이나 용기가 믿을 만한지 아직 조금 의문이에요. 펌프형 차광 용기는 좋았어요.",
+     "answer": "레티놀이 변질되기 쉽다던데 개봉 후 효과가 유지될지가 걱정돼요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "30대 초반 첫 안티에이징으로 시작했는데 아침에 피부가 촉촉하고 잔주름이 덜 보여요. 자외선 차단제는 꼭 챙기게 되네요.",
+     "answer": "햇빛에 더 예민해져서 기미나 잡티가 생길까 봐 걱정이었어요."
+    },
+    {
+     "rating": 4,
+     "recommend": false,
+     "review": "제품 자체는 순하고 괜찮은데 30ml가 금방 줄어서 가성비가 아쉬워요. 대용량이나 할인 나오면 재구매할 것 같아요.",
+     "answer": "효과를 보려면 오래 써야 하는데 그 비용이 부담되는 게 걱정이에요."
     }
    ]
   },
@@ -654,100 +1508,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 T존 번들거림 덜하고 볼 붉은기도 진정돼요. 자극 하나도 없고 흡수 빨라서 아침에 닦고 바로 화장해도 안 밀려요. 어성초 향도 거의 안 나서 좋아요!",
-     "answer": "자극 없이 진정되는 거요. 트러블 올라올 때 한 장 올려두면 가라앉는 느낌 있어야 해요."
+     "review": "복합성인데 T존 붉은기 올라올 때 한 장 올려두면 금방 진정돼요. 자극 없고 흡수도 빨라서 아침에 바로 화장해도 안 밀려요.",
+     "answer": "자극 없이 열감이랑 붉은기 바로 가라앉혀주는 진정 효과요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "패드에 에센스가 촉촉하게 머금어져 있어서 끝까지 안 말라요. 볼은 촉촉하고 이마는 번들거림 없어서 딱 복합성용이에요!",
+     "answer": "마지막 장까지 촉촉하게 젖어 있는 거요. 수분감이 제일 중요해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "패드 엠보 면이 부드러워서 닦을 때 따갑지 않아요. 근데 볼 쪽은 좀 건조해서 겨울엔 크림 꼭 덧발라야 해요. 22,000원이면 가격은 괜찮은 편.",
-     "answer": "닦고 나서 당기지 않는 수분감이요. 볼은 건조하고 이마는 기름져서 둘 다 맞춰주는 게 제일 중요해요."
+     "review": "순하고 산뜻해서 여름에 쓰기 좋아요. 근데 볼 쪽은 좀 건조해서 크림 꼭 덧발라야 해요.",
+     "answer": "끈적임 없이 빨리 흡수되는 산뜻함이요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "진정은 무난한데 에센스가 좀 적게 들어서 뒤로 갈수록 패드가 말라요. 70매에 22,000원이면 비싸게 느껴져요. 뉴브랜드라 기대했는데 그냥 평범해요.",
-     "answer": "한 장에 에센스 촉촉하게 충분히 들어있는 거요. 마지막 장까지 똑같이 촉촉해야 해요."
+     "review": "자극은 없는데 효과가 확 느껴지진 않아요. 70매에 22,000원이면 좀 비싼 느낌이에요. 뉴브랜드라 더 고민되네요.",
+     "answer": "가격 대비 눈에 보이는 진정 효과요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "엠보면으로 코 옆 각질 닦아내니까 결이 정리돼요. 따가움 없고 어성초 향도 은은해서 괜찮아요.",
+     "answer": "자극 없이 각질이랑 피부결 정리해주는 거요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감한 날 썼더니 턱 쪽이 살짝 따가웠어요. 패드도 좀 얇아서 금방 찢어지고요. 저랑은 안 맞나봐요.",
+     "answer": "민감할 때도 안 따가운 순한 거요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "트러블 올라올 때 부분 팩으로 쓰니까 진정 잘 돼요. 비건이라 성분도 믿음 가고 데일리로 계속 쓸 거예요.",
+     "answer": "트러블 진정이랑 부분 팩으로도 쓸 수 있는 활용도요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "제형이 물처럼 가벼워서 흡수 빨라요. 다만 뚜껑 자주 열면 위쪽 패드가 좀 마르는 게 아쉬워요.",
+     "answer": "가볍게 흡수되면서 속당김 없이 수분 채워주는 거요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성이라 패드 쓰면 당기던데 이건 에센스가 넉넉해서 촉촉해요. 붉은기도 좀 가라앉는 느낌이고 70매에 22,000원이면 괜찮은 편이에요.",
-     "answer": "한 장만 붙여도 건조함 없이 촉촉하게 진정되는 거요. 에센스가 듬뿍 있어야 돼요."
+     "review": "건성인데 닦고 나서 당김이 없어요. 어성초라 그런지 붉은기도 좀 가라앉는 느낌이에요. 아침에 한 장이면 끝이라 편해요.",
+     "answer": "닦은 뒤에도 안 당기고 촉촉함이 남는 거요. 건성은 그게 제일 중요해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "진정은 확실히 돼요. 근데 건성피부엔 이거만으로 부족해서 크림 꼭 덧발라야 해요. 흡수는 빨라서 끈적임은 없어요.",
-     "answer": "자극 없이 피부 진정시켜주는 거요. 흡수 빨라서 다음 단계 바로 들어갈 수 있으면 좋겠어요."
+     "review": "패드에 에센스가 넉넉하게 묻어 있어서 좋아요. 흡수도 빨라서 끈적임은 없어요. 근데 보습은 조금 아쉬워서 크림은 꼭 발라야 해요.",
+     "answer": "촉촉함이랑 흡수력이요. 겉돌지 않고 쏙 스며들었으면 좋겠어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "진정은 되는 것 같은데 건성피부엔 좀 건조해요. 닦고 나면 금방 말라버려요. 지성분들한테 더 맞을 듯합니다.",
+     "answer": "수분이요. 진정만으로는 건성한테 부족하더라고요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "뒤집어졌을 때 올려두니까 확실히 빨리 진정됐어요. 촉촉하고 자극도 없어요. 비건이라 더 믿음 가요.",
+     "answer": "예민할 때 바로 진정시켜주는 효과요. 마스크처럼 올려두기 좋아야 해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "70매에 22,000원이면 무난한 가격이에요. 촉촉하고 순해서 매일 쓰기 좋아요. 집게 없는 건 좀 불편해요.",
+     "answer": "가격 대비 매일 부담 없이 쓸 수 있는 순한 보습감이요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "어성초라 그런지 산뜻하긴 한데 건성한텐 오히려 건조해요. 아래쪽 패드는 말라 있었고 진정 효과도 잘 모르겠네요.",
-     "answer": "보습이요. 닦고 나서 땅기면 아무리 진정돼도 손이 안 가요."
+     "review": "뒤로 갈수록 패드가 말라서 아래쪽은 거의 건조해요. 각질 정리 효과도 잘 모르겠어요. 재구매는 안 할 것 같아요.",
+     "answer": "마지막 장까지 촉촉하게 젖어있는 거요. 결 정리도 되면 좋겠고요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "건성인데 세안 후 바로 닦으면 피부결이 좀 매끈해져요. 향도 거의 없어서 좋네요. 보습은 보통이에요.",
+     "answer": "결 정리랑 보습이 같이 되는 거요. 한 장으로 기초 첫 단계 끝냈으면 해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "건조해서 화장 들뜨던 게 덜해졌어요. 패드가 도톰하고 부드러워서 따갑지 않아요. 친구한테도 추천했어요.",
+     "answer": "화장 전에 피부 촉촉하게 정돈해주는 거요. 들뜸 없게요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "지성이라 토너패드 끈적이면 바로 버리는데 이건 흡수 빨라요. 닦고 나면 산뜻하고 트러블 올라온 데 붉은기 좀 가라앉는 느낌. 어성초 향도 거의 안 나서 좋네요.",
-     "answer": "한 장으로 피지 닦아내고 진정까지 되는 거요. 끈적임 없이 바로 흡수돼야 다음 단계 바르기 편해요."
+     "review": "지성인데 끈적임 없이 쏙 흡수돼요. 아침에 한 장 닦고 나면 번들거림이 덜해요. 트러블 올라온 데 붙여두면 진정도 좀 되는 듯.",
+     "answer": "끈적임 없이 빨리 흡수되고 유분 정리돼서 개운한 거요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극 없이 순해서 매일 쓰기 괜찮아요. 근데 70매에 22,000원이면 살짝 비싼 편이고 패드가 좀 얇아서 에센스가 금방 마르는 느낌. 수분감은 무난합니다.",
-     "answer": "자극 없이 촉촉하게 닦이는 거요. 에센스가 넉넉해서 마지막 장까지 안 마르면 좋겠어요."
+     "review": "어성초 향 살짝 나는데 거슬릴 정도는 아니에요. 자극 없고 붉은기 가라앉는 느낌 있어요. 근데 에센스가 좀 적은 편.",
+     "answer": "자극 없이 붉은기랑 열감 진정시켜주는 거요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "패드가 도톰해서 한 장으로 얼굴 전체 다 닦여요. 닦고 나서 화장 잘 먹어요. 들뜸 없어서 좋네요.",
+     "answer": "메이크업 전에 피지 정리해서 화장 안 뜨게 해주는 거요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "무난해요. 근데 진정은 잘 모르겠고 그냥 닦토 느낌. 22000원이면 좀 비싼 듯해요.",
+     "answer": "가격 대비 확실한 효과요. 그냥 닦는 거면 화장솜이랑 다를 게 없어서요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "수분감은 괜찮은데 지성한텐 오후쯤 또 번들거려요. 그래도 따갑지 않고 순해서 계속 쓸 듯.",
+     "answer": "속당김 없이 수분 채워주면서 겉은 산뜻한 거요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "진정은 되는 것 같은데 지성 피부엔 좀 번들거려요. 닦고 나서 한참 지나도 겉돌고 오후엔 유분 올라와서 별로였어요. 건성인 동생 줬네요.",
-     "answer": "유분 잡아주고 피부결 정리해주는 거요. 번들거림 남으면 아무리 순해도 손이 안 가요."
+     "review": "저는 몇 번 쓰니까 볼 쪽이 따가웠어요. 엠보면이 좀 거칠어요. 비건이라 기대했는데 아쉽네요.",
+     "answer": "민감한 날에도 따갑지 않은 순한 거요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "여름 아니어도 이거 하나면 스킨 생략 가능해요. 흡수 빠르고 모공 쪽 정돈되는 느낌. 재구매 예정이에요.",
+     "answer": "바쁜 아침에 한 장으로 스킨 단계 끝내는 거요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "뾰루지 날 때 팩처럼 올려두면 괜찮아요. 70매라 꽤 오래 써요. 뚜껑 좀 더 꽉 닫혔으면.",
+     "answer": "트러블 부위 빠르게 진정시켜주는 거요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 패드 잘 못 쓰는데 이건 따가움 없이 순해요. 세안 후 한 장 올려두면 붉은기가 좀 가라앉는 느낌이에요. 어성초 향도 거의 안 나서 좋아요.",
-     "answer": "자극 없이 열감이랑 붉은기 진정시켜 주는 거요. 예민한 날에도 부담 없이 쓸 수 있어야 해요."
-    },
-    {
-     "rating": 4,
-     "recommend": true,
-     "review": "에센스가 촉촉하게 머금어져 있어서 마지막 장까지 안 말랐어요. 근데 보습은 금방 날아가서 크림 꼭 덧발라야 해요. 성분은 순한 편이라 트러블은 없었어요.",
-     "answer": "한 장으로 수분감이 충분히 채워지는 거요. 패드에 에센스가 넉넉해야 해요."
-    },
-    {
-     "rating": 2,
-     "recommend": false,
-     "review": "엠보면이 좀 거칠어서 닦을 때 볼이 따끔했어요. 진정 패드라는데 효과는 잘 모르겠고요. 70매에 22,000원이면 싼 편도 아니라 재구매는 안 할 것 같아요.",
-     "answer": "원단이 부드러워서 닦아도 자극 없는 거요. 가격만큼 진정 효과도 확실했으면 좋겠어요."
-    }
-   ],
-   "control": [
-    {
-     "rating": 4,
-     "recommend": true,
-     "review": "트러블 올라올 때 한 장 올려두면 붉은기가 금방 가라앉아서 좋았어요. 패드가 얇은 편이라 팩처럼 쓰기 편한데, 에센스가 조금 더 넉넉했으면 좋겠어요.",
-     "answer": "자극 없이 빠르게 진정되는 게 제일 중요해요. 뒤집어진 피부에 올려도 따갑지 않아야 해요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "순하긴 한데 70매에 22,000원이면 비슷한 어성초 패드들보다 좀 비싸게 느껴져요. 뉴브랜드라 믿음도 아직 덜 가고, 효과도 무난한 정도였어요.",
-     "answer": "가격만큼 에센스가 듬뿍 묻어 있어서 한 장으로 얼굴 전체를 닦을 수 있었으면 좋겠어요."
+     "review": "피부가 예민해서 패드 잘 못 쓰는데 이건 따가움 없이 괜찮았어요. 세안 후 붉은기 올라올 때 한 장 올려두면 진정돼요.",
+     "answer": "자극 없이 붉은기 가라앉혀주는 거요. 예민할 때 써도 안 따가워야 해요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "비건이라 골랐는데 엠보 면으로 각질 정리도 순하게 되고 향도 거의 없어서 매일 아침 써요. 몇 주 쓰니까 턱 쪽 좁쌀이 많이 줄었어요.",
-     "answer": "민감한 피부라서 순한 성분이랑 부드러운 패드 촉감을 제일 많이 봐요. 닦아낼 때 피부가 쓸리는 느낌이 없어야 해요."
+     "review": "에센스 넉넉하게 적셔져 있어서 마지막 장까지 촉촉해요. 어성초 향도 거의 안 나서 좋아요.",
+     "answer": "끝까지 마르지 않는 수분감이요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "순하고 트러블 없어요. 근데 진정 효과가 확 느껴질 정도는 아니에요.",
+     "answer": "트러블 안 나는 순한 성분이요. 효과는 그다음이에요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "엠보면이 생각보다 거칠어서 닦을 때 살짝 쓸려요. 민감한 피부는 올려두는 용도로만 쓰세요.",
+     "answer": "패드 원단이 부드러워야 해요. 닦을 때 쓸리면 오히려 자극이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "비건이라 성분 보고 샀는데 전성분 깔끔해요. 70매에 22,000원이면 할인할 때 사면 괜찮은 듯요.",
+     "answer": "성분이 단순하고 향료 없는 거요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감성인데 쓰고 이틀 뒤에 볼에 좁쌀 올라왔어요. 저랑은 안 맞나봐요. 순하다더니 아쉽네요.",
+     "answer": "자극 없는 거요. 진정패드인데 뒤집어지면 의미 없죠."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "아침에 이거 한 장으로 닦아내고 바로 크림 발라요. 끈적임 없이 산뜻하고 화장도 잘 먹어요.",
+     "answer": "간편하게 결 정리랑 수분 채워주는 거요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "뉴브랜드라 걱정했는데 자극은 없었어요. 다만 가격이 조금 있어서 쿠폰 있을 때 재구매할게요.",
+     "answer": "한 장으로 진정이랑 보습 같이 되는 거요."
+    }
+   ],
+   "control": [
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "트러블 올라올 때 한 장 올려두면 붉은기가 금방 가라앉아요. 패드가 도톰하고 에센스도 넉넉해서 마지막 장까지 촉촉했어요.",
+     "answer": "뾰루지나 붉은기를 빠르게 진정시켜 주는 것이 가장 중요해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "어성초 특유의 냄새가 거의 없고 순해서 민감한 피부에도 따가움이 없었어요. 다만 각질 정리 효과는 약한 편이에요.",
+     "answer": "자극 없이 순하게 피부를 정돈해 주는 거예요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "진정은 괜찮은데 70매에 22,000원이면 올리브영 세일 때 사는 유명 브랜드 패드랑 가격 차이가 별로 없어요. 뉴브랜드라 굳이 갈아탈 이유는 못 느꼈어요.",
+     "answer": "가격 대비 매수와 에센스 양이 넉넉한지가 제일 중요해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "아침에 세안 대신 닦아내기 용으로 쓰기 좋아요. 엠보면이랑 부드러운 면이 나뉘어 있어서 편했어요.",
+     "answer": "바쁜 아침에 한 장으로 닦토와 보습을 끝낼 수 있는 편리함이요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "초반엔 촉촉했는데 뒤로 갈수록 위쪽 패드가 말라 있었어요. 핀셋도 따로 없어서 위생적으로 아쉬웠어요.",
+     "answer": "끝까지 마르지 않고 일정한 촉촉함이 유지되는 거요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "비건 인증이라 믿고 샀는데 성분도 깔끔하고 지성 피부인데 유분기 정리와 진정이 동시에 돼서 만족해요. 재구매 의사 있어요.",
+     "answer": "성분이 깨끗하면서 피지와 열감을 같이 잡아주는 것이요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "팩처럼 5분 올려두면 쿨링감이 있어서 여름에 특히 좋았어요. 패드 크기가 조금 더 컸으면 좋겠어요.",
+     "answer": "부분 팩으로 써도 될 만큼 에센스가 충분히 머금어져 있는 거예요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "무난하게 순하고 괜찮지만 확 달라지는 느낌은 없었어요. 진정용 데일리 패드로는 쓸 만해요.",
+     "answer": "매일 써도 부담 없는 순함과 눈에 보이는 진정 효과요."
     }
    ]
   },
@@ -767,100 +1771,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 볼이랑 입가가 겨울마다 당겨서 샀어요. 시어버터라 꾸덕할 줄 알았는데 생각보다 흡수 잘 되고 자극도 없어요. 아침까지 촉촉해서 만족이에요!",
-     "answer": "여름엔 저녁에 건조한 볼 위주로만 조금 바르면 될 것 같아요. 전체 바르기는 좀 무거울 듯해요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "보습력은 확실히 좋아요. 근데 T존에 바르면 번들거리고 흡수가 느려서 다음날 좁쌀이 좀 올라왔어요. 38,000원이면 뉴브랜드치고 가격도 좀 있네요.",
-     "answer": "저는 여름엔 못 쓸 것 같아요. 겨울에도 T존은 피해서 발라요."
+     "review": "복합성인데 볼이 늘 땡겼거든요. 이거 바르고 아침까지 촉촉해요. 자극도 없고 붉은기도 좀 가라앉은 느낌!",
+     "answer": "여름엔 T존 빼고 볼에만 얇게 바르면 될 것 같아요. 밤에만 쓸 생각이에요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "제형은 쫀쫀한데 펴 바르면 생각보다 산뜻하게 스며들어요. 레티놀 쓰고 예민해졌을 때 발랐더니 진정되고 따가움이 없었어요. 장벽 크림으로 괜찮아요.",
-     "answer": "에어컨 많이 쐬는 날이나 피부 뒤집어졌을 때 밤에 얇게 바르면 여름에도 쓸 만할 것 같아요."
+     "review": "보습력은 확실해요. 근데 제형이 꾸덕해서 흡수까지 좀 걸려요. 겨울용으론 딱입니다.",
+     "answer": "여름 낮에는 좀 무거울 것 같아요. 에어컨 많이 쐬는 날 밤에만 쓸 듯요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "T존에 바르니까 번들거리고 좁쌀이 좀 올라왔어요. 볼은 괜찮은데 얼굴 전체엔 무리네요.",
+     "answer": "여름엔 못 쓸 것 같아요. 저 같은 지복합성한텐 너무 리치해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레티놀 쓰고 뒤집어졌을 때 이걸로 진정했어요. 따가움 하나도 없었어요. 장벽크림 찾는 분들 추천해요.",
+     "answer": "피부 예민해질 때는 여름에도 쓸 거예요. 양만 조절하면 돼요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "생각보다 끈적임이 덜하고 잘 스며들어요. 근데 38,000원은 뉴브랜드치고 좀 비싸요.",
+     "answer": "얇게 펴 바르면 여름에도 괜찮을 것 같아요. 수분크림이랑 섞어 써볼게요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "시어버터 향이 좀 나고 너무 기름져요. 화장이 밀려서 아침엔 못 쓰겠어요.",
+     "answer": "여름엔 절대 안 쓸 것 같아요. 겨울에도 밤에만 써요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "속건조 있는 복합성인데 겉은 안 번들거리고 속은 채워지는 느낌이에요. 각질도 덜 일어나요. 재구매 의사 있어요!",
+     "answer": "저녁에 슬리핑팩처럼 쓰면 여름에도 충분히 쓸 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "보습은 만족이에요. 흡수가 살짝 느려서 마사지하듯 발라야 해요. 용량은 넉넉해요.",
+     "answer": "한여름엔 조금 답답할 것 같아요. 초여름까지는 쓸 수 있을 듯해요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성이라 겨울마다 볼이 당기는데 이거 바르고 아침까지 촉촉해요. 시어버터라 꾸덕할 줄 알았는데 생각보다 흡수 잘 되네요. 각질 일어나던 것도 많이 줄었어요.",
-     "answer": "여름엔 밤에만 얇게 바르면 쓸 수 있을 것 같아요. 에어컨 바람 쐬면 저는 여름에도 건조하거든요."
+     "review": "건성인데 아침까지 촉촉함이 남아있어요. 각질 일어나던 볼이 확실히 진정됐네요. 겨울 내내 이거만 쓸 듯요.",
+     "answer": "여름엔 좀 무거울 것 같아요. 밤에만 소량 쓰면 괜찮을 듯해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "시어버터라 꾸덕할 줄 알았는데 생각보다 흡수 잘 돼요. 당김이 없어져서 만족합니다.",
+     "answer": "저는 에어컨 바람 때문에 여름에도 쓸 것 같아요. 건성이라 이 정도는 괜찮아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "보습력은 확실히 좋아요. 근데 흡수가 좀 느려서 바로 화장하면 밀려요. 80ml에 38,000원이면 용량은 괜찮은데 뉴브랜드라 살짝 비싸게 느껴지긴 해요.",
-     "answer": "낮에는 무거워서 여름엔 못 쓸 것 같고요. 나이트크림으로만 쓸 듯해요."
+     "review": "보습력은 진짜 좋아요. 근데 바르고 나서 좀 번들거려서 화장 전엔 양 조절해야 해요.",
+     "answer": "여름엔 낮에는 못 쓰고 나이트 크림으로만 쓸 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "장벽 크림이라 그런지 따가움이 줄었어요. 가격이 38,000원이면 좀 고민되지만 양은 넉넉해요.",
+     "answer": "한여름엔 부담스러울 것 같고 환절기까지만 쓸 것 같아요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "촉촉하긴 한데 겉만 번들거리고 속건조는 그대로예요. 장벽 크림이라는데 따가운 거 진정되는 건 잘 모르겠어요. 이 가격이면 다른 거 살 것 같아요.",
-     "answer": "여름엔 너무 답답해서 안 쓸 것 같아요. 땀이랑 섞이면 끈적할 듯요."
+     "review": "촉촉하긴 한데 흡수가 느려요. 뉴브랜드인데 가격이 좀 세네요.",
+     "answer": "여름엔 답답해서 안 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "속건조 심한데 이거 바르고 속당김이 덜해요. 냄새도 거의 없어서 좋아요.",
+     "answer": "얇게 바르면 여름에도 쓸 만할 것 같아요. 건성이라 오히려 필요해요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "겉만 기름지고 속은 여전히 건조해요. 저한텐 기대만큼 효과가 없네요.",
+     "answer": "여름엔 더 끈적일 것 같아서 비추예요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "건조한 겨울에 딱이에요. 다만 튜브가 아니라 통이라 손으로 떠야 하는 건 좀 불편해요.",
+     "answer": "여름엔 수분크림이랑 번갈아 쓸 것 같아요. 밤에만이면 가능할 듯해요."
     }
    ],
    "oily": [
     {
      "rating": 2,
      "recommend": false,
-     "review": "지성인데 시어버터라 각오는 했어요. 근데 흡수가 너무 안 돼서 한참 지나도 겉돌고 번들거려요. 38,000원 주고 사기엔 좀 아깝네요.",
-     "answer": "여름엔 절대 못 써요. 겨울에 밤에만 조금 얇게 바르는 정도예요."
+     "review": "지성인데 시어버터라 그런지 너무 무거워요. 흡수가 잘 안 되고 몇 시간 지나면 얼굴이 번들거려요. 가격도 38,000원이면 좀 비싸네요.",
+     "answer": "여름엔 절대 못 쓸 것 같아요. 겨울에도 밤에만 겨우 써요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "요즘 히터 때문에 볼이 당겨서 샀는데 보습력은 확실히 좋아요. 자극 없이 순하고 향도 거의 없어서 괜찮네요. 다만 T존엔 유분 올라와서 피해서 발라요.",
-     "answer": "여름엔 좀 무거울 것 같아요. 건조한 부위에 소량만 쓰면 될 거 같긴 해요."
+     "review": "겨울이라 볼이 당겨서 샀는데 보습력은 확실해요. 저녁에 얇게 바르고 자면 아침에 피부가 촉촉해요. 대신 양 조절 안 하면 번들거려요.",
+     "answer": "여름엔 좀 힘들 것 같아요. 에어컨 많이 트는 사무실에서 부분적으로만 쓸 듯해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "수부지라 속건조가 심했는데 이거 쓰고 많이 나아졌어요. 생각보다 흡수 빠르고 자극도 없어요. 향도 거의 없어서 좋네요.",
+     "answer": "여름엔 아침엔 빼고 밤에만 쓰면 괜찮을 것 같아요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "바르고 나서 좁쌀이 올라왔어요. 지성한테는 너무 리치해서 모공 막히는 느낌이에요. 결국 엄마 드렸어요.",
+     "answer": "여름엔 생각도 안 하고 싶어요. 지성은 안 맞아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "장벽 크림이라 레티놀 쓸 때 같이 쓰니까 따가움이 덜해요. 흡수는 좀 느린 편이에요. 순한 건 좋아요.",
+     "answer": "여름엔 피부 뒤집어졌을 때만 진정용으로 쓸 것 같아요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "장벽 크림이라 그런지 뒤집어졌던 피부가 좀 진정되긴 했어요. 근데 쫀쫀하고 끈적임이 남아서 메이크업 전엔 못 쓰겠어요. 효과는 있는데 지성한테 맞는 제형은 아닌 듯요.",
-     "answer": "여름엔 패스할래요. 에어컨 바람 쐬는 사무실에서 밤에만 쓰면 모를까요."
+     "review": "보습은 좋은데 메이크업 전에 바르면 밀리고 화장이 떠요. 커버력 있는 파데랑 안 맞아요. 밤 전용이에요.",
+     "answer": "여름엔 무리예요. 수분젤로 바꿀 거예요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "뉴브랜드라 걱정했는데 생각보다 괜찮아요. 쫀쫀한데 끈적임 오래 안 가고 각질 들뜸 사라졌어요. 손등에 바르는 용도로도 좋아요.",
+     "answer": "여름엔 얼굴 말고 손이나 팔꿈치에 쓰면 될 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "건조한 겨울에 쓰기 좋아요. 향은 은은한 견과류 향인데 호불호 있을 듯해요. 용량 대비 가격은 그냥 무난해요.",
+     "answer": "여름엔 조금만 덜어서 바르면 가능할 것 같은데 매일은 부담돼요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 새 브랜드는 늘 겁나는데 이건 따가움 없이 잘 맞았어요. 보습력이 진짜 좋아서 자고 일어나도 촉촉해요. 볼에 붉은기도 좀 가라앉은 느낌이에요.",
-     "answer": "여름엔 아침엔 좀 무거울 것 같고 저녁에 얇게 바르면 쓸 수 있을 것 같아요."
+     "review": "피부가 예민해서 크림 고르기 힘든데 이건 따가움 없이 잘 맞아요. 자고 일어나도 촉촉함이 남아있어요. 건조해서 붉어지던 볼이 좀 진정됐어요.",
+     "answer": "한여름엔 낮에는 좀 무거울 것 같고 밤에만 얇게 바를 거 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "시어버터라 걱정했는데 트러블 없이 잘 쓰고 있어요. 장벽크림답게 각질이 덜 일어나요. 향도 거의 없어서 좋아요.",
+     "answer": "에어컨 바람 많이 쐬는 사무실에서는 여름에도 쓸 것 같아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "시어버터라 꾸덕한 편인데 생각보단 잘 흡수돼요. 트러블은 없었고 자극도 없어요. 근데 38,000원은 뉴브랜드치고 좀 비싼 듯해요.",
-     "answer": "에어컨 많이 트는 사무실에선 여름에도 괜찮을 것 같아요. 밖에선 좀 답답할 수도 있겠어요."
+     "review": "보습력은 확실히 좋아요. 근데 제형이 꾸덕해서 흡수가 좀 느려요. 자극은 없었어요.",
+     "answer": "여름엔 양을 반으로 줄여서 밤에만 쓸 듯해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 뉴브랜드치고 38,000원은 좀 비싸요. 보습은 괜찮은데 다른 장벽크림이랑 큰 차이는 모르겠어요.",
+     "answer": "여름엔 너무 답답해서 안 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "환절기마다 뒤집어지는 피부인데 이거 쓰고 잠잠해요. 성분도 순하게 들어가서 안심돼요. 재구매 의사 있어요.",
+     "answer": "건성이라 여름에도 저녁엔 계속 쓸 수 있을 것 같아요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "보습은 확실한데 너무 무겁고 좁쌀이 올라왔어요. 향도 은근 있어서 민감한 피부엔 좀 아쉬워요. 성분은 순해 보이던데 저한텐 안 맞네요.",
-     "answer": "여름엔 절대 못 쓸 것 같아요. 겨울에 건조할 때 바디에나 쓰려고요."
+     "review": "너무 리치해서 그런지 턱에 좁쌀이 올라왔어요. 민감한 피부엔 무거운 크림이 안 맞나 봐요. 보습력 자체는 좋긴 해요.",
+     "answer": "여름엔 절대 못 쓸 것 같아요. 겨울에 바디에나 써야겠어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "바르고 나면 얼굴이 당기지 않아요. 살짝 버터 냄새 같은 향이 나는데 금방 날아가요. 따가운 건 없었어요.",
+     "answer": "여름엔 수분크림이랑 섞어서 쓰면 괜찮을 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "쿠폰 써서 저렴하게 샀어요. 예민한 피부인데 붉은기 없이 잘 써요. 유분감은 좀 있어요.",
+     "answer": "여름엔 좀 번들거릴 것 같아서 잘 때만 쓸게요."
     }
    ],
    "control": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성에 겨울마다 볼이 트는데, 몇 주 쓰니 각질이 확 줄고 아침까지 촉촉함이 남아요. 시어버터 향이 은은해서 거부감도 없었어요.",
-     "answer": "여름엔 밤에만 얇게 바르면 될 것 같아요. 낮에 쓰기엔 조금 무거울 듯해요."
+     "review": "건성이라 겨울마다 볼이 당겼는데 이거 바르고 아침까지 촉촉해요. 시어버터 향이 은은해서 거슬리지 않아요.",
+     "answer": "여름엔 낮에는 무거울 것 같고, 에어컨 많이 트는 날 밤에만 소량 쓸 것 같아요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "보습력은 확실한데 복합성인 제 피부엔 T존이 번들거리고 좁쌀이 조금 올라왔어요. 80ml에 38,000원이면 뉴브랜드치고 가격도 살짝 부담돼요.",
-     "answer": "여름엔 못 쓸 것 같아요. 제 피부엔 겨울 볼 부위 전용 정도예요."
+     "review": "보습력은 확실한데 지성 피부라 그런지 T존이 번들거리고 좁쌀이 조금 올라왔어요. 38,000원이면 좀 아쉬워요.",
+     "answer": "제 피부로는 여름엔 절대 못 쓸 것 같아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "레티놀 쓰면서 장벽이 예민해졌는데 바르고 나서 따가움과 붉은기가 많이 진정됐어요. 흡수가 좀 느린 편이라 양 조절은 필요해요.",
-     "answer": "에어컨 바람에 건조해지는 사무실에선 여름에도 소량 쓸 수 있을 것 같아요."
+     "review": "복합성인데 볼 위주로 바르니 각질 들뜸이 줄었어요. 메이크업 전엔 양 조절이 필요해요.",
+     "answer": "여름에는 볼이나 건조한 부위에만 얇게 바르면 쓸 수 있을 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레티놀 쓰면서 예민해진 피부가 확 진정됐어요. 장벽 크림답게 붉은기가 덜해졌어요.",
+     "answer": "시술이나 레티놀 쓰는 시기엔 여름에도 밤에 쓸 생각이에요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "제형이 꽤 꾸덕해서 처음엔 잘 안 펴발렸어요. 보습은 좋은데 뉴브랜드라 가격 대비 믿음은 아직 반반이에요.",
+     "answer": "여름에는 너무 답답해서 손이 안 갈 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "남편이랑 같이 쓰는데 면도 후 따가움이 줄었다고 해요. 80ml라 오래 쓰는 건 장점이에요.",
+     "answer": "에어컨 사무실에서 일해서 여름에도 아침에 조금씩은 쓸 수 있을 듯해요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "흡수가 느려서 바르고 한참 끈적했어요. 트러블까지는 아니지만 제 취향은 아니네요.",
+     "answer": "여름은 물론이고 봄가을에도 부담스러울 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "40대 건성인데 잔주름 부위가 덜 건조해 보여요. 수분크림 위에 덧바르면 딱 좋아요.",
+     "answer": "여름엔 수분젤로 바꾸고 이 크림은 눈가나 입가에만 쓸 것 같아요."
     }
    ]
   },
@@ -880,100 +2034,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 T존 번들거림 없이 쏙 흡수돼서 좋아요. 3주 정도 쓰니까 톤이 좀 맑아진 느낌? 비타민C인데 따가움 거의 없었어요.",
-     "answer": "20ml에 29,000원이면 살짝 비싼 편인데 효과 보니까 납득은 돼요. 세일하면 재구매할 듯요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "처음 바를 때 볼 쪽이 좀 따끔거려요. 제형은 묽어서 흡수는 빠른데 볼은 건조한 느낌 남아서 크림 꼭 덧발라야 해요. 미백 효과는 아직 잘 모르겠어요.",
-     "answer": "뉴브랜드에 20ml인데 29,000원은 좀 부담돼요. 한 달도 못 쓰는 양이라 가성비는 별로예요."
+     "review": "복합성인데 끈적임 없이 쏙 흡수돼요. 3주쯤 쓰니까 톤이 좀 맑아진 느낌! 따가움도 거의 없었어요.",
+     "answer": "20ml에 29,000원이면 비타민C 15%치고 괜찮은 편이라고 생각해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "끈적임 없어서 여름에도 쓰기 좋을 듯요. 15%라 걱정했는데 저녁에만 쓰니까 괜찮았어요. 잡티는 천천히 옅어지는 중!",
-     "answer": "고농도 비타민C 치고는 무난한 가격이라 봐요. 근데 양이 적어서 30ml였으면 더 좋았을 거 같아요."
+     "review": "처음 며칠은 볼 쪽이 살짝 따끔했는데 금방 적응됐어요. 제형이 묽어서 여름에 쓰기 좋을 듯요. 잡티 옅어지는 건 좀 더 써봐야 알 것 같아요.",
+     "answer": "용량이 좀 작아서 한 달 반 정도면 다 쓸 것 같아요. 가격은 그럭저럭이요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "T존은 괜찮은데 U존이 빨개지고 따가워서 결국 중단했어요. 15%는 민감한 사람한텐 좀 세네요.",
+     "answer": "자극 때문에 못 쓰니까 29,000원이 아깝게 느껴져요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "뉴브랜드라 반신반의했는데 만족이에요. 흡수 빠르고 위에 크림 올려도 밀리지 않아요. 피부결이 매끈해졌어요.",
+     "answer": "효과 보면 가격은 적당해요. 다만 20ml라 금방 떨어지는 건 아쉬워요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "보습력은 기대 안 하는 게 좋아요. 볼은 좀 땡겨서 크림 꼭 발라야 해요. 그래도 칙칙함은 확실히 덜해요.",
+     "answer": "비슷한 앰플들이랑 비교하면 중간 가격이라 무난해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "비타민C 특유의 냄새가 좀 나고 살짝 끈적여요. 효과는 아직 잘 모르겠어요.",
+     "answer": "20ml에 29,000원은 좀 비싸요. 2만원 초반이면 다시 살 듯요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "아침에 바르고 선크림 올리면 화장이 덜 무너져요. 지복합성인데 유분 안 올라와서 좋아요. 트러블 자국도 옅어지는 중!",
+     "answer": "이 정도면 가격 납득돼요. 할인하면 쟁일 생각 있어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "자극은 거의 없고 흡수도 빨라요. 근데 산화될까봐 빨리 써야 해서 신경 쓰여요.",
+     "answer": "산화 생각하면 20ml 소용량이 오히려 나은 것 같아요. 가격은 살짝 비싼 편이에요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성이라 비타민C 따가울까 걱정했는데 생각보다 순해요. 몇 주 쓰니까 톤이 좀 맑아진 느낌이에요. 흡수도 빨라서 아침에 쓰기 좋아요.",
-     "answer": "20ml에 29,000원이면 아주 싸진 않은데 효과 보니까 괜찮다고 생각해요. 한 방울씩 써서 오래 가요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "브라이트닝은 조금 되는 것 같은데 건성피부엔 촉촉함이 부족해요. 바르고 나면 살짝 당겨서 크림 꼭 덧발라야 해요.",
-     "answer": "뉴브랜드인데 20ml에 3만원 가까이면 좀 비싸요. 용량을 30ml로 늘려주면 살 것 같아요."
+     "review": "건성인데 비타민C 앰플치고 안 땡겨요. 2주 쓰니까 톤이 좀 맑아진 느낌이에요. 흡수도 빨라서 좋아요.",
+     "answer": "20ml에 29,000원이면 살짝 비싸지만 효과 보니까 괜찮아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "끈적임 없이 쏙 흡수돼서 좋아요. 잡티가 확 옅어진 건 아직 모르겠지만 피부 결은 매끈해졌어요. 처음엔 살짝 따끔했어요.",
-     "answer": "비타민C 15%면 이 가격은 무난한 편이에요. 근데 할인할 때 사는 게 나을 듯요."
+     "review": "잡티가 조금 옅어진 것 같아요. 근데 바르고 나면 좀 건조해서 크림 꼭 덧발라야 해요.",
+     "answer": "용량이 작아서 금방 써요. 가격은 그냥 무난한 편이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "처음에 따끔거렸어요. 건성피부라 그런지 각질 일어나고 촉촉함은 전혀 없네요.",
+     "answer": "뉴브랜드에 20ml인데 29,000원은 비싸다고 생각해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "피부가 환해졌다는 말 들었어요^^ 끈적임 없이 쏙 흡수되고 아침저녁 잘 쓰고 있어요.",
+     "answer": "효과 생각하면 적당해요. 재구매할 거예요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "산뜻하게 흡수돼요. 보습은 약해서 토너 여러번 레이어링하고 바릅니다. 칙칙한 건 좀 나아졌어요.",
+     "answer": "한 달 조금 넘게 쓸 양이라 가격은 보통이에요. 할인하면 사고 싶어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "효과는 아직 잘 모르겠어요. 스포이드라 쓰기는 편한데 건조한 느낌이 남아요.",
+     "answer": "20ml치고 비싼 편이에요. 30ml는 돼야 납득할 듯해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "비타민C인데 자극 없이 촉촉해서 놀랐어요. 피부결도 매끈해지고 광이 살짝 나요.",
+     "answer": "이 정도면 적당해요. 백화점 거보다 훨씬 싸죠."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "빨갛게 올라와서 3일 쓰고 중단했어요. 건성 민감한 분들은 조심하세요.",
+     "answer": "못 쓰고 버려서 돈 아까워요. 소용량 체험판이 있었으면 좋겠어요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "지성이라 앰플 끈적이면 바로 탈락인데 이건 흡수 빨라서 좋아요. 몇 주 쓰니 톤이 좀 맑아진 느낌? 번들거림도 없어요.",
-     "answer": "20ml에 29,000원이면 싼 건 아닌데 효과 보이니 괜찮다 싶어요. 재구매 할 듯요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "비타민C 15%라 그런지 처음엔 따끔거렸어요. 흡수는 괜찮은데 쓴 지 3주 됐는데 브라이트닝은 아직 잘 모르겠네요. 향도 살짝 시큼해요.",
-     "answer": "뉴브랜드에 20ml인데 29,000원은 좀 비싸요. 금방 써서 가성비 별로예요."
+     "review": "흡수가 진짜 빨라요. 지성인데 끈적임 없이 쏙 들어가서 아침에도 부담 없어요. 2주쯤 되니까 톤이 좀 맑아진 느낌?",
+     "answer": "20ml에 29,000원이면 살짝 비싸긴 한데 효과 보여서 납득해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "산뜻하게 스며들고 유분 안 올라와서 아침에 써도 화장 안 밀려요. 잡티 커버되는 정도는 아니지만 칙칙한 건 좀 나아졌어요. 예민한 날엔 살짝 자극 있어요.",
-     "answer": "용량이 작아서 한 달 조금 넘게 쓸 거 같아요. 할인하면 사고 정가는 살짝 고민돼요."
+     "review": "제형 가볍고 번들거림 없어서 좋아요. 처음 며칠은 살짝 따끔했는데 금방 적응됐어요. 비타민 특유의 시큼한 향은 좀 있어요.",
+     "answer": "한 달 조금 넘게 쓰니까 가성비는 보통이에요. 할인하면 재구매할 듯."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "15%라 그런지 저한텐 자극이 좀 셌어요. 바르면 볼이 화끈거리고 붉어져서 결국 격일로만 썼네요.",
+     "answer": "용량 작은데 다 쓰지도 못해서 아까워요. 뉴브랜드에 3만원 가까운 건 비싸요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "지성 피부한테 딱이에요. 유분 안 올라오고 화장 전에 발라도 안 밀려요. 잡티 자국이 조금 흐려졌어요.",
+     "answer": "비타민C 앰플 원래 이 정도 가격대라 적당하다고 봐요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "보습감은 거의 없어서 위에 수분크림 꼭 발라야 해요. 그래도 흡수 빠르고 산뜻한 건 맘에 들어요.",
+     "answer": "20ml는 좀 적어요. 30ml였으면 딱일 것 같아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "쓴 지 3주인데 아직 큰 변화는 모르겠어요. 흡수는 잘 되는데 향이 좀 별로네요.",
+     "answer": "효과가 확실치 않으니 이 가격은 좀 애매해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "여드름 자국 때문에 샀는데 확실히 옅어지는 게 보여요. 끈적임 없어서 여름에도 쓸 만해요. 자극도 저는 없었어요.",
+     "answer": "효과 생각하면 29,000원 괜찮아요. 용량은 좀 아쉽지만요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "가볍고 빨리 스며들어서 지성한텐 편해요. 근데 개봉하고 시간 지나니까 색이 살짝 변하는 느낌이라 빨리 써야 할 듯.",
+     "answer": "산화 생각하면 20ml 소용량이 오히려 나아요. 가격은 무난해요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 비타민C는 늘 따가웠는데 이건 처음 바를 때만 살짝 찌릿하고 금방 괜찮아졌어요. 3주쯤 쓰니까 톤이 좀 맑아진 느낌이에요. 트러블도 없었어요.",
-     "answer": "20ml에 29,000원이면 싼 편은 아닌데 효과 보니까 괜찮다고 생각해요. 쿠폰 나오면 또 살 거예요."
+     "review": "비타민C라 따가울까 걱정했는데 생각보다 순해요. 2주쯤 쓰니까 피부톤이 좀 맑아진 느낌이에요.",
+     "answer": "20ml에 29,000원이면 살짝 비싸긴 한데 효과 보면 괜찮아요. 쿠폰 있으면 또 살 거예요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "15%라 그런지 저한텐 자극이 좀 있네요. 바르고 나면 볼이 붉어지고 간지러웠어요. 미백 효과는 아직 잘 모르겠고 순하진 않아요.",
-     "answer": "뉴브랜드인데 20ml에 3만원 가까이면 비싸요. 금방 써서 양도 너무 적어요."
+     "review": "바르자마자 따끔거리고 볼이 빨개졌어요. 예민한 피부엔 15%가 좀 센 것 같아요. 순하지 않네요.",
+     "answer": "못 쓰고 남겨서 그런지 비싸게 느껴져요. 용량도 너무 적어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "성분 보고 샀는데 향이 거의 없어서 좋았어요. 다만 끝에 살짝 끈적해서 보습은 크림으로 따로 해야 해요. 칙칙한 거는 조금 나아졌어요.",
-     "answer": "용량은 아쉬운데 고함량 비타민C 앰플치고 가격은 무난한 편 같아요. 할인하면 2만원대 초반이면 딱일 듯해요."
+     "review": "처음 며칠은 살짝 화끈했는데 적응되니까 괜찮아요. 잡티가 조금 옅어진 것 같아요. 보습은 약해서 크림 꼭 덧발라요.",
+     "answer": "뉴브랜드치고 가격이 좀 있어요. 25,000원 정도면 딱일 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "피부가 예민해서 아무거나 못 쓰는데 트러블 없이 잘 쓰고 있어요. 끈적임 없이 흡수 잘 돼요.",
+     "answer": "앰플이라 조금씩 써서 한 달 넘게 가요. 이 정도면 적당해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "효과는 아직 잘 모르겠어요. 비타민C 특유의 시큼한 냄새가 좀 나요. 자극은 크게 없어요.",
+     "answer": "20ml는 금방 쓰는데 29,000원은 비싸요. 비슷한 제품 더 저렴한 것도 많아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "성분표 보니까 향료 안 들어가서 골랐어요. 약간 건조한 느낌은 있는데 톤업은 확실히 돼요.",
+     "answer": "성분 생각하면 납득은 되는 가격이에요. 대용량 나오면 좋겠어요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "쓰고 나서 좁쌀이 올라왔어요. 민감 피부라 패치테스트 했는데도 며칠 지나니 뒤집어졌어요.",
+     "answer": "트러블 나서 버렸으니 돈 아까워요. 용량 적은데 가격만 비싸요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "제가 써본 비타민C 중에 제일 덜 따가워요. 칙칙했던 피부가 환해졌다는 소리 들었어요.",
+     "answer": "효과 생각하면 이 가격도 괜찮아요. 다만 할인할 때 쟁여둘래요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "3주쯤 쓰니까 피부톤이 확실히 맑아진 느낌이에요. 처음 며칠은 살짝 따끔했는데 금방 적응했어요. 산화가 걱정돼서 빨리 쓰게 되네요.",
-     "answer": "20ml에 29,000원이면 비싼 편이긴 한데, 비타민C는 개봉하고 빨리 써야 하니까 용량이 작은 건 오히려 괜찮다고 생각해요."
+     "review": "3주 정도 쓰니 피부톤이 조금 맑아진 느낌이 들어요. 처음 바를 때 약간 따끔했지만 금방 괜찮아졌어요.",
+     "answer": "20ml에 29,000원이면 살짝 비싸지만 15% 농도를 생각하면 납득은 돼요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "민감성 피부라서 15%는 좀 자극적이었어요. 붉은기가 올라와서 이틀에 한 번만 썼고, 효과는 아직 잘 모르겠어요.",
-     "answer": "처음 보는 브랜드인데 이 가격은 부담스러워요. 올리브영 세일 때 비슷한 앰플을 더 싸게 살 수 있어서 가성비는 별로라고 느꼈어요."
+     "review": "효과는 무난한데 민감한 피부라 그런지 붉어짐이 생겨서 격일로 썼어요. 산화될까 봐 빨리 써야 하는 것도 부담이에요.",
+     "answer": "용량이 적어서 한 달 쓰면 끝나는데 이 가격은 좀 부담스러워요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "제형이 가볍고 끈적임이 없어서 아침에 써도 화장이 안 밀려요. 잡티가 조금 옅어진 게 보여서 재구매할 생각이에요.",
-     "answer": "한 달 조금 넘게 쓰니까 한 달에 3만 원 정도라고 생각하면 적당한 것 같아요. 다만 용량을 키운 대용량 옵션이 나오면 좋겠어요."
+     "review": "잡티 자국이 확실히 옅어졌어요! 제형도 끈적이지 않고 흡수가 빨라서 아침에도 쓰기 좋아요.",
+     "answer": "효과 생각하면 충분히 적당한 가격이라고 생각해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "뉴브랜드라 기대 반 걱정 반이었는데 체감 효과는 크지 않았어요. 냄새가 조금 시큼한 것도 아쉬워요.",
+     "answer": "비슷한 비타민C 앰플을 더 싸게 살 수 있어서 가격 경쟁력은 약한 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "칙칙했던 안색이 화사해져서 화장이 잘 받아요. 패키지가 차광 용기라 믿음이 가요.",
+     "answer": "세일 때 2만원대 초반이면 딱 좋을 것 같고 정가는 약간 높게 느껴져요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "따끔거림이 계속돼서 2주 쓰고 중단했어요. 지성 피부엔 좀 겉도는 느낌도 있었어요.",
+     "answer": "자극 때문에 다 못 써서 가격 대비 아깝게 느껴졌어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "스포이드로 양 조절이 쉽고 꾸준히 바르니 피부결도 매끈해졌어요. 다만 금방 줄어들어요.",
+     "answer": "용량만 30ml로 늘려주면 이 가격이 아주 적당할 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "고농도 비타민C 치고 순해서 놀랐어요. 한 달 쓰니 주변에서 피부 좋아졌다는 말 들었어요.",
+     "answer": "백화점 브랜드 앰플보다 훨씬 저렴해서 만족스러운 가격이에요."
     }
    ]
   },
@@ -993,100 +2297,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 볼 쪽만 예민해서 향 없는 거 찾다가 샀어요. 뿌려도 따가운 거 없고 끈적임 없이 금방 흡수돼요. 화장 위에 뿌려도 들뜨지 않아서 좋아요!",
-     "answer": "뿌리고 나서 오히려 더 당기는 느낌이 들면 안 쓰게 돼요. 이건 그런 게 없어서 계속 들고 다녀요."
+     "review": "복합성인데 향이 없어서 좋아요. 뿌리고 나면 끈적임 없이 금방 흡수돼요. 자극도 없어서 화장 위에 수시로 뿌려요.",
+     "answer": "분사가 굵게 나오면 화장이 얼룩져서 안 쓰게 될 것 같아요. 이건 입자가 고와서 괜찮았어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극 없는 건 확실해요. 입자도 고운 편이에요. 근데 보습은 잠깐이라 건조한 날엔 크림 꼭 덧발라야 해요.",
-     "answer": "보습이 금방 날아가서 효과가 체감이 안 되면 손이 잘 안 가요. 결국 크림만 바르게 되더라고요."
+     "review": "민감성 전용이라 해서 샀는데 따가움은 없었어요. 수분감은 순간적으로는 좋은데 오래 가진 않아요. 그래도 무난해요.",
+     "answer": "뿌릴 때만 촉촉하고 금방 날아가니까 효과를 잘 못 느껴서 점점 손이 안 가요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "트러블 올라온 볼 쪽에 뿌려도 자극 없어요! 향 없는 거 진짜 맘에 듦. 사무실 건조할 때 딱이에요.",
+     "answer": "들고 다니기 귀찮으면 안 쓰게 돼요. 100ml라 파우치엔 좀 커요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "향 없는 건 좋은데 그냥 물 뿌리는 느낌이에요. T존은 괜찮은데 U존은 건조해요. 18,000원이면 좀 비싼 거 같아요.",
-     "answer": "가격 대비 별 차이를 못 느끼면 안 써요. 그냥 토너 패드가 낫다 싶어서 서랍에 넣게 되네요."
+     "review": "자극은 없는데 보습력은 그냥 물 뿌리는 느낌이에요. 볼은 건조한데 이걸로는 부족해요. 18,000원이면 좀 애매해요.",
+     "answer": "뿌리고 나서 오히려 더 당기는 느낌이 들면 안 쓰게 돼요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "지복합성이라 무거운 미스트는 싫었는데 이건 산뜻해요. 흡수 빠르고 번들거림 없어요. 가격만 좀 더 착했으면.",
+     "answer": "오일 들어간 미스트는 T존이 번들거려서 안 쓰게 되는데 이건 그런 게 없어서 계속 쓰는 중이에요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감성 전용이라는데 저는 눈가 쪽이 살짝 따끔했어요. 향 없는 건 좋은데 효과는 잘 모르겠어요.",
+     "answer": "뿌린 뒤 따가우면 바로 안 쓰게 돼요. 민감한 피부는 한 번 자극 오면 끝이에요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "세안 후 토너 대신 뿌리고 있어요. 순하고 촉촉해서 데일리로 좋아요. 뉴브랜드인데 기대 이상!",
+     "answer": "노즐이 막히거나 분사가 고르지 않으면 짜증나서 안 써요. 아직까진 괜찮아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향 없고 자극 없는 건 확실해요. 수분감은 중간 정도. 여름엔 좋을 듯하고 겨울엔 크림이랑 같이 써야 해요.",
+     "answer": "겨울엔 미스트만으론 부족해서 결국 크림만 바르고 미스트는 잊어버리게 돼요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "향이 아예 없어서 너무 좋아요. 건성이라 수시로 뿌리는데 따갑지도 않고 촉촉함이 꽤 가요. 입자도 고와서 화장 위에 뿌려도 안 뭉쳐요.",
-     "answer": "솔직히 들고 다니는 걸 깜빡하면 잘 안 쓰게 돼요. 100ml라 파우치에 넣기엔 좀 커요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "순하긴 한데 건성 피부엔 보습이 금방 날아가요. 뿌리고 조금 지나면 오히려 당기는 느낌도 있어요. 18,000원이면 좀 애매하네요.",
-     "answer": "뿌린 직후만 촉촉하고 금방 건조해져서 결국 크림을 다시 바르게 되니까요. 그럼 굳이 미스트를 써야 하나 싶어요."
+     "answer": "건성이라 미스트 뿌리고 나면 오히려 더 당기는 경우가 많아서 잘 안 썼어요. 이건 그런 게 덜해서 계속 쓰고 있어요.",
+     "review": "향이 없어서 좋아요. 민감한 피부인데 따갑지도 않고 뿌리면 촉촉해요. 사무실에서 수시로 뿌려요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "민감한 피부인데 트러블 없이 잘 쓰고 있어요. 흡수는 빠른 편인데 보습은 무난한 정도예요. 스킨 대신 쓰기엔 괜찮아요.",
-     "answer": "분사가 가끔 한쪽으로 몰려서 물방울이 맺히면 손이 잘 안 가요. 겨울엔 미스트만으로는 부족해서 그런 것도 있고요."
+     "answer": "메이크업 위에 뿌리면 얼룩질까 봐 걱정돼서 화장한 날은 손이 잘 안 가요.",
+     "review": "입자가 곱게 나와서 맘에 들어요. 수분감은 괜찮은데 오래가지는 않아요. 그래도 순해서 만족해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "answer": "뿌릴 때만 촉촉하고 금방 건조해지니까 굳이 쓸 이유를 모르겠어요. 크림 한 번 더 바르는 게 나아요.",
+     "review": "건성피부한테는 그냥 물 뿌리는 느낌이에요. 자극은 없는데 보습력은 아쉽네요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "answer": "들고 다니기 귀찮으면 안 쓰게 되더라고요. 100ml는 파우치에 넣기엔 좀 커요.",
+     "review": "건조할 때 뿌리면 흡수가 빨라요. 끈적임이 없어서 좋고 피부 붉은기도 좀 가라앉는 느낌이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "answer": "효과가 바로 안 느껴지면 자연스럽게 잊어버려요. 습관 들이기가 어렵네요.",
+     "review": "가격 대비 괜찮아요. 향 없는 거 찾고 있었는데 딱이에요. 토너 대신 써도 무난해요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "answer": "뿌리고 나서 더 당기면 안 쓰게 돼요. 이게 제 경우였어요.",
+     "review": "18,000원이면 좀 비싸요. 건성인데 뿌리고 조금 지나면 더 당기는 느낌이에요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "answer": "분사가 뭉쳐서 물방울로 떨어지면 안 써요. 이건 분사가 고르게 돼서 괜찮아요.",
+     "review": "민감성이라 미스트 쓰면 자주 뒤집어졌는데 이건 괜찮았어요. 촉촉하고 순해요. 재구매할 거예요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "answer": "겨울엔 미스트만으로는 부족해서 오일 들어간 걸 쓰게 되네요.",
+     "review": "순하고 무난해요. 다만 보습감이 좀 가벼워서 건성한테는 살짝 아쉬워요. 그래도 수시로 쓰기엔 좋아요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "향이 없어서 진짜 좋아요. 뿌리면 금방 흡수되고 번들거림이 없어서 지성인 저도 화장 위에 수시로 뿌려요. 따가운 것도 없었어요.",
-     "answer": "솔직히 귀찮아서요. 가방에 안 넣고 다니면 그냥 잊어버리게 되더라고요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "자극은 없는데 수분감이 금방 날아가요. 뿌리고 좀 지나면 오히려 당기는 느낌이에요. 18,000원이면 좀 비싼 것 같네요.",
-     "answer": "뿌릴 때만 촉촉하고 보습 지속이 안 되니까 굳이 손이 안 가요. 차라리 토너 쓰는 게 나아요."
+     "review": "향 없어서 좋아요. 지성인데 뿌리고 나서 번들거림 없이 금방 흡수돼요. 화장 위에 뿌려도 안 무너져요.",
+     "answer": "솔직히 들고 다니는 걸 자꾸 까먹어서요. 제품 문제는 아니에요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "분사가 곱게 돼서 메이크업이 안 무너져요. 흡수 빠르고 끈적임 없어서 괜찮아요. 다만 유분 잡아주는 건 기대 안 하는 게 좋아요.",
-     "answer": "오후에 유분 올라올 때 뿌리면 번들거림이 더 도드라져 보여서 그때는 안 쓰게 돼요."
+     "review": "자극 없고 순해요. 트러블 올라온 데 뿌려도 따갑지 않네요. 근데 보습 지속력은 좀 짧아요.",
+     "answer": "수분감이 금방 날아가서 자주 뿌려야 하니까 귀찮아질 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "분사가 엄청 고와서 얼굴에 물방울 안 맺혀요. 끈적임 없어서 지성한테 딱이에요. 가격도 이 정도면 괜찮아요.",
+     "answer": "겨울엔 잘 쓰는데 여름엔 땀이랑 섞여서 덜 쓰게 될 것 같아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "그냥 물 뿌리는 느낌이에요. 촉촉한 건 잠깐이고 금방 당겨요. 18,000원이면 좀 비싸요.",
+     "answer": "효과가 체감이 안 되면 굳이 손이 안 가요. 차라리 토너 쓰는 게 나아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "무향이라 남편이랑 같이 써요. 흡수 빠르고 유분 안 올라와요. 용량이 좀 적은 듯.",
+     "answer": "100ml라 금방 떨어지는데 재구매 가격이 부담돼서 아껴 쓰게 돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감성 전용이라 해서 샀는데 볼에 좀 따끔거렸어요. 제 피부엔 안 맞나 봐요. 번들거림은 없어요.",
+     "answer": "자극 느껴지면 바로 안 쓰죠. 피부 뒤집어질까 봐 겁나요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "메이크업 위에 뿌리면 가루날림 잡아주고 커버 안 지워져요. 향 없는 게 진짜 장점. 재구매할게요.",
+     "answer": "노즐 막히거나 분사 뭉치면 안 쓰게 되는데 이건 아직 괜찮아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "지성이라 미스트 끈적이는 거 싫었는데 이건 산뜻해요. 흡수 잘 되고 무난해요.",
+     "answer": "뿌리고 나면 오히려 더 건조하다는 느낌 들 때가 있어서 그럴 때 안 쓰게 돼요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "향이 없어서 좋아요. 피부가 예민해서 향 있는 미스트 뿌리면 바로 빨개지는데 이건 몇 주째 트러블 없어요. 입자도 고와서 화장 위에 뿌려도 안 뭉쳐요.",
-     "answer": "뿌리고 나면 오히려 더 건조해지는 느낌이 들 때요. 그래서 크림 위에 덧뿌려서만 쓰고 있어요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "자극은 없어요. 순한 건 인정해요. 근데 수분감이 금방 날아가서 보습력은 잘 모르겠어요. 18,000원이면 좀 비싼 편인 거 같아요.",
-     "answer": "뿌릴 때만 촉촉하고 금방 땡겨서 효과를 못 느끼니까 손이 안 가요. 그냥 토너 듬뿍 바르는 게 나아요."
+     "review": "향이 아예 없어서 좋아요. 피부 예민한데 뿌려도 따가운 거 하나도 없었어요. 화장 위에 뿌려도 괜찮아요.",
+     "answer": "들고 다니기 귀찮으면 안 쓰게 돼요. 100ml라 파우치에 넣기엔 좀 커요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "성분 보고 샀는데 무난하게 순해요. 건조한 사무실에서 수시로 뿌리기 좋아요. 다만 분사가 가끔 물줄기처럼 나와서 아쉬워요.",
-     "answer": "분사가 고르지 않고 뚝뚝 떨어지면 화장 망칠까 봐 안 쓰게 돼요. 처음 보는 브랜드라 성분 다시 확인하기 전엔 재구매도 좀 고민돼요."
+     "review": "자극 없이 순해요. 근데 보습은 금방 날아가는 느낌이라 크림 꼭 덧발라야 해요.",
+     "answer": "뿌리고 나서 오히려 더 건조해지는 느낌 들면 손이 안 가요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "성분표 보고 샀는데 진짜 단순해요. 홍조 올라올 때 뿌리면 진정되는 느낌이에요. 재구매 할게요.",
+     "answer": "분사가 굵게 나와서 물방울 맺히면 안 쓸 것 같은데 이건 입자가 고와서 괜찮았어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 그냥 물 같아요. 효과가 딱히 모르겠어요. 18,000원이면 좀 비싸요.",
+     "answer": "그냥 물 뿌리는 거랑 차이를 못 느끼면 굳이 안 쓰게 돼요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "무향이라 출근길 지하철에서도 편하게 써요. 트러블은 안 났어요. 용량이 금방 줄어드는 건 아쉬워요.",
+     "answer": "겨울엔 얼굴 차가워져서 잘 안 뿌리게 돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감성 전용이라 믿고 샀는데 볼 쪽이 살짝 화끈거렸어요. 저랑은 안 맞나 봐요.",
+     "answer": "뿌릴 때마다 따끔하면 당연히 안 쓰게 되죠. 순하다는 말만 믿으면 안 되겠어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "쿠폰 써서 싸게 샀어요. 건조할 때 수시로 뿌리는데 당김이 덜해요. 향 없어서 남편도 같이 써요.",
+     "answer": "노즐 막히거나 분사 고르지 않으면 바로 안 써요. 이건 아직 괜찮아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "순하고 무난해요. 수분감은 적당한데 오래가진 않아요. 뉴브랜드라 걱정했는데 생각보다 괜찮아요.",
+     "answer": "습관이 안 들어서 까먹는 게 제일 커요. 책상에 두면 좀 쓰게 돼요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "향이 전혀 없어서 예민한 피부인데도 따가움 없이 잘 썼어요. 분사가 고르게 나와서 화장 위에 뿌려도 뭉치지 않았어요. 다만 보습이 오래가지는 않아요.",
-     "answer": "뿌릴 땐 촉촉한데 금방 날아가서 오히려 더 건조하게 느껴질 때 손이 덜 가요."
+     "review": "향이 전혀 없어서 예민한 날에도 부담 없이 뿌렸어요. 따가움도 없고 분사가 고르게 나와요.",
+     "answer": "뿌린 직후엔 촉촉한데 금방 날아가서 결국 크림을 다시 바르게 될 때 손이 덜 가요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "순하긴 한데 그냥 물 같은 느낌이라 특별한 장점은 모르겠어요. 뉴브랜드에 18,000원이면 조금 비싸다고 느꼈어요.",
-     "answer": "효과가 체감되지 않으면 굳이 챙겨 다니지 않게 되고 결국 화장대에만 놓이게 돼요."
+     "review": "자극은 없는데 보습 지속력이 아쉬워요. 18,000원이면 브랜드 인지도 대비 조금 비싸게 느껴져요.",
+     "answer": "효과를 체감하기 어려우니 굳이 챙겨 쓸 이유가 없어져서요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "홍조랑 건조함 때문에 미스트 고르기 힘들었는데 이건 자극 하나 없이 진정돼서 만족해요. 사무실 히터 밑에서 수시로 뿌리고 있어요.",
-     "answer": "입자가 굵어서 화장이 얼룩지거나 가방에 넣기 불편한 크기라면 안 쓰게 될 것 같아요."
+     "review": "홍조 있는 피부인데 붉어짐 없이 진정되는 느낌이라 사무실 책상에 두고 써요. 무향이라 주변 눈치도 안 보여요.",
+     "answer": "메이크업 위에 뿌리면 얼룩질까 봐 화장한 날엔 잘 안 쓰게 돼요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "입자가 곱게 나와서 물방울이 뚝뚝 떨어지지 않아 좋아요. 성분도 순한 편이라 안심돼요.",
+     "answer": "가방에 넣고 다니기엔 100ml가 약간 커서 집에 두면 잊어버리게 돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "그냥 물 뿌리는 느낌에 가까워요. 오히려 뿌리고 나서 더 당기는 느낌이 들 때도 있었어요.",
+     "answer": "뿌리고 나서 수분이 증발하면서 더 건조해지는 느낌이 들어서요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "아토피 있는 아이랑 같이 쓰는데 문제 없었어요. 무향이라 가족 모두 쓰기 좋아요.",
+     "answer": "바쁘다 보면 스킨케어 단계를 줄이게 되는데 미스트가 제일 먼저 빠져요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "순하긴 한데 특별한 차별점은 잘 모르겠어요. 무난하게 쓰기엔 괜찮아요.",
+     "answer": "다른 미스트와 차이가 안 느껴져서 다 쓰면 재구매까진 안 할 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "건조한 겨울 난방 속에서 수시로 뿌리기 좋아요. 끈적임 없이 산뜻하게 흡수돼요.",
+     "answer": "노즐이 가끔 막히거나 분사가 뭉치면 불편해서 손이 덜 갈 것 같아요."
     }
    ]
   },
@@ -1106,100 +2560,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 눈가만 유독 건조해서 샀어요. 제형이 쫀쫀한데 흡수가 빨라서 아침에 발라도 화장이 안 밀려요. 몇 주 쓰니까 눈밑 잔주름이 좀 덜 보이는 것 같아요!",
-     "answer": "이 가격이면 보습은 기본이고 잔주름 개선이 눈에 보여야 해요. 한 달 안에 탄력 차이가 느껴지길 기대해요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "보습력은 괜찮은데 생각보다 좀 무거워요. 눈가에 바르고 나면 살짝 따끔할 때가 있어서 예민한 날엔 못 쓰겠더라고요. 효과는 아직 잘 모르겠어요.",
-     "answer": "6만 8천원이면 자극 없이 순하면서 주름 개선이 확실해야죠. 15ml라 용량 대비 비싸서 효과 없으면 재구매 안 해요."
+     "review": "복합성인데 눈가만 유독 건조해서 샀어요. 제형이 쫀쫀한데 흡수가 빨라서 아침에 써도 화장 안 밀려요. 몇 주 쓰니 눈밑 잔주름이 좀 덜 보이네요!",
+     "answer": "이 가격이면 잔주름 개선은 눈에 보여야죠. 보습만 되는 건 싼 걸로도 충분하니까요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "끈적임 없이 쏙 흡수돼서 좋아요. 자극도 없고 눈가가 촉촉하게 오래 가요. 다만 뉴브랜드라 가격은 좀 부담스럽네요.",
-     "answer": "펩타이드라길래 탄력이랑 다크서클 쪽 효과를 기대했어요. 이 가격이면 백화점 아이크림이랑 비교해서 밀리지 않아야 할 것 같아요."
+     "review": "끈적임 없이 쏙 흡수돼서 좋아요. 자극도 없고 눈 따가움 없었어요. 근데 15ml에 6만8천원은 좀 부담이에요ㅠ",
+     "answer": "탄력이랑 주름 개선 효과요. 최소 한 통 쓰고 나서 차이가 느껴져야 재구매할 것 같아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "보습은 괜찮은데 펩타이드 효과는 아직 잘 모르겠어요. 흡수는 빠른 편이에요. 가격 생각하면 그냥 그래요.",
+     "answer": "주름이나 다크서클이 확실히 개선돼야 해요. 촉촉함만으로는 이 가격 납득 안 돼요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "지복합성이라 무거운 아이크림은 비립종 생겼는데 이건 가볍고 아무 문제 없었어요. 눈가가 탱탱해진 느낌! 뉴브랜드라 걱정했는데 대박이에요.",
+     "answer": "비립종 안 생기면서 탄력 올라가는 거요. 그거 해결되면 이 가격 낼 만해요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감한 편인데 바르고 눈가가 살짝 화끈거렸어요. 며칠 쉬었다 써도 마찬가지라 결국 못 썼어요. 비싼 거라 더 아깝네요.",
+     "answer": "이 가격이면 순하고 자극 없는 건 기본이죠. 거기에 주름 개선까지 있어야 하고요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "제형이 부드럽게 잘 펴발려요. 아침저녁 쓰니 눈가 건조함이 확실히 줄었어요. 용량이 작아서 금방 쓸 것 같아요.",
+     "answer": "건조함 개선이랑 탄력이요. 용량 대비 비싸니 효과가 오래가면 좋겠어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "팔자랑 입가에도 같이 발라요. 흡수 빠르고 다음날 피부결이 매끈해요. 백화점 브랜드 아이크림 대신 쓸 만해요!",
+     "answer": "백화점 아이크림 같은 탄력 효과요. 그보다 싸니까 효과만 비슷하면 만족이에요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "자극 없고 촉촉해요. 극적인 변화는 아니지만 눈가 잔주름이 좀 펴진 느낌이에요. 할인하면 또 살 듯요.",
+     "answer": "몇 주 안에 눈가 잔주름이 좀 옅어지는 정도는 기대해요. 바로 효과는 바라지 않아요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성이라 눈가가 늘 땅겼는데 바르고 나면 하루 종일 촉촉해요. 흡수도 빨라서 아침에 화장 밀림이 없네요. 몇 주 쓰니 눈밑 잔주름이 좀 덜 보여요.",
-     "answer": "이 정도 가격이면 보습은 기본이고 잔주름이 눈에 띄게 줄어야죠. 저는 그 정도는 느껴서 만족해요."
+     "review": "건성이라 눈가가 늘 당겼는데 이거 바르고 아침까지 촉촉해요. 흡수도 빨라서 화장 전에 발라도 안 밀려요.",
+     "answer": "이 가격이면 보습은 당연하고 잔주름이 좀 펴지는 게 느껴져야 해요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "제형이 꾸덕한데 생각보다 잘 스며들어요. 보습력은 확실히 좋아요. 근데 15ml에 68,000원은 좀 부담돼요.",
-     "answer": "펩타이드라고 하니 탄력이랑 주름 개선까지 기대해요. 보습만 좋은 거면 이 가격 주고는 다시 안 살 것 같아요."
+     "review": "제형이 꾸덕한데 생각보다 잘 스며들어요. 눈밑 건조한 거 확실히 덜해졌어요. 근데 15ml라 금방 쓸 것 같네요.",
+     "answer": "눈가 주름 개선이랑 하루종일 안 건조한 거요. 용량은 좀 더 줬으면 해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "보습은 괜찮은데 몇 주 써도 주름은 그대로예요. 펩타이드라 기대했는데 그냥 무난한 아이크림 느낌.",
+     "answer": "6만원대면 탄력이나 주름이 눈에 보이게 달라져야죠. 보습만 할 거면 싼 거 써요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "눈가 각질이 없어지고 화장이 안 끼어요. 건성피부한텐 딱이에요. 비싸도 재구매할래요.",
+     "answer": "촉촉함 오래 가고 눈가 피부결이 매끈해지는 거요. 저는 그건 충족했어요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "건성피부한테는 생각보다 촉촉하지 않네요. 오후 되면 눈가가 다시 건조해져요. 주름 효과도 아직 잘 모르겠어요.",
-     "answer": "이 가격이면 바르자마자 촉촉하고 한 달 안에 주름이 달라지는 게 보여야 해요. 뉴브랜드라 더 확실한 효과를 기대했어요."
+     "review": "건성인 저한텐 너무 가벼워요. 바르고 조금 지나면 다시 당겨요. 가격 생각하면 실망이에요.",
+     "answer": "최소한 밤새 보습은 유지돼야 하고 주름 효과도 있어야 한다고 봐요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "흡수 빠르고 끈적임 없어요. 눈밑이 좀 탱탱해진 느낌? 뉴브랜드라 걱정했는데 괜찮네요.",
+     "answer": "탄력이랑 다크서클 완화 정도는 기대해요. 탄력은 좀 느껴져요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "자극 없이 순하고 보습 좋아요. 팁이 있으면 더 위생적일 것 같아요. 효과는 좀 더 써봐야 알 듯.",
+     "answer": "백화점 아이크림 수준의 주름 개선 효과요. 아직 반반이에요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "건조해서 생긴 눈가 잔주름이 확실히 덜 보여요. 주변에서 피곤해 보이지 않는대요.",
+     "answer": "이 가격이면 잔주름 완화랑 촉촉한 광이 같이 나와야 해요. 만족합니다."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "제형이 생각보다 가벼워요. 지성이라 아이크림 바르면 눈가 번들거려서 싫었는데 이건 금방 흡수돼요. 몇 주 쓰니까 눈밑 잔주름이 좀 덜 보이는 느낌?",
-     "answer": "68,000원이면 탄력이랑 잔주름 개선은 확실히 느껴져야죠. 거기에 끈적임 없이 흡수 잘 되면 만족해요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "보습은 괜찮은데 아침에 바르면 오후에 눈가가 번들거려요. 화장 위에 컨실러 뭉치는 것도 좀 있고요. 효과는 아직 잘 모르겠네요.",
-     "answer": "이 가격이면 주름이랑 다크서클 둘 다 눈에 띄게 좋아져야 한다고 봐요. 뉴브랜드라 더 확실한 효과가 있어야 손이 갈 듯요."
+     "review": "흡수가 진짜 빨라요. 지성인데도 눈가에 번들거림이 안 남아서 아침에도 써요. 몇 주 쓰니 눈밑 잔주름이 좀 덜 보이는 느낌이에요.",
+     "answer": "이 가격이면 잔주름 개선이 눈에 보여야죠. 흡수 빠른 건 기본이고요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "향이 거의 없고 눈 따가움 같은 자극은 없었어요. 흡수는 빠른 편이고 촉촉하게 마무리돼요. 다만 15ml에 6만8천원은 좀 부담스럽네요.",
-     "answer": "펩타이드라니까 탄력이랑 눈가 처짐 개선을 기대해요. 그래도 용량 생각하면 가격은 좀 내려왔으면 좋겠어요."
+     "review": "제형이 가볍고 끈적임 없어서 좋아요. 보습은 적당한 정도예요. 근데 15ml에 6만8천원은 좀 비싸네요.",
+     "answer": "탄력이랑 보습이 확실히 오래가야 돼요. 용량 생각하면 효과가 더 커야죠."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "지성이라 그런지 밤에 바르고 자면 눈가에 좁쌀이 올라왔어요. 펩타이드라고 해서 기대했는데 효과도 잘 모르겠어요.",
+     "answer": "이 돈이면 트러블 없이 탄력이 확 올라와야 해요. 그게 아니면 굳이 살 이유가 없네요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 자극도 없고 컨실러 바르기 전에 써도 밀리지 않아요. 커버가 더 잘 먹는 느낌이에요.",
+     "answer": "다크서클이 좀 옅어지고 화장도 잘 먹으면 좋겠어요. 지금까지는 만족해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "무난해요. 흡수는 괜찮은데 효과는 아직 잘 모르겠어요. 뉴브랜드라 믿음이 덜 가기도 하고요.",
+     "answer": "한 통 다 쓰면 주름이 확실히 줄어야죠. 그 정도는 돼야 재구매할 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "바르면 쫀쫀하게 당겨주는 느낌이 있어요. 유분기는 살짝 남는데 금방 흡수돼요. 눈가 건조함은 확실히 줄었어요.",
+     "answer": "눈가 탄력이랑 처짐 개선요. 백화점 아이크림만큼은 해줘야죠."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "아이크림 바르면 늘 눈이 시리고 따가웠는데 이건 괜찮았어요. 가볍게 스며들어서 지성한테 딱이에요.",
+     "answer": "민감한 눈가에도 자극 없고 주름이 좀 펴지는 효과요. 자극 없는 건 합격이에요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "너무 리치해서 번들거리고 눈 쪽으로 번져서 따가웠어요. 가격만 비싸고 저한테는 안 맞네요. 후회해요.",
+     "answer": "이 가격이면 가볍고 자극 없는 건 당연하고 주름 개선까지 돼야죠. 이건 둘 다 아니었어요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "눈가가 예민해서 아이크림 바르면 따가운 적 많았는데 이건 자극 없이 순해요. 제형도 쫀쫀하고 보습이 오래가서 아침에 눈밑이 덜 건조해요.",
-     "answer": "이 가격이면 자극 없는 건 기본이고, 잔주름이 좀 펴지는 정도는 느껴져야 한다고 봐요."
+     "review": "눈가가 예민해서 아이크림 바르면 따가운 적 많았는데 이건 자극 없어요. 촉촉하고 아침에 눈가 건조함이 덜해요.",
+     "answer": "이 가격이면 일단 순해야 하고, 잔주름이 조금이라도 옅어지는 게 보였으면 좋겠어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "펩타이드 성분 보고 샀어요. 트러블은 없고 촉촉한데 주름 개선은 아직 잘 모르겠어요. 15ml에 6만8천원은 솔직히 좀 비싸요.",
-     "answer": "탄력이랑 주름 개선이 눈에 보여야 재구매할 것 같아요. 보습만 되는 거면 더 싼 거 써도 돼서요."
+     "review": "발림성 부드럽고 밀림 없어요. 트러블은 없었는데 주름 효과는 아직 잘 모르겠어요.",
+     "answer": "펩타이드라니까 탄력이랑 눈밑 잔주름 개선을 기대해요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "민감한 피부인데 바르고 나서 눈가가 살짝 화끈거리고 붉어졌어요. 향도 좀 있어서 눈 근처에 쓰기 부담스러워요. 뉴브랜드라 믿고 샀는데 아쉽네요.",
-     "answer": "이 가격이면 민감한 눈가에도 무향, 저자극이어야 하고 탄력 효과가 확실해야죠. 지금은 가격값 못 하는 것 같아요."
+     "review": "바르고 나서 눈가가 살짝 화끈거리고 붉어졌어요. 예민한 피부엔 순하지 않네요. 15ml에 6만8천원은 너무 비싸요.",
+     "answer": "이 돈이면 자극 하나도 없고 효과도 확실해야죠. 둘 다 아니었어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 성분표 봤는데 자극 성분이 별로 없어서 안심하고 써요. 피부가 쫀쫀해진 느낌이에요.",
+     "answer": "탄력이랑 보습 지속력이요. 밤에 바르면 아침까지 촉촉하길 바라요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 효과가 그냥 일반 보습크림이랑 비슷해요. 뉴브랜드라 믿음이 아직 덜 가요.",
+     "answer": "이 가격이면 몇 주 안에 다크서클이나 주름이 눈에 띄게 달라져야 한다고 봐요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "제형이 좀 꾸덕해서 아침엔 무거운데 밤에 쓰기 딱 좋아요. 눈가 각질이 없어졌어요.",
+     "answer": "건조한 눈가 보습이랑 탄력이요. 쿠폰 나오면 재구매할 듯."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "피부 예민해서 아무거나 못 쓰는데 이건 트러블 없이 잘 맞아요. 눈가 잔주름이 조금 펴진 것 같아요.",
+     "answer": "순하면서 주름 개선이 되는 거요. 그 정도면 가격 괜찮다고 생각해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "처음엔 살짝 따끔했는데 며칠 지나니 괜찮아졌어요. 용량이 적어서 금방 써요.",
+     "answer": "이 가격이면 용량이 더 크거나 확실한 탄력 효과가 있어야 할 것 같아요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "[가상 리뷰] 30대 후반 복합성이에요. 제형이 쫀쫀한데 흡수가 빨라서 아침 메이크업 전에 발라도 밀리지 않았어요. 3주쯤 쓰니 눈가 건조함이 확실히 줄었는데, 주름이 눈에 띄게 옅어졌다고 하기엔 아직 이른 것 같아요.",
-     "answer": "6만 원대 후반이면 보습은 기본이고, 한두 달 안에 눈가 잔주름이 옅어지는 게 느껴져야 해요."
+     "review": "제형이 꾸덕한데 흡수가 잘 돼서 아침에 써도 화장이 밀리지 않았어요. 3주쯤 쓰니 눈가 건조함은 확실히 줄었어요.",
+     "answer": "68,000원이면 보습은 기본이고 잔주름이 한 달 안에 눈에 띄게 옅어지는 정도는 돼야 한다고 봐요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "촉촉하고 자극은 없는데 주름 개선은 잘 모르겠어요. 15ml에 이 가격이면 다시 살지는 고민돼요.",
+     "answer": "펩타이드라고 했으니 탄력이 올라오고 눈밑 주름이 펴지는 게 느껴져야 해요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "예민한 눈가인데 따가움이 전혀 없었어요. 눈밑 잔주름이 좀 덜 접히는 느낌이라 만족해요.",
+     "answer": "자극 없이 꾸준히 쓸 수 있으면서 탄력이 좋아지는 효과를 기대해요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "[가상 리뷰] 40대 중반 건성이에요. 보습력은 괜찮은데 15ml라 금방 줄어들고, 몇 주 써서는 기존에 쓰던 3만 원대 아이크림이랑 차이를 잘 모르겠어요. 처음 보는 브랜드라 이 가격이면 임상 데이터 같은 근거가 더 있었으면 좋겠어요.",
-     "answer": "이 가격이면 탄력이랑 깊은 주름에서 눈에 보이는 변화가 있어야 하고, 임상으로 증명된 효과를 기대해요."
+     "review": "뉴브랜드라 기대 반 걱정 반이었는데 그냥 평범한 보습 크림 느낌이었어요. 용량이 너무 빨리 줄어요.",
+     "answer": "이 가격이면 백화점 아이크림 수준의 확실한 리프팅이나 다크서클 개선까지 바라게 돼요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "[가상 리뷰] 20대 후반 민감성인데 눈가가 따갑거나 비립종이 생기지 않아서 만족해요. 향이 거의 없고 펌핑 용기라 위생적인 것도 좋았어요. 다만 가격이 부담돼서 재구매는 할인할 때 할 것 같아요.",
-     "answer": "예방 차원에서 쓰는 거라 자극 없이 촉촉함과 탄력이 유지되면 충분하지만, 이 가격이면 다크서클 톤 개선까지 기대하게 돼요."
+     "review": "밤에 듬뿍 바르고 자면 아침에 눈가가 덜 푸석해요. 패키지도 고급스러워서 선물용으로도 괜찮아 보여요.",
+     "answer": "건조함 개선은 당연하고, 2~4주 안에 피부결과 탄력 변화가 느껴지길 기대해요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "효과는 서서히 오는 편인데 확실히 건조 주름은 줄었어요. 다만 성분 함량 정보가 더 자세하면 좋겠어요.",
+     "answer": "펩타이드 함량이 충분하다는 근거와 함께 임상으로 입증된 주름 개선 효과를 기대해요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "끈적임 없이 쫀쫀하게 감겨서 바르는 맛이 있어요. 40대 들어 생긴 눈가 처짐에 조금 도움 되는 것 같아요.",
+     "answer": "처진 눈가가 조금이라도 올라가 보이고 표정 주름이 덜 깊어지는 걸 기대해요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "제형이 무거워서 비립종이 생길까 걱정되고 실제로 좁쌀이 좀 올라왔어요. 가격 대비 아쉬워요.",
+     "answer": "이 가격이라면 트러블 없이 산뜻하면서도 눈에 보이는 주름 개선 효과가 있어야 해요."
     }
    ]
   },
@@ -1219,100 +2823,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성이라 볼은 뒤집어지고 T존은 번들거리는데 이거 붙이고 나면 붉은기가 확 가라앉아요. 에센스가 묽어서 흡수 빠르고 끈적임 없어요. 10매 15,000원이면 가성비도 괜찮네요!",
-     "answer": "트러블 올라오거나 마스크 오래 써서 피부 예민해졌을 때 저녁에 바로 붙여요. 여름철 열감 내릴 때도 좋아요."
+     "review": "복합성인데 볼 쪽 붉은기가 확 가라앉아요. 에센스가 묽어서 흡수 빠르고 끈적임 없어요. 10매에 15,000원이면 가성비 괜찮네요.",
+     "answer": "뾰루지 올라오거나 얼굴 뒤집어졌을 때 진정용으로 써요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "자극 없이 순하고 진정은 확실히 돼요. 근데 보습은 좀 약해서 볼 쪽은 크림 꼭 덧발라야 해요. 시트가 얇아서 밀착은 잘 돼요.",
-     "answer": "피부과 시술 후나 각질 제거한 다음 날처럼 예민할 때 쓰고 싶어요. 겨울엔 보습용으론 부족해서 단독으론 안 써요."
+     "review": "자극 없이 순해요. 근데 T존은 괜찮은데 볼은 떼고 나면 살짝 건조해서 크림 꼭 덧발라야 돼요.",
+     "answer": "여름에 햇빛 많이 받은 날 저녁에 쓰고 싶어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "시트가 얇아서 얼굴에 착 붙어요. 다음날 화장 잘 먹고 피부결도 정리돼요. 데일리로 쓰는 중이에요!",
+     "answer": "중요한 약속 전날 밤에 써요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "시카라 기대했는데 저는 붙이고 나서 살짝 따끔거렸어요. 에센스는 넉넉한데 진정 효과는 잘 모르겠어요. 뉴브랜드라 그런지 다른 시카 팩이랑 차이를 못 느꼈네요.",
-     "answer": "그냥 아침에 메이크업 전 수분 채우는 용도로 가끔 쓸 것 같아요. 진정용으로는 원래 쓰던 거 쓸래요."
+     "review": "진정은 그럭저럭인데 보습력이 약해요. 겨울엔 좀 부족한 느낌이에요. 뉴브랜드라 기대했는데 무난한 정도?",
+     "answer": "겨울보단 여름에 가볍게 쓰고 싶어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향 거의 없고 따가움 없어서 좋아요. 에센스 양 넉넉해서 목까지 발라요. 흡수도 빠른 편!",
+     "answer": "마스크 오래 써서 트러블 날 때 쓰고 싶어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "저는 붙이고 나서 볼이 좀 따갑더라고요. 예민한 날엔 오히려 자극 와서 아쉬워요.",
+     "answer": "피부 컨디션 좋을 때만 가끔 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레이저 받고 나서 썼는데 열감 빨리 내려가요. 산뜻하게 흡수돼서 복합성한테 딱이에요. 재구매 예정!",
+     "answer": "시술 후나 열감 있을 때 꼭 써요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "가격 착하고 순해서 매일 부담 없이 써요. 다만 효과가 드라마틱하진 않아요. 꾸준히 쓰면 좋아질 듯해요.",
+     "answer": "샤워 후 저녁 루틴에 데일리로 쓰고 싶어요."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "건성이라 걱정했는데 에센스가 넉넉해서 붙이고 나면 촉촉해요. 붉은기도 좀 가라앉는 느낌이에요. 10매에 만오천원이면 가격도 괜찮네요.",
-     "answer": "건조해서 볼이 따갑거나 빨개질 때 자기 전에 쓰고 싶어요."
+     "review": "건성인데 에센스가 넉넉해서 붙이고 나면 촉촉함이 오래가요. 빨갛게 올라온 거 다음날 좀 가라앉았어요. 10매 만오천원이면 가격도 괜찮네요.",
+     "answer": "세안 후 당기고 붉어질 때요. 특히 겨울에 난방 틀고 피부 뒤집어질 때 쓸 거예요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "진정은 확실히 되는 것 같아요. 근데 건성한테는 보습이 좀 아쉬워서 떼고 나서 크림 꼭 발라야 해요. 흡수는 빨라서 끈적임은 없어요.",
-     "answer": "세안 후 피부가 땡기고 예민할 때 크림 바르기 전에 쓰려고요."
+     "review": "진정은 확실히 돼요. 근데 건성한텐 수분감이 좀 금방 날아가서 크림 꼭 덧발라야 해요. 흡수는 빨라요.",
+     "answer": "운동하거나 햇빛 많이 본 날 저녁에 열감 내리려고 쓰고 싶어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "시트가 얇아서 착 붙고 흡수가 잘돼요. 다음날 화장이 안 뜨네요. 뉴브랜드라 걱정했는데 만족해요.",
+     "answer": "중요한 약속 전날 밤에 써요. 화장 잘 먹으라고요."
     },
     {
      "rating": 3,
      "recommend": false,
-     "review": "시트가 얇아서 잘 밀착되긴 하는데 금방 말라요. 건성피부엔 촉촉한 느낌이 오래 안 가네요. 뉴브랜드라 기대했는데 그냥 무난해요.",
-     "answer": "여름에 햇빛 많이 받고 열감 있을 때나 가끔 쓸 것 같아요."
+     "review": "순하긴 한데 건성 피부엔 촉촉한 느낌이 약해요. 그냥 무난한 시카팩이에요.",
+     "answer": "트러블 났을 때만 가끔 쓸 것 같아요. 보습용으론 다른 거 써요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "장당 1500원이라 매일 쓰기 부담 없어요. 촉촉하고 자극 없어요. 다만 에센스가 좀 끈적해요.",
+     "answer": "매일 저녁 샤워하고 바로 루틴처럼 쓰고 싶어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "붙이고 있을 땐 좋은데 떼고 나니 금방 건조해져요. 진정 효과도 잘 모르겠어요.",
+     "answer": "딱히 찾아서 쓸 일은 없을 듯해요. 남은 건 여행 갈 때 쓰려고요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레이저 시술 후에 썼는데 따가움 없이 진정 잘됐어요. 건조한 피부가 촉촉해져서 재구매할래요.",
+     "answer": "피부과 시술 받고 예민할 때 꼭 쓰고 싶어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 보습은 중간 정도인데 붉은기는 확실히 줄어요. 개별 포장 뜯기 편해요.",
+     "answer": "환절기에 피부 예민하고 건조할 때 주 2~3번 쓰고 싶어요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "지성이라 시트팩 쓰면 늘 번들거렸는데 이건 에센스가 묽어서 흡수가 빨라요. 뾰루지 올라온 데 붙이면 다음날 붉은기가 좀 가라앉아요. 10매 15,000원이면 가격도 괜찮네요.",
-     "answer": "트러블 올라오거나 얼굴 열감 있을 때 저녁에 붙여요. 운동 끝나고 쓰는 것도 좋아요."
+     "review": "지성이라 마스크팩 쓰면 늘 번들거렸는데 이건 흡수가 빨라요. 떼고 나서 두드려주면 금방 스며들고 끈적임 거의 없어요. 트러블 올라온 데 진정도 잘 돼요.",
+     "answer": "트러블 올라오고 피부 열감 있을 때 저녁에 써요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "진정 효과는 확실히 있어요. 근데 떼고 나면 좀 끈적여서 꼭 두드려 흡수시켜야 돼요. 향 거의 없어서 좋았어요.",
-     "answer": "햇빛 많이 받은 날이나 면도하고 나서 피부 따가울 때 쓰고 싶어요."
+     "review": "10매에 만오천원이면 가격 괜찮네요. 향 거의 없어서 좋고요. 에센스 양은 좀 많아서 남는 건 목에 발라요.",
+     "answer": "주 2~3번 세안 후에 그냥 습관처럼 붙이고 싶어요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "시카라 해서 기대했는데 전 오히려 좀 따끔거렸어요. 에센스가 너무 많아서 지성 피부엔 무겁고 아침에 번들거리네요. 뉴브랜드라 그런지 시트도 얼굴에 잘 안 맞아요.",
-     "answer": "다시 쓴다면 건조한 겨울에만 가끔 쓸 것 같아요. 평소엔 손이 안 가요."
+     "review": "진정은 모르겠고 에센스가 너무 많아서 다음날 아침까지 얼굴이 번들거렸어요. 지성한텐 좀 무거운 듯. 흡수가 잘 안 돼요.",
+     "answer": "건조한 겨울에나 가끔 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "햇빛 많이 보고 와서 붉어졌을 때 붙였는데 확실히 가라앉았어요. 따가움 없었고 자극 없어요. 재구매 의사 있어요.",
+     "answer": "야외활동하고 와서 얼굴 붉고 화끈거릴 때요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "시트가 얇아서 밀착 잘 되고 흘러내리지 않아요. 수분감은 괜찮은데 보습 오래가진 않아요. 지성한텐 오히려 그게 나아요.",
+     "answer": "화장 전 아침에 10분 붙이면 화장 잘 먹어서 그때 써요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "그냥 무난해요. 시카라고 해서 기대했는데 큰 차이는 못 느꼈어요. 뉴브랜드라 그런지 가격도 딱히 싸진 않네요.",
+     "answer": "세일하면 사서 피곤한 날 가끔 쓸 듯요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "피지 많고 좁쌀 잘 올라오는데 쓰고 나서 피부결 정돈된 느낌이에요. 마무리 산뜻하고 흡수 빨라요. 향도 은은해서 부담 없어요.",
+     "answer": "생리 전에 트러블 날 때 집중적으로 쓰고 싶어요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "붙이자마자 따끔거리고 볼이 빨개졌어요. 진정 마스크인데 자극이라니 황당하네요. 저는 안 맞았어요.",
+     "answer": "다시는 안 쓸 것 같아요. 그냥 다른 사람 줄래요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 마스크팩도 따가운 게 많았는데 이건 자극이 없어요. 붙이고 나면 붉은기가 좀 가라앉는 느낌이에요. 10매에 15,000원이면 가격도 괜찮네요.",
-     "answer": "뾰루지 올라오거나 피부가 뒤집어졌을 때 진정용으로 써요. 생리 전에 트러블 날 때도 쓰고 싶어요."
+     "review": "피부 예민해서 마스크팩도 가려 쓰는데 이건 따가움 없었어요. 붉은기 올라온 날 붙이면 확실히 가라앉아요. 10매에 15,000원이면 괜찮은 편이에요.",
+     "answer": "피부가 뒤집어지거나 붉어진 날 저녁에 쓰고 싶어요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "순하고 트러블 없어서 좋아요. 근데 보습력은 좀 아쉬워요. 떼고 나서 크림 꼭 발라야 돼요.",
-     "answer": "햇빛 많이 받은 날 저녁에 열감 내리려고 쓸 것 같아요."
-    },
-    {
-     "rating": 2,
-     "recommend": false,
-     "review": "시카라서 믿고 샀는데 붙이고 몇 분 지나니까 좀 따끔거렸어요. 성분표 보니까 향료가 들어있네요. 예민한 피부한테는 순하지 않아요.",
-     "answer": "솔직히 다시 쓸지 모르겠어요. 쓴다면 피부 컨디션 괜찮은 날 짧게만 쓸 것 같아요."
-    }
-   ],
-   "control": [
-    {
-     "rating": 4,
-     "recommend": true,
-     "review": "트러블 올라올 때 붙이면 다음 날 붉은기가 확실히 덜해요. 에센스 양도 넉넉하고 시트가 얇아서 잘 밀착돼요. 장당 1,500원이면 부담 없는 가격이에요.",
-     "answer": "생리 전에 턱 쪽 트러블이 올라올 때나 마스크 오래 써서 피부가 뒤집어졌을 때 쓰고 싶어요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "진정 효과는 무난한데 다른 시카 마스크랑 크게 다른 점은 모르겠어요. 향은 거의 없어서 좋은데 건성인 저한테는 보습이 좀 부족했어요.",
-     "answer": "햇볕 많이 쬔 날 저녁에 열감을 식히려고 가끔 쓸 것 같아요."
+     "review": "시트가 얇고 밀착 잘 돼요. 에센스 양은 넉넉한데 보습 지속력은 좀 아쉬워서 크림 꼭 덧발라야 해요. 자극은 없었어요.",
+     "answer": "세안하고 피부가 당길 때 진정용으로 쓰려고요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "민감성이라 새 브랜드는 걱정됐는데 따가움 하나도 없었어요. 붙이고 나면 피부가 차분해지고 다음 날 화장이 잘 먹어요. 재구매 의사 있어요.",
-     "answer": "중요한 일정 전날 밤이나 각질 제거, 레이저 시술 뒤 예민해진 피부를 달랠 때 쓰고 싶어요."
+     "review": "시카 들어간 거 좋아해서 사봤는데 트러블 없이 잘 맞아요. 향도 거의 없어서 좋아요. 재구매할 거예요.",
+     "answer": "여드름 올라올 때 데일리로 쓰고 싶어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "자극은 없는데 진정 효과는 잘 모르겠어요. 그냥 무난한 수분팩 느낌이에요. 뉴브랜드라 성분 좀 더 꼼꼼히 봐야 할 듯요.",
+     "answer": "특별한 날보단 그냥 수분 채우고 싶을 때 가끔 쓸 것 같아요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "민감성인데 붙이고 5분쯤 지나니 볼이 살짝 따가웠어요. 순하다고 해서 샀는데 저한텐 안 맞네요. 향도 좀 있는 편이에요.",
+     "answer": "솔직히 다시 쓰진 않을 것 같아요, 굳이 쓴다면 목이나 팔에 쓸래요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "햇볕 많이 본 날 쓰니까 열감 내려가서 좋았어요. 냉장고에 넣어두고 쓰면 더 시원해요. 가격은 세일할 때 사면 딱일 듯요.",
+     "answer": "야외활동 후나 햇볕에 달아오른 날 쓰고 싶어요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "레이저 시술 후에 써봤는데 자극 없이 진정됐어요. 끈적임 없이 흡수 잘 되고요. 쟁여둘 거예요.",
+     "answer": "피부과 시술 받고 며칠 동안 쓰고 싶어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "쿠폰 써서 싸게 샀어요. 예민한 피부인데 트러블은 없었어요. 다만 시트가 커서 눈 쪽이 좀 남아요.",
+     "answer": "환절기에 피부 예민해질 때 주 2~3번 쓰려고요."
+    }
+   ],
+   "control": [
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "수부지라 트러블 올라올 때마다 붙였는데 다음 날 붉은기가 확실히 가라앉았어요. 10매에 15,000원이면 장당 1,500원이라 부담 없어요.",
+     "answer": "트러블이 올라오거나 피부가 뒤집어졌을 때 저녁에 바로 쓰고 싶어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "에센스가 넉넉하고 시트가 얇아서 밀착이 좋아요. 다만 향이 살짝 풀냄새 같아서 호불호는 있을 듯해요.",
+     "answer": "야외 활동하고 들어온 날 열 오른 피부 식힐 때 쓰고 싶어요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "진정감은 무난한데 보습이 금방 날아가서 건성인 저한텐 부족했어요. 뉴브랜드라 특별한 차별점은 잘 못 느꼈어요.",
+     "answer": "면도나 시술 후 따가울 때 진정용으로만 가끔 쓸 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "민감성인데 따가움 하나 없이 편하게 썼어요. 냉장고에 넣어두고 쓰니 쿨링감이 최고예요.",
+     "answer": "레이저 시술 다음 날이나 생리 전 예민할 때 쓰고 싶어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "가성비 좋아서 매일 데일리로 썼어요. 끈적임이 적어서 바로 잠들기 좋았어요.",
+     "answer": "매일 밤 스킨케어 대신 간단하게 붙이고 싶어요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "시트가 제 얼굴엔 커서 눈가가 자꾸 들떴어요. 효과도 다른 시카 마스크랑 큰 차이를 모르겠어요.",
+     "answer": "세일할 때 사서 여행 갈 때 챙겨가는 정도로 쓸 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "마스크 오래 쓰고 생긴 턱 트러블에 꽤 도움 됐어요. 패키지가 깔끔해서 선물하기도 괜찮아요.",
+     "answer": "환절기에 피부가 푸석하고 예민해질 때 쓰고 싶어요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "자극 없이 순하고 다음 날 화장이 잘 먹었어요. 낱개 포장 뜯기가 조금 불편한 게 아쉬워요.",
+     "answer": "중요한 약속 전날 밤에 피부 컨디션 정돈용으로 쓰고 싶어요."
     }
    ]
   },
@@ -1332,100 +3086,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "복합성인데 T존 번들거림이 확실히 덜해요. 바르자마자 시원해지고 흡수도 빨라서 끈적임 없어요. 여름에 쓰면 딱일 듯!",
-     "answer": "'바르는 순간 쿨링'이요. 화끈거리는 T존에 바로 시원한 느낌이 오는 게 제일 와닿아요."
-    },
-    {
-     "rating": 3,
-     "recommend": false,
-     "review": "쿨링감은 좋은데 볼 쪽은 좀 따끔하고 당기더라고요. 모공 수렴은 잘 모르겠어요. 21,000원이면 살짝 애매해요.",
-     "answer": "'모공 수렴'이 제일 끌리긴 하는데 효과를 확실하게 보여주는 문구였으면 좋겠어요."
+     "review": "복합성인데 T존 번들거림이 확실히 덜해요. 바르자마자 화~하게 시원해서 여름에 딱이고 흡수도 빨라요.",
+     "answer": "'바르는 순간 쿨링'이요. 실제로 써보니 체감이 바로 와서 제일 와닿아요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "물 같은 제형이라 패드에 적셔 닦기 좋아요. 자극 없이 산뜻하고 화장 전에 쓰면 덜 무너져요. 250ml라 용량도 넉넉해요.",
-     "answer": "'산뜻하게 조여주는 쿨링 토너' 같은 표현이요. 시원함이랑 모공 케어가 같이 들어가서 좋아요."
-    }
-   ],
-   "dry": [
+     "review": "쿨링감 좋고 끈적임 없이 쏙 흡수돼요. 모공은 드라마틱하진 않은데 화장 전에 쓰면 덜 무너지는 느낌이에요.",
+     "answer": "'메이크업 전 모공 정리'같은 문구가 끌려요. 베이스 잘 먹는 게 저한텐 중요해서요."
+    },
     {
      "rating": 3,
      "recommend": false,
-     "review": "바를 때 시원한 건 좋아요. 근데 건성이라 그런지 바르고 좀 지나면 당기네요. 모공은 잘 모르겠어요.",
-     "answer": "'쿨링'보다는 '촉촉하게 모공 케어' 이런 문구가 더 끌려요. 건성은 보습 얘기 없으면 손이 안 가요."
+     "review": "볼 쪽은 좀 땡겨요. 지복합성이면 괜찮을 텐데 건조한 부위엔 보습이 부족하네요.",
+     "answer": "'수분 쿨링'처럼 보습도 같이 강조하면 끌릴 것 같아요. 수렴만 강조하면 건조할까 걱정돼요."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "처음엔 시원했는데 며칠 쓰니 코 옆이 따가웠어요. 알코올 들어간 느낌이라 민감한 날엔 못 쓰겠어요.",
+     "answer": "솔직히 '저자극' 문구가 있었으면 더 믿음이 갔을 거예요. 쿨링은 자극이랑 헷갈려요."
     },
     {
      "rating": 5,
      "recommend": true,
-     "review": "여름에 쓰기 딱이에요. 흡수 빠르고 끈적임 없어서 좋아요. 건성인데 뒤에 크림 바르면 괜찮아요. 양도 많아서 가격 괜찮네요.",
-     "answer": "'바르는 순간 쿨링'이요. 바로 느껴지는 효과라 믿음이 가요."
+     "review": "250ml 대용량이라 화장솜에 듬뿍 써도 오래가요. 닦토로 쓰면 각질도 정리되고 피부결 매끈해졌어요.",
+     "answer": "'-3℃ 즉각 쿨링'처럼 숫자로 보여주는 게 끌려요. 확 와닿거든요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "단품으로 샀어요. 화장솜에 묻혀 닦으니 피부결 정리되는 느낌이에요. 수분감은 좀 부족해서 겨울엔 덜 쓸 것 같아요.",
-     "answer": "'모공 수렴' 효과가 궁금해서 샀어요. 수치로 보여주면 더 끌릴 것 같아요."
+     "review": "제형이 물처럼 가벼워서 레이어링해도 안 무거워요. 가격은 뉴브랜드치고 조금 있는 편이에요.",
+     "answer": "'열 오른 모공 진정'이요. 운동 후나 여름에 딱 필요한 느낌이라서요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "지인 추천으로 샀는데 대만족이에요. 자극 없고 유분 컨트롤 잘 돼서 데일리로 계속 쓸 거예요.",
+     "answer": "'번들거림 OFF, 모공 쫀쫀'같이 효과 바로 보이는 표현이 제일 끌려요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "쿨링은 좋은데 모공 수렴 효과는 잘 모르겠어요. 그래도 산뜻해서 여름용으로는 무난해요.",
+     "answer": "'쿨링 토너'만으로도 충분히 끌려요. 모공 효과는 과장 안 했으면 해요."
+    }
+   ],
+   "dry": [
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "건성인데 바르고 나면 땅기는 느낌이 있어요. 쿨링은 시원한데 금방 건조해져서 크림을 두 배로 발라야 해요.",
+     "answer": "'쿨링'보다는 '촉촉한 수렴'처럼 보습 얘기가 있어야 끌려요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "여름에 쓰기 좋네요. 시원하고 흡수도 빨라요. 건성이라 겨울엔 좀 건조할 것 같아요.",
+     "answer": "'바르는 순간 쿨링' 이 문구가 제일 직관적이에요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "생각보다 촉촉해서 놀랐어요. 코 옆 모공이 좀 덜 보이는 것 같아요. 250ml라 넉넉하게 쓰네요.",
+     "answer": "'건조함 없는 모공 케어'라고 하면 건성도 사볼 것 같아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "쿨링감은 확실한데 모공 효과는 잘 모르겠어요. 보습은 그냥 보통이에요.",
+     "answer": "'즉각 쿨링' 정도요. 모공 수렴은 솔직히 체감이 안 돼서요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "화장솜에 묻혀서 닦아내니 산뜻해요. 흡수 빠르고 끈적임 없어요. 가격도 이 용량이면 괜찮아요.",
+     "answer": "'250ml 대용량 쿨링 토너'처럼 가성비 강조가 끌려요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "건성 피부엔 안 맞아요. 바르고 따갑고 각질이 더 일어났어요.",
+     "answer": "끌리는 문구가 없어요. 건성용이라는 말이 없으면 안 살 거예요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "아침에 붓기 있을 때 바르면 시원해서 좋아요. 뒤에 크림 바르니까 건조한 건 없어요. 피부결이 매끈해진 느낌이에요.",
+     "answer": "'바르는 순간 피부 온도 다운' 같은 표현이 좋아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "시원하고 순해요. 다만 보습은 약해서 수분크림이 꼭 필요해요. 뉴브랜드치고 괜찮네요.",
+     "answer": "'쿨링+수분 동시에' 라고 하면 제일 끌려요."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "바르자마자 시원해서 여름에 딱이에요. 흡수가 빨라서 끈적임 없고 번들거림이 확실히 덜해요. 지성인데 이건 재구매 각입니다.",
-     "answer": "'바르는 순간 쿨링'이요. 지성이라 열 오르면 바로 번들거리는데 시원하다는 말에 바로 끌렸어요."
+     "review": "바르자마자 시원해서 여름에 딱이에요. 흡수도 빨라서 끈적임이 없어요. 지성인데 오후 번들거림이 좀 덜해요.",
+     "answer": "'바르는 순간 쿨링' 이게 제일 끌려요. 지성은 시원한 거에 약하거든요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "쿨링감은 좋은데 모공은 솔직히 잘 모르겠어요. 그래도 산뜻하고 흡수 잘 돼서 화장 전에 쓰기 좋아요. 250ml에 2만원대면 가격은 괜찮은 편이네요.",
-     "answer": "'모공 수렴'이 제일 끌렸어요. 근데 효과는 기대만큼은 아니라 광고 문구는 좀 과장 같아요."
+     "review": "산뜻하고 흡수 잘 돼요. 모공은 솔직히 확 줄진 않는데 화장 전에 쓰면 덜 뜨는 느낌. 250ml에 이 가격이면 괜찮네요.",
+     "answer": "'모공 수렴'이요. 효과만 있으면 바로 삽니다."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "처음엔 시원해서 좋았는데 며칠 쓰니까 볼이 따끔거리고 붉어졌어요. 알코올 향도 좀 나고요. 지성이어도 예민하면 조심하세요.",
-     "answer": "'쿨링'이 끌리긴 하는데 자극 없다는 문구가 같이 있었으면 더 믿었을 것 같아요."
+     "review": "쿨링감이 생각보다 세서 볼이 좀 따가웠어요. 알코올 들어간 느낌? 예민한 날엔 못 쓰겠네요.",
+     "answer": "'저자극 쿨링'이라고 써 있으면 끌렸을 텐데 지금은 자극이 걱정돼요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "세안하고 바로 화장솜으로 닦아내면 개운해요. 물처럼 쏙 스며들어요. 향도 은은하고 좋아요.",
+     "answer": "'물처럼 스며드는 산뜻함'이 끌려요. 지성은 흡수력이 제일 중요해요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "시원하긴 한데 보습은 거의 없어요. 겨울엔 속당김 와서 다른 거 덧발라야 해요. 그냥 무난.",
+     "answer": "'쿨링'보다 '수분 꽉 찬 수렴 토너'면 더 끌릴 듯요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "뉴브랜드라 반신반의했는데 괜찮아요. 피지 좀 잡아주고 메이크업 전에 쓰면 커버력 덜 무너져요. 가격은 살짝 아쉬움.",
+     "answer": "'화장 무너짐 잡는 토너' 같은 문구가 제일 끌려요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "운동하고 나서 쓰면 열감이 확 내려가요. 번들거림 없어서 지성한테 좋아요. 재구매 의사 있어요.",
+     "answer": "'열 오른 피부 즉시 쿨다운'이요. 딱 체감되는 표현이라서요."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "쓰고 며칠 지나서 좁쌀 올라왔어요. 모공 수렴 효과도 못 느꼈고요. 저랑 안 맞나 봐요.",
+     "answer": "'모공 수렴'은 너무 흔해서 별로 안 와닿아요. 차라리 임상 결과 보여주면 믿을 듯요."
     }
    ],
    "sensitive": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "피부가 예민해서 쿨링 토너는 좀 무서웠는데 따가움 없이 시원하기만 해요. 몇 주 썼는데 트러블 안 났고 모공도 좀 정돈된 느낌이에요. 250ml라 넉넉해서 가격도 괜찮아요.",
-     "answer": "'예민한 피부도 따갑지 않은 쿨링'이요. 저 같은 사람은 자극 없다는 말이 제일 먼저 눈에 들어와요."
+     "review": "피부가 예민해서 쿨링 제품은 좀 겁났는데 따가움 없이 시원하기만 해요. 화장솜으로 닦아내면 모공이 좀 정리돼 보여요.",
+     "answer": "'예민한 피부도 따갑지 않은 쿨링'이요. 민감성은 그게 제일 궁금하거든요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "바르자마자 화하긴 한데 볼 쪽이 살짝 화끈거리고 붉어졌어요. 성분표 보니 멘톨이랑 알코올이 앞쪽에 있더라고요. 모공 효과도 잘 모르겠고 건조해져요.",
-     "answer": "'무알코올·저자극 테스트 완료' 같은 문구가 있으면 끌렸을 거예요. 쿨링만 강조하는 건 오히려 겁나요."
+     "review": "바르자마자 화끈거리고 볼이 빨개졌어요. 멘톨 들어간 거 같은데 민감한 피부에는 안 맞네요. 순하지 않아요.",
+     "answer": "'저자극 테스트 완료' 같은 문구요. 근데 이 제품은 그 말 쓰면 안 될 듯요."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "여름에 쓰기 딱 좋은 시원함이에요. 자극은 거의 없는데 수분감은 좀 부족해서 뒤에 크림 꼭 발라요. 향은 은은해서 거슬리지 않아요.",
-     "answer": "'바르는 순간 -n도 쿨링, 모공 탄력 케어'처럼 즉각 느껴지는 효과를 숫자로 보여주는 게 제일 끌려요."
+     "review": "여름에 쓰기 딱 좋아요. 열감 올라올 때 바르면 진정되는 느낌이에요. 근데 보습은 좀 부족해서 크림 꼭 덧발라요.",
+     "answer": "'바르는 순간 -3도 열감 진정'처럼 숫자로 보여주는 게 끌려요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "할인할 때 샀는데 250ml라 넉넉하고 가성비 괜찮아요. 트러블 없이 잘 쓰고 있어요. 끈적임 없이 산뜻해요.",
+     "answer": "'대용량 250ml로 매일 넉넉하게'요. 토너는 팍팍 써야 해서요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "시원한 건 좋은데 모공 수렴 효과는 잘 모르겠어요. 알코올 냄새가 살짝 나서 성분표 다시 봤어요. 그냥 무난해요.",
+     "answer": "'무알코올 쿨링'이라고 써 있으면 바로 샀을 거예요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "향이 거의 없어서 좋아요. 민감한 편인데 자극은 없었고요. 모공은 즉각적으로 쫀쫀해지는 느낌 정도예요.",
+     "answer": "'무향료·민감 피부 맞춤 진정 토너'가 제일 끌려요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "피지 많은 T존에 바르니 화장이 덜 무너져요. 예민한 볼에도 따가움 없었어요. 재구매할게요.",
+     "answer": "'메이크업 전 모공 정리 쿨링 토너'요. 화장 지속력이 중요해서요."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "뉴브랜드라 반신반의했는데 생각보단 괜찮아요. 근데 2만원 넘으면 좀 비싼 느낌. 건조한 날엔 당겨요.",
+     "answer": "'피부과 테스트 완료 저자극'처럼 검증된 느낌의 문구가 신뢰가 가요."
     }
    ],
    "control": [
     {
      "rating": 4,
      "recommend": true,
-     "review": "지성 피부라 여름에 쓰기 좋았어요. 바르자마자 시원해지고 피지가 덜 올라오는 느낌이에요. 다만 모공이 확 줄었다기보다는 일시적으로 조여지는 정도예요.",
-     "answer": "'바르는 순간 -3℃ 쿨링'처럼 체감되는 숫자가 들어간 문구가 제일 끌려요."
+     "review": "바르자마자 시원해져서 여름 세안 후에 딱 좋았어요. 모공이 확 줄어든 건 아니지만 피지 번들거림이 덜해진 느낌이에요.",
+     "answer": "'바르는 순간 -3℃ 쿨링'처럼 체감 온도를 숫자로 보여주는 문구가 제일 끌려요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "쿨링감은 확실한데 건성인 저한테는 좀 당기는 느낌이 있었어요. 겨울엔 손이 잘 안 가네요.",
+     "answer": "'쿨링인데 당기지 않는' 같은 보습 강조 문구가 있으면 끌릴 것 같아요."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "지성 피부인데 화장 전에 쓰니까 모공 끼임이 확실히 줄었어요. 250ml라 넉넉하게 닦토로 쓰기도 좋아요.",
+     "answer": "'메이크업 전 30초, 모공 정리 끝'이라는 표현이 제일 와닿아요."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "복합성에 약간 민감한 편인데, 쿨링감이 생각보다 세서 볼 쪽이 살짝 화끈거렸어요. 성분에 멘톨이나 알코올이 들어 있는지 확인해 보고 사시는 게 좋아요.",
-     "answer": "'저자극 쿨링'이라는 말이 있으면 관심이 가는데, 진짜인지 테스트 결과도 같이 보여줬으면 좋겠어요."
+     "review": "민감성이라 그런지 처음 바를 때 살짝 화끈거렸어요. 멘톨 성분이 저랑은 안 맞는 것 같아요.",
+     "answer": "'민감 피부 테스트 완료'가 명확히 있어야 믿고 살 것 같아요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "뉴브랜드라 걱정했는데 향도 은은하고 산뜻해요. 21,000원에 250ml면 가성비 괜찮은 편이에요.",
+     "answer": "'열 오른 피부에 즉각 진정'이라는 문구가 가장 끌려요."
     },
     {
      "rating": 3,
      "recommend": true,
-     "review": "250ml에 21,000원이면 대용량이라 괜찮은데, 뉴브랜드라 처음엔 조금 망설였어요. 산뜻하게 쓰기엔 좋지만 보습은 약해서 뒤에 크림을 꼭 발라야 해요.",
-     "answer": "'모공 수렴 토너' 그 자체보다 '세안 후 3초 쿨링 결 정돈'처럼 사용 장면이 그려지는 표현이 더 끌려요."
+     "review": "시원한 건 좋은데 모공 수렴 효과는 솔직히 잘 모르겠어요. 운동 후에 쓰기엔 만족스러워요.",
+     "answer": "'운동 후 달아오른 피부를 위한 쿨다운 토너'가 제 상황에 맞아 끌려요."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "화장솜에 묻혀 콧볼 쪽에 팩처럼 올려두면 모공이 정돈돼 보여요. 끈적임 없이 빨리 흡수돼요.",
+     "answer": "'바르는 순간 쿨링, 쫀쫀하게 조이는 모공'처럼 즉각 체감 표현이 좋아요."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "무난하지만 비슷한 쿨링 토너가 많아서 재구매할 차별점은 잘 못 느꼈어요. 가격은 할인하면 살 만해요.",
+     "answer": "'모공 개선 임상 완료'처럼 근거 있는 문구가 감성 문구보다 끌려요."
     }
    ]
   },
@@ -1445,100 +3349,250 @@
     {
      "rating": 5,
      "recommend": true,
-     "review": "Finally a mineral SPF that doesn't make me look like a ghost! The tint blends right in on my light-medium skin, and it doesn't get greasy on my T-zone by midday. I've been wearing it alone on no-makeup days and it works fine as a light primer under foundation too.",
-     "answer": "Only if they changed the formula or the tint came out darker. At $32 for 50ml the price is reasonable for a mineral sunscreen."
+     "review": "Finally a mineral SPF that doesn't make me look like a ghost! The tint blends into my light-medium skin really well, and my T-zone doesn't turn into an oil slick by noon. I've been wearing it alone on no-makeup days.",
+     "answer": "Only if they changed the formula or the price went way up. At $32 it's a solid deal for a mineral SPF 50."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "Lightweight, sits nicely under foundation, and doesn't pill over my moisturizer. My cheeks are on the dry side and it didn't cling to the dry patches. No breakouts after three weeks, which is huge for me.",
+     "answer": "If they only offered one shade. I'm lucky it works for me, but I know that's a big deal for others."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "I like how it feels. It's lightweight and gives a nice soft finish, and my dry cheeks don't feel tight. The only downside is my nose and forehead get a little shiny after about 4 hours, so I have to blot. It hasn't broken me out, and that's a big deal for me with mineral formulas.",
-     "answer": "If I had fairer or deeper skin I'd be worried, because there's only one tint shade. I'd also skip it if it started causing clogged pores over time."
+     "review": "Really nice texture and the tint evens out redness a bit. It does get a little shiny on my nose by mid-afternoon, so I blot or powder over it. Overall a good everyday sunscreen.",
+     "answer": "The shine on my T-zone. If I found a mineral one that stays matte longer I'd probably switch."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "No white cast on me, which I was skeptical about. It has a faint earthy smell that fades quickly. Works fine with my routine and didn't irritate my sensitive spots around my nose.",
+     "answer": "50ml goes faster than you'd think if you apply the proper amount, so I'd hesitate if it's constantly out of stock."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "It's okay. The tint is a bit too warm/orange for my skin so I have to blend it down my neck. Texture is nice and not greasy, but nothing that blew me away.",
+     "answer": "The limited shade range. If there was a lighter option I'd rate it higher."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "The 'no white cast' claim is mostly true, but the tint is way too orange on me and it looks patchy over my dry spots. It also pilled when I layered it over my moisturizer. I gave it a few weeks but I keep going back to my old sunscreen.",
-     "answer": "The shade range. One tint can't work for everyone. The pilling with the rest of my skincare routine is a dealbreaker too."
+     "review": "I wanted to love this but it broke me out along my jawline after about a week. Feels a bit heavy on my oily areas too. Might work for drier skin types.",
+     "answer": "Breakouts, honestly. I can't keep using something that clogs my pores no matter how nice the tint is."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "This replaced my $50 sunscreen. Skin feels soft and not sticky, and it gives a natural glow-ish finish without looking greasy. Reapplying over makeup is surprisingly easy.",
+     "answer": "Nothing really, unless it started pilling with my other products. Price is fair."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "Claims no white cast but on my deep skin it definitely looks ashy and gray. Also pilled under my moisturizer. Returned it.",
+     "answer": "The 'no white cast' claim clearly wasn't tested on darker skin tones. I'd need a deeper shade to even consider it."
     }
    ],
    "dry": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "I've used this every morning for about three weeks and honestly I love it. My skin is really dry, especially now that it's winter, and this doesn't cling to dry patches or make them look flaky like most mineral sunscreens do. The tint blends right in with no white cast on my medium skin, and I skip foundation most days now. For $32 that's a win.",
-     "answer": "Only if they changed the formula or if the shade range doesn't work for my sister, since she's a lot deeper than me. If they kept it the same, I'd rebuy."
+     "review": "I finally found a mineral sunscreen that doesn't leave me looking like a ghost! The tint blends right into my light-medium skin, and it doesn't cling to my dry patches the way most mineral formulas do. I wear it alone on no-makeup days.",
+     "answer": "Honestly, only if they changed the formula. At $32 I'd rebuy it as long as it stays this hydrating."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "My skin is dry and sensitive, and I've used this every day for three weeks without any stinging or redness. It feels a little creamy going on and sets to a natural finish. My moisturizer underneath doesn't pill with it, which is a big deal for me.",
+     "answer": "If they only had a couple of shades I'd hesitate to recommend it to friends, but it works for me."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "Nice texture, and it really doesn't leave a white cast, which surprised me for a mineral SPF 50. It's a little drying by the end of the day, so I have to put a good moisturizer under it or my cheeks feel tight. No irritation on my sensitive skin, which is a big deal for me. Overall a solid daily sunscreen.",
-     "answer": "If I had to buy a separate heavy moisturizer just to wear it comfortably, I'd think twice about the total cost. A more hydrating version would make it a 5 for me."
+     "review": "Really nice texture and the no-white-cast claim is mostly true. In winter I have to put a heavier moisturizer on first, or it settles into the flaky spots around my nose. It's still one of the better mineral SPFs I've tried.",
+     "answer": "50ml goes fast if you apply the right amount, so the price per use might push me toward something cheaper."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "It's okay. The tint is a little too orange for my fair skin, but it sheers out after a few minutes. It's not drying, but it's not especially moisturizing either.",
+     "answer": "The shade match. If there were a lighter option, I'd buy it again without thinking."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "I like that it works as a light primer too, since my foundation goes on smoothly over it. It has a slight mineral smell that fades quickly. I haven't noticed any breakouts so far.",
+     "answer": "I'm wary of new brands. If reviews started mentioning formula changes or batch issues, I'd stop."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "I wanted to love this, but on my dry skin it settled into my flaky areas around my nose and looked patchy by midday. There's no white cast, but the tint came out a bit orange on my fair skin. It didn't break me out, so it might work better for normal or oily skin.",
-     "answer": "The shade match and the way it clings to dry patches are what stop me. If there were a lighter shade and a more moisturizing finish, I'd try it again."
+     "review": "No white cast is true, but it clung to every dry patch on my cheeks and looked cakey by midday. I tried it over different moisturizers and it still went patchy. It might work better on normal skin.",
+     "answer": "The texture on dry skin. I'd rather pay a bit more for a mineral SPF that actually feels hydrating."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I have deep skin and usually avoid mineral sunscreens completely, but this one actually disappears on me. There's no gray tint, and it feels comfortable all day even in cold weather. I was surprised how good it is for the price.",
+     "answer": "Nothing really, unless it sells out all the time. I'd buy two at once."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "My skin started itching and got little red bumps after about a week. I have very reactive, dry skin, so maybe it's just me, but I had to stop using it. Everyone's skin is different, so it could still be worth a try.",
+     "answer": "My reaction already stopped me. I'd need to know exactly which ingredient caused it before trying it again."
     }
    ],
    "normal": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "Honestly the best mineral sunscreen I've tried. Zero white cast on my medium skin, and the tint evens me out enough that I skip foundation on most days. It feels light and doesn't pill under makeup. For $32 I'm really happy with it.",
-     "answer": "Only if they changed the formula or the tint got darker or lighter. Right now nothing would stop me from repurchasing."
+     "review": "Finally a mineral SPF that doesn't make me look like a ghost. The tint blends right in on my light-medium skin, and it leaves a soft, slightly dewy finish. I've been skipping foundation on most days.",
+     "answer": "Only if they changed the formula or the price went way up. At $32 it's a fair deal for how much I use it."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "Lightweight, no greasy feel, and it sits nicely under makeup without pilling. My skin feels moisturized all day. No breakouts after three weeks.",
+     "answer": "A limited shade range would stop me from recommending it to friends, but it works great for me."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "Nice lightweight texture and it really doesn't leave a white cast like most mineral ones do. My normal skin stays comfortable, but by midday my T-zone gets a little shiny. The tint is slightly too warm for me, though it blends out fine. It's good, just not perfect.",
-     "answer": "There's only one shade, so if you're very fair or deep it might not match. I'd want more shade options before I buy it for my sister."
+     "review": "Really nice texture and it doesn't leave a white cast. It's a little shiny by midday, so I blot around my T-zone. Overall a solid daily sunscreen.",
+     "answer": "If I wanted a fully matte finish I'd probably look somewhere else."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "Blends easily, and the tint evens out redness a bit. The scent is very faint, which I like. 50ml goes faster than I expected since you need a good amount for real SPF coverage.",
+     "answer": "How fast I go through it. $32 every month or so adds up."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "The 'no white cast' claim is mostly true, but the tint is too orange on my fair skin. Texture is fine and it's moisturizing. I just can't wear it without a weird color mismatch along my jawline.",
+     "answer": "Having only one tint shade. If they added lighter options I'd try it again."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I've tried so many mineral sunscreens, and this is the first one I actually look forward to putting on. It feels like a light skin tint and my skin looks healthy and glowy. Didn't sting my eyes either.",
+     "answer": "Honestly, nothing. Maybe if it was sold out all the time."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "I wanted to love this, but it settled into the dry patches around my nose, and after a couple weeks my skin felt kind of tight. There's no white cast, but the tint oxidized a bit orange on me by the afternoon. I have normal skin and never had trouble with sunscreens before. I'm going back to my old one.",
-     "answer": "The drying feeling and the color shift. For $32 from a brand I don't know, I'd want a sample first before buying the full size."
+     "review": "It looked great right after I put it on, but it settled into my fine lines and around my nose after a few hours. It also felt a bit drying by the end of the day, which is weird for my normal skin. Not for me.",
+     "answer": "The drying effect and patchiness. I'd rather pay a bit more for something that wears well."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "Good everyday SPF for the price. No white cast on my medium-tan skin, though it's slightly lighter than my tone. Comfortable to wear and didn't break me out.",
+     "answer": "If it oxidized or caused breakouts over time I'd stop buying. So far so good."
     }
    ],
    "oily": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "Finally a mineral sunscreen that doesn't make me look like a ghost! The tint blends right into my medium skin and it sets down to a soft finish instead of a greasy one. I've worn it alone and under foundation and it hasn't pilled. My T-zone still gets a little shiny by mid-afternoon, but that happens with everything.",
-     "answer": "If they don't add more shades. The tint works for me, but I can see it being too dark or too light for a lot of people."
+     "review": "Finally a mineral sunscreen that doesn't turn me into a ghost! The tint blends right in on my medium skin and it actually controls shine better than my chemical one. I wear it alone on no-makeup days.",
+     "answer": "Only if they changed the formula or the shade range got smaller. At $32 it's a fair price for what you get."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I was nervous because mineral sunscreens usually break me out, but no new breakouts after 3 weeks. It feels lightweight and sets to a soft matte finish. Makeup goes on smoothly over it too.",
+     "answer": "If it started causing clogged pores down the line, I'd stop buying it. That's my dealbreaker with any sunscreen."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "I like it overall. It's light and doesn't feel heavy on my oily skin, and there's no white cast like the ad says. I took off a star because it gets kind of shiny on my nose after a few hours and I have to blot. It hasn't broken me out at all, which is a big deal for me.",
-     "answer": "The shine. If I could find something with the same coverage that stays matte longer, I'd probably switch."
+     "review": "Really nice tint and no white cast at all, which is rare. I do get a little greasy around my T-zone by mid-afternoon, so I blot once a day. Overall it's a solid daily SPF.",
+     "answer": "If I found a cheaper option that stays matte longer, I'd probably switch."
     },
     {
      "rating": 2,
      "recommend": false,
-     "review": "I really wanted to love this, but about two weeks in I started getting little bumps along my jawline and chin. The texture is thick going on, and by lunch my face looked like an oil slick. The tint is nice and it really doesn't leave a white cast, but that doesn't help much if it breaks me out.",
-     "answer": "Breakouts. Anything that clogs my pores is a hard no, no matter how pretty the finish is."
+     "review": "The 'no white cast' claim is true but the tint is way too light and orange-y for my deeper skin. It also pilled when I put it over my moisturizer. Not for me.",
+     "answer": "Only having one shade. If they made a deeper tint I might try again."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "This has replaced my primer AND my sunscreen. It blurs my pores a little and my foundation lasts longer on top. There's no smell, which I love.",
+     "answer": "Honestly nothing, unless they stop selling it. The 50ml goes fast, though, so I wish there was a bigger size."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "Good protection, and I didn't burn during an outdoor weekend. It's a little thick at first, but once you work it in it settles down. I knocked off one star because it takes some effort to blend evenly.",
+     "answer": "The 50ml size for $32 feels small for daily use. If the price went up, I'd look elsewhere."
+    },
+    {
+     "rating": 1,
+     "recommend": false,
+     "review": "I broke out along my jawline and chin within a week of using this. It also left me super shiny by lunchtime. I returned it.",
+     "answer": "Breakouts, period. I won't rebuy anything that makes my acne worse, no matter how nice the tint is."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "Pretty impressed for a newer brand. It feels light, doesn't sting my eyes, and the tint evens out my redness a bit. It's not totally matte, but it's manageable for oily skin.",
+     "answer": "If it oxidized or got darker on me over time, I'd stop buying it. So far it hasn't."
     }
    ],
    "control": [
     {
      "rating": 5,
      "recommend": true,
-     "review": "I have light-medium olive skin, and this is the first mineral SPF that didn't turn me gray. The tint blends out in seconds and evens out redness enough that I skip foundation on weekends. It's a little dewy, but it hasn't broken me out after three weeks of daily wear.",
-     "answer": "Only if they changed the formula or the price jumped a lot. At $32 for 50ml, it's in line with the other mineral sunscreens I've used."
+     "review": "I have fair, dry skin, and this is the first mineral SPF that didn't make me look ghostly. The tint melted right in and it feels a bit like a light skin tint, so I've stopped wearing foundation on most days. It doesn't pill under my moisturizer either.",
+     "answer": "Only a small shade range would stop me, because one tint can't suit everyone. Luckily it matched me."
     },
     {
-     "rating": 3,
+     "rating": 2,
      "recommend": false,
-     "review": "The texture is lovely and it does feel lightweight, but there's only one shade and it's too light for my deep skin. It leaves an ashy, slightly orange tone unless I rub it in very thoroughly. The protection seemed fine, since I didn't burn on a beach day.",
-     "answer": "The shade range. Until they release deeper tints, the 'no white cast' claim doesn't really apply to me."
+     "review": "I'm deep-toned, and on me the 'no white cast' claim isn't quite true. It leaves a grayish film, especially around my nose and hairline. The texture is nice, but I can't wear it without bronzer on top.",
+     "answer": "A single tint that isn't made for darker skin is a dealbreaker for me. I'd buy it again if they released deeper shades."
     },
     {
      "rating": 4,
      "recommend": true,
-     "review": "It's a solid daily sunscreen for my combination, acne-prone skin, and it didn't clog my pores. It does get shiny on my T-zone by mid-afternoon, so I have to blot or powder over it. It also pills a bit over some serums, but it works well over a simple moisturizer.",
-     "answer": "I'm hesitant because NewBrand is unknown to me and $32 is a lot for 50ml when I go through sunscreen fast. I'd want to see more reviews or a bigger size before I commit."
+     "review": "I have oily, acne-prone skin and expected zinc to break me out, but it hasn't. By midday it gets a little shiny, so I blot once. It works well under makeup.",
+     "answer": "$32 for 50ml is steep when I use it every day and go through it fast. A bigger size or a lower price would help."
+    },
+    {
+     "rating": 3,
+     "recommend": false,
+     "review": "It looks good at first, but it's thick and hard to spread evenly. I need a lot of product to get real SPF 50 coverage, and at that amount it looks a bit cakey. It's fine, but not special.",
+     "answer": "There are plenty of drugstore mineral tints that perform about the same for less. A new brand with no track record doesn't win me over at this price."
+    },
+    {
+     "rating": 5,
+     "recommend": true,
+     "review": "I have sensitive skin with rosacea, and this calms the redness while protecting me. There's no stinging and no fragrance that I can detect. It's now my daily go-to.",
+     "answer": "I'd only stop buying it if the formula changed or fragrance was added. I always check the ingredient list on new brands."
+    },
+    {
+     "rating": 3,
+     "recommend": true,
+     "review": "I have a medium olive complexion, and the tint runs slightly peachy on me, but it blends out acceptably. It holds up okay during a short run, though it isn't very sweat-resistant. It's decent for desk days.",
+     "answer": "It doesn't clearly say whether it's water-resistant or how long that lasts, and I need that for outdoor sports."
+    },
+    {
+     "rating": 4,
+     "recommend": true,
+     "review": "It has a nice satin finish and doesn't look greasy at all. Reapplying over makeup is a little tricky, but that's true of most creams. The packaging is sleek and travel-friendly.",
+     "answer": "I'd hesitate if I couldn't swatch it in store first, because tinted products are a gamble online."
+    },
+    {
+     "rating": 2,
+     "recommend": false,
+     "review": "It made my combination skin feel tight and dry by the afternoon, and it clung to dry patches. I also noticed it transferring onto my mask and collars. I gave up after three weeks.",
+     "answer": "Transfer and the drying feel are my main issues. Mixed reviews from people with my skin type would stop me before I bought it."
     }
    ]
   },
