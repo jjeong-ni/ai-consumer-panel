@@ -6,7 +6,7 @@ import time
 from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # web/ 폴더의 panel_core.py
-from panel_core import PERSONAS_KO, passcode_ok, run_panel, save_run  # noqa: E402
+from panel_core import PERSONAS_KO, compare_panel, passcode_ok, run_panel, save_run  # noqa: E402
 
 
 class handler(BaseHTTPRequestHandler):
@@ -17,6 +17,23 @@ class handler(BaseHTTPRequestHandler):
         market = "ko" if body.get("market") == "ko" else "us"   # 한국판(원화) / 세포라판(달러)
         if market == "ko" and not PERSONAS_KO:
             return self._send(400, {"error": "한국판 페르소나(data/personas_ko.json)가 아직 없어요"})
+        if body.get("mode") == "compare":   # 선택형 비교: 기획안 2~4개
+            plans = []
+            for pl in (body.get("plans") or [])[:4]:
+                if not isinstance(pl, dict) or not str(pl.get("product_name", "")).strip():
+                    continue
+                bf = pl.get("brief") if isinstance(pl.get("brief"), dict) else {}
+                plans.append({"product_name": str(pl["product_name"])[:200],
+                              "brief": {k: str(bf.get(k, "")).strip()[:150] for k in ("target", "ingredients", "texture", "claim", "diff") if str(bf.get(k, "")).strip()}})
+            if len(plans) < 2:
+                return self._send(400, {"error": "비교하려면 기획안이 2개 이상 필요해요"})
+            k = max(1, min(10, int(body.get("k", 8))))
+            t0 = time.time()
+            try:
+                votes = compare_panel(plans, k, bool(body.get("with_control", True)), market)
+            except Exception as e:
+                return self._send(502, {"error": f"AI 호출 실패: {type(e).__name__}"})
+            return self._send(200, {"mode": "compare", "plans": plans, "votes": votes, "seconds": round(time.time() - t0, 1)})
         product = {
             "market": market,
             "product_name": str(body.get("product_name", ""))[:400],

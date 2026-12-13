@@ -25,6 +25,12 @@ PERSONAS = json.loads((DATA / "personas.json").read_text(encoding="utf-8"))
 # 한국판(원화) 페르소나: results_ko/personas_ko.json 을 복사해 둔 것. 없으면 한국 모드는 꺼진다
 _KO = DATA / "personas_ko.json"
 PERSONAS_KO = json.loads(_KO.read_text(encoding="utf-8")) if _KO.exists() else {}
+# 발표 노트북에만 있는 원문(private/, git 제외)이 있으면 프롬프트는 원문 리뷰로 — 공개판 json 에는 요약만 둔다
+_KO_RAW = HERE.parent / "private" / "personas_ko_원문.json"
+if _KO_RAW.exists() and PERSONAS_KO:
+    for _k, _v in json.loads(_KO_RAW.read_text(encoding="utf-8")).items():
+        if _k in PERSONAS_KO:
+            PERSONAS_KO[_k]["sample_reviews"] = _v["sample_reviews"]
 
 SCHEMA = {
     "type": "object",
@@ -149,6 +155,51 @@ def run_panel(product: dict, k: int = 8, with_control: bool = True, market: str 
         return {seg: f.result() for seg, f in futs.items()}
 
 
+
+
+# ---------- 선택형 비교: 기획안 2~4개 중 "하나만 산다면?" → 피부 타입별 선호 점유율 ----------
+# 별점은 컨셉끼리 우열이 잘 안 갈린다(저장 결과 75팀 전부 8명 중 5~6명 추천) → 실제 컨셉 테스트처럼 고르게 한다
+def _plan_text(pl: dict, label: str, market: str) -> str:
+    bf = pl.get("brief") or {}
+    if market == "ko":
+        rows = [f"[{label}] {pl['product_name']}"] + [f"  {lab}: {bf[k]}" for k, lab in (("target", "타깃"), ("ingredients", "핵심 성분"), ("texture", "제형·사용감"), ("claim", "핵심 효능"), ("diff", "차별점")) if bf.get(k)]
+    else:
+        rows = [f"[{label}] {pl['product_name']}"] + [f"  {lab}: {bf[k]}" for k, lab in (("target", "Target"), ("ingredients", "Key ingredients"), ("texture", "Texture"), ("claim", "Key claim"), ("diff", "Differentiator")) if bf.get(k)]
+    return "\n".join(rows)
+
+
+def ask_choice(client, plans: list, card: dict | None, k: int, market: str) -> list[dict]:
+    labels = [chr(65 + i) for i in range(len(plans))]
+    schema = {"type": "object", "properties": {"votes": {"type": "array", "items": {
+        "type": "object", "properties": {"choice": {"type": "string", "enum": labels + ["none"]}, "reason": {"type": "string"}},
+        "required": ["choice", "reason"], "additionalProperties": False}}}, "required": ["votes"], "additionalProperties": False}
+    body = "\n\n".join(_plan_text(p, l, market) for p, l in zip(plans, labels))
+    if market == "ko":
+        system = persona_system_ko(card) if card else CONTROL_SYSTEM_KO
+        user = (f"출시 전 신제품 기획안 {len(plans)}개입니다.\n\n{body}\n\n"
+                f"패널 {k}명이 각자 이 중 **하나만 산다면** 무엇을 고를지 정하세요(끌리는 게 없으면 none). "
+                "가격은 비슷하다고 보고, 내 피부에 맞는지·효과·사용감으로만 고르세요. 각자 고른 이유를 1~2문장 한국어로.")
+    else:
+        system = persona_system(card) if card else CONTROL_SYSTEM
+        user = (f"Here are {len(plans)} unreleased product concepts.\n\n{body}\n\n"
+                f"Have {k} panel members each pick the ONE they would buy (or none). Assume similar prices; decide on skin fit, results and texture only. Give each reason in 1-2 sentences.")
+    resp = client.beta.messages.create(
+        model=MODEL, max_tokens=4000, betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        system=system, messages=[{"role": "user", "content": user}], cache_control={"type": "ephemeral"},
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}})
+    if resp.stop_reason == "refusal":
+        return []
+    return json.loads("".join(b.text for b in resp.content if b.type == "text"))["votes"]
+
+
+def compare_panel(plans: list, k: int = 8, with_control: bool = True, market: str = "ko") -> dict:
+    client = anthropic.Anthropic()
+    jobs = dict(PERSONAS_KO if market == "ko" else PERSONAS)
+    if with_control:
+        jobs["control"] = None
+    with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
+        futs = {seg: ex.submit(ask_choice, client, plans, card, k, market) for seg, card in jobs.items()}
+        return {seg: f.result() for seg, f in futs.items()}
 
 # ---------- 기획안 파일 읽기: 문서 글자 → 기획안 항목 + 마케팅 질문 ----------
 BRIEF_KEYS = ["product_name", "category", "volume", "price", "target", "ingredients", "texture", "claim", "diff"]
