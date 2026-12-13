@@ -113,6 +113,7 @@
   .askbar .acts { display: flex; flex-direction: column; gap: 10px; }
   .plan { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 12px 0 0; font-size: 17px; line-height: 1.45; color: #fff; } .plan:empty { display: none; } .plan dt { color: var(--dim); } .plan dd { margin: 0; }
   .askd .drop { display: block; margin: 4px 0 0; padding: 20px; border: 2px dashed #b9d6cd; border-radius: 20px; background: #f3fbf8; text-align: center; cursor: pointer; } .askd .drop b { display: block; font: 800 20px/1.3 var(--disp); } .askd .drop span { display: block; margin-top: 4px; font-size: 14px; color: #48615a; } .askd .drop.over { background: var(--tint); border-color: var(--ink2); }
+  .askd .samples { margin: 8px 0 0; font-size: 14px; color: #48615a; } .askd .samples a { color: var(--ink2); font-weight: 700; }
   .askd .readmsg { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: var(--ink2); } .askd .readmsg:empty { display: none; } .askd .readmsg.err { color: #b4472b; }
   .qs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .qs:empty { display: none; } .qs .t { width: 100%; font-size: 15px; color: var(--dim); }
   .qs button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: rgba(111, 242, 204, .14); color: #fff; font: 600 16px/1.35 Pretendard, system-ui, sans-serif; text-align: left; cursor: pointer; } .qs button.on { background: var(--mint); color: var(--ink); }
@@ -249,6 +250,7 @@
     <button type="button" class="x" id="ask-x" aria-label="닫기">×</button>
     <h2 id="ask-h">신제품 기획안 넣기</h2>
     <label class="drop" id="drop"><input type="file" id="f-file" accept=".docx,.pptx,.pdf,.txt,.md" hidden><b>기획안 파일 넣기</b><span>.docx · .pptx · .pdf · .txt — 끌어다 놓거나 눌러서 고르기. 읽으면 아래 항목과 마케팅 질문이 자동으로 채워져요</span></label>
+    <p class="samples">파일이 없으면 가상 기획안 예시를 받아 넣어 보세요: <a href="samples/가상기획안_01_주름_펩타이드표정주름세럼.docx" download>주름</a> · <a href="samples/가상기획안_02_리프팅_V라인리프팅괄사크림.docx" download>리프팅</a> · <a href="samples/가상기획안_03_수분_8중히알루론워터토너.docx" download>수분</a> · <a href="samples/가상기획안_04_보습_세라마이드장벽밤크림.docx" download>보습</a> · <a href="samples/가상기획안_05_탄력_PDRN콜라겐탄력앰플.docx" download>탄력</a> · <a href="samples/가상기획안_06_여드름_살리실산스팟진정젤.docx" download>여드름</a></p>
     <p class="readmsg" id="read-msg" role="status"></p>
     <div class="lb">분석 대상 시장</div>
     <div class="mk"><button type="button" data-m="ko">한국 시장 ₩</button><button type="button" data-m="us">글로벌 시장 $ <small>세포라</small></button></div>
@@ -321,6 +323,9 @@ const setMood = (el, m) => { const p = el.querySelector(".mouth"); p.style.d = `
 let raf = 0;
 addEventListener("pointermove", e => { if (raf || CALM) return; raf = requestAnimationFrame(() => { raf = 0; $$("section.on .ch").forEach(c => { const r = c.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 160); c.style.setProperty("--px", x / d * 7 * k + "px"); c.style.setProperty("--py", y / d * 8 * k + "px"); }); }); });
 
+// 팀 결정(12/12): 가격 이야기가 든 리뷰는 근거 예시에서 뺀다 (panel_core.PRICE_WORDS 와 같은 규칙)
+const PRICE_WORDS = /쿠폰|저렴|비싸|가격|가성비|할인|세일|\d[\d,]*\s*원|price|cheap|expensive|pricey|\$\d|sale|coupon|value for/i;
+const noPrice = a => { const k = a.filter(r => !PRICE_WORDS.test(r)); return k.length ? k : a.slice(0, 1); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const price = p => p.price_krw != null ? Math.round(p.price_krw).toLocaleString("ko-KR") + "원" : "$" + p.price_usd;
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -401,7 +406,7 @@ function setMode(m) {
         <div class="hero">${ko ? `<small>유독 많이 말한다, ${esc(lift[0][0])}</small>${lift[0][1].toFixed(1)}배` : `<small>실제 리뷰 평균 별점</small>${c.avg_rating.toFixed(2)}`}</div>
         <div class="bl">${list.map(([t, v]) => `<div style="--w:${v / mx * 100}%"><span>${topic(t)}</span><span>${ko ? v.toFixed(1) + "배" : Math.round(v * 100) + "%"}</span></div>`).join("")}</div>
         <footer><span>리뷰 ${c.n_reviews.toLocaleString()}건 · 가상 인물</span><button>${h ? "고민·리뷰" : "리뷰 보기"}</button></footer></div>
-      <div class="face b" inert>${h ? `<h3>${NAME[s]}의 고민 <em>팀의 가정</em></h3><dl class="hyp"><dt>Pain</dt><dd>${h.pain}</dd><dt>Needs</dt><dd>${h.needs}</dd><dt>Wants</dt><dd>${h.wants}</dd><dt>톤</dt><dd>${h.tone}</dd></dl>` : ""}<h3>근거가 된 실제 리뷰</h3>${c.sample_reviews.map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${m === "ko" ? `별점 ${c.avg_rating} (세포라 기준 추정)` : `추천률 ${Math.round(c.recommend_rate * 100)}%`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
+      <div class="face b" inert>${h ? `<h3>${NAME[s]}의 고민 <em>팀의 가정</em></h3><dl class="hyp"><dt>Pain</dt><dd>${h.pain}</dd><dt>Needs</dt><dd>${h.needs}</dd><dt>Wants</dt><dd>${h.wants}</dd><dt>톤</dt><dd>${h.tone}</dd></dl>` : ""}<h3>근거가 된 실제 리뷰</h3>${noPrice(c.sample_reviews).map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${m === "ko" ? `별점 ${c.avg_rating} (세포라 기준 추정)` : `추천률 ${Math.round(c.recommend_rate * 100)}%`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
 
   if (m === "ko") {
     const rows = segs.flatMap(s => Object.entries(liftOf(P[s])).slice(0, 2).map(([t, v]) => ({ l: `${SKIN[s]} ${topic(t)}`, v, c: color(s) }))).sort((a, b) => b.v - a.v).slice(0, 6);
@@ -510,13 +515,18 @@ async function fileText(file) {
 const LABELS = { product_name: /^(제품명|상품명)/, category: /^(카테고리|제품 ?유형)/, volume: /^용량/, price: /^(판매가|가격|소비자가|정가)/, target: /^(타깃|타겟|주 ?고객|대상 ?고객)/,
   ingredients: /^(핵심 ?성분|주요 ?성분|성분)/, texture: /^(제형|사용감|텍스처)/, claim: /^(핵심 ?효능|소구|USP|효능)/i, diff: /^(차별점|차별화)/ };
 function ruleBrief(text) {   // AI 없이: "항목: 값" 줄을 찾아 채운다 + 기본 마케팅 질문
-  const o = {}; text.split(/\n+/).forEach(l => { const m = l.match(/^\s*[-•·]?\s*([^:：]{1,20})[:：]\s*(.+)$/); if (!m) return; const k = m[1].trim(); for (const [key, re] of Object.entries(LABELS)) if (!o[key] && re.test(k)) { o[key] = m[2].trim(); break; } });
+  const o = {}, L = text.split(/\n+/).map(x => x.trim()).filter(Boolean), put = (k, v) => { for (const [key, re] of Object.entries(LABELS)) if (!o[key] && re.test(k) && v) { o[key] = v.trim(); return true; } return false; };
+  L.forEach((l, i) => { const m = l.match(/^[-•·]?\s*([^:：]{1,20})[:：]\s*(.+)$/); if (m) put(m[1].trim(), m[2]);   // "타깃: 20대"
+    else if (l.length <= 12 && L[i + 1] && !/[:：]/.test(L[i + 1])) put(l, L[i + 1]); });   // 표: "타깃" 다음 칸에 값
+  if (!o.product_name) {   // 제품명 줄이 없으면: 제목처럼 보이는 첫 줄 → 그래도 없으면 파일 이름
+    const t = L.find(x => x.length >= 4 && x.length <= 60 && !/^※|^\d+\.|^(목차|개요|정보|분석)$/.test(x));
+    o.product_name = (t || "").replace(/^\[[^\]]*\]\s*/, "").trim() || (FNAME || "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "); }
   if (o.price) o.price = (o.price.replace(/,/g, "").match(/\d+(\.\d+)?/) || [""])[0];
-  const won = o.price ? (MODE === "ko" ? Number(o.price).toLocaleString("ko-KR") + "원" : "$" + o.price) : "이 가격";
-  o.questions = [`${won}이면 사 볼 의향이 있나요? 없다면 적당한 가격은?`, o.claim ? `‘${o.claim}’라는 말이 믿음이 가나요?` : "이 제품의 핵심 효능이 믿음이 가나요?", "이 제품을 사지 않는다면 가장 큰 이유는 무엇인가요?"];
+  o.questions = [o.claim ? `‘${o.claim}’라는 말이 믿음이 가나요?` : "이 제품의 핵심 효능이 믿음이 가나요?", o.ingredients ? `${o.ingredients.split(/[,，]/)[0].trim()}이(가) 내 피부에 맞을 것 같나요? 걱정되는 점은?` : "내 피부 타입에도 맞을 것 같나요? 걱정되는 점은?", "이 제품을 사지 않는다면 가장 큰 이유는 무엇인가요?"];
   return o;
 }
-async function readPlanFile(file) {
+let FNAME = "";
+async function readPlanFile(file) { FNAME = file.name;
   const msg = (t, err) => { $("read-msg").textContent = t; $("read-msg").classList.toggle("err", !!err); };
   try {
     msg(`“${file.name}” 읽는 중…`); const text = (await fileText(file)).trim();

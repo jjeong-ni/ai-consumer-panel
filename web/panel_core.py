@@ -8,6 +8,7 @@
 """
 import base64
 import json
+import re
 import os
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -58,10 +59,20 @@ def persona_system(card: dict) -> str:
         f"- average price of products they review: ${card['avg_price_usd']}",
         f"- what they talk about most (topic: share): {card['top_topics']}",
         "- real example reviews:",
-        *[f"  * {r}" for r in card["sample_reviews"]],
+        *[f"  * {r}" for r in samples(card)],
         "Write like these people: same concerns, same tone, same strictness. Different panel members may disagree.",
     ]
     return "\n".join(lines)
+
+
+# 팀 결정(12/12): 리뷰에서 가격 이야기는 뺀다 — 피부에 맞는지·효과·사용감으로만 평가하게
+PRICE_WORDS = re.compile(r"쿠폰|저렴|비싸|가격|가성비|할인|세일|\d[\d,]*\s*원|price|cheap|expensive|pricey|\$\d|sale|coupon|value for", re.I)
+NO_PRICE_KO = "리뷰에는 가격·할인·가성비 이야기를 쓰지 말고, 내 피부에 맞는지·효과·사용감만 쓰세요."
+NO_PRICE_US = "Do not discuss price, discounts or value for money in the reviews; focus on skin fit, results and texture."
+
+
+def samples(card: dict) -> list[str]:
+    return [r for r in card["sample_reviews"] if not PRICE_WORDS.search(r)] or card["sample_reviews"][:1]
 
 
 # ---------- 한국판 (노트북 03_가상패널_검증_한국 과 같은 프롬프트 — tools/make_korea_notebooks.py) ----------
@@ -80,7 +91,7 @@ def persona_system_ko(card: dict) -> str:
     if card.get("avg_rating"):
         src = " (비슷한 리뷰를 쓴 세포라 소비자의 별점으로 추정)" if "추정" in card.get("rating_source", "") else ""
         lines.append(f"- 평균 별점{src}: {card['avg_rating']} / 5, 별점 분포: {card.get('rating_dist', '-')}")
-    lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in card["sample_reviews"]],
+    lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in samples(card)],
               "이 사람들처럼 같은 관심사·같은 말투(구어체, 짧은 문장)로 쓰세요. 패널끼리 의견이 달라도 됩니다."]
     return "\n".join(lines)
 
@@ -95,7 +106,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
         brand = f" ({product['brand_name']})" if product.get("brand_name") else ""
         user = (f"신제품 컨셉: {product['product_name']}{brand} / 가격 {int(product['price_krw']):,}원.\n"
                 + "".join(f"{lab}: {bf[key]}\n" for key, lab in (("target", "타깃"), ("ingredients", "핵심 성분"), ("texture", "제형·사용감"), ("claim", "핵심 효능(소구점)"), ("diff", "차별점")) if bf.get(key))
-                + f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요.")
+                + f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요. " + NO_PRICE_KO)
         if q:
             user += f"\n그리고 각자 이 질문에 자기 입장에서 1~2문장으로 답하세요(answer): {q}"
     else:
@@ -104,7 +115,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
             f"Product: {product['product_name']} by {product['brand_name']}, ${product['price_usd']}.\n"
             + "".join(f"{lab}: {bf[key]}\n" for key, lab in (("target", "Target"), ("ingredients", "Key ingredients"), ("texture", "Texture"), ("claim", "Key claim"), ("diff", "Differentiator")) if bf.get(key))
             + f"Imagine {k} different panel members each bought and used it for a few weeks. "
-            "For each, give a star rating (1-5), whether they recommend it, and a 2-4 sentence review in English."
+            "For each, give a star rating (1-5), whether they recommend it, and a 2-4 sentence review in English. " + NO_PRICE_US
         )
         if q:
             user += f"\nAlso have each answer this question in 1-2 sentences from their own point of view (answer): {q}"
@@ -161,7 +172,7 @@ def read_brief(text: str, market: str = "ko") -> dict:
             "price = 판매가 숫자만(원 또는 달러, 없으면 빈 값), target = 타깃 고객, ingredients = 핵심 성분, "
             "texture = 제형·사용감, claim = 핵심 효능(소구점), diff = 경쟁 제품 대비 차별점.\n"
             "questions = 이 기획안을 출시 전에 소비자 패널에게 확인해야 할 마케팅 질문 3개. "
-            "가격 수용도, 구매를 망설이게 할 점, 소구점의 설득력처럼 기획안의 약한 곳을 찌르고, 소비자가 1~2문장으로 답할 수 있게, 각 40자 이내.\n\n"
+            "핵심 효능(USP)의 설득력, 메커니즘·성분이 믿음이 가는지, 피부 타입별로 맞을지·걱정될 점처럼 기획안의 약한 곳을 찌르고(가격 질문은 하지 않는다), 소비자가 1~2문장으로 답할 수 있게, 각 40자 이내.\n\n"
             f"--- 기획안 ---\n{text[:12000]}")
     resp = client.beta.messages.create(
         model=MODEL, max_tokens=1500, betas=["server-side-fallback-2026-07-01"], fallbacks="default",

@@ -16,6 +16,7 @@ OUT = ROOT / "web" / "data" / "demo_results.json"
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int)
 ap.add_argument("--k", type=int, default=8, help="팀당 가상 소비자 수")
+ap.add_argument("--plans", action="store_true", help="web/samples 가상 기획안 6개(타깃·성분·효능 포함)를 저장 결과에 더한다")
 ap.add_argument("--redo", action="store_true", help="팀당 k명보다 적은 저장 결과를 k명으로 다시 돌려 그 자리에 바꿔 넣는다")
 args = ap.parse_args()
 
@@ -87,6 +88,18 @@ if args.redo:   # 기존 저장 결과(12/10 것 포함)를 같은 제품·질�
         data[i] = {"product": d["product"], "results": results, "time": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "model": panel_core.MODEL}
         json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         done += 1; print(f"   바꿈 ({time.time() - t:.0f}초, 팀당 {min(len(v) for v in results.values())}명)", flush=True)
+if args.plans:   # 가상 기획안 6개: 화면에서 파일을 넣었을 때와 같은 모양(제품명 (카테고리 용량) + brief)
+    sys.path.insert(0, str(ROOT / "tools")); from make_sample_briefs import PLANS
+    for pl in PLANS:
+        product = {"market": KO, "product_name": f"{pl['name']} ({pl['cat']} {pl['vol']})", "brand_name": "뉴브랜드", "question": pl["hyp"][0], "price_krw": pl["price"],
+                   "brief": {"target": pl["target"], "ingredients": pl["ingredients"], "texture": pl["texture"], "claim": pl["claim"], "diff": pl["diff"]}}
+        if key(product) in have: continue
+        t = time.time(); print(f"- (기획안) {pl['theme']} {pl['name']} …", flush=True)
+        results = panel_core.run_panel(product, args.k, True, KO)
+        if not all(results.values()): print("   ! 빈 답이 있어 저장 안 함"); continue
+        data.append({"product": product, "results": results, "time": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "model": panel_core.MODEL})
+        json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        have.add(key(product)); print(f"   저장 ({time.time() - t:.0f}초)", flush=True)
 for m, idea, cat, vol, price, q in CONCEPTS:
     product = {"market": m, "product_name": f"{idea} ({cat} {vol})", "brand_name": "뉴브랜드" if m == KO else "NewBrand", "question": q,
                **({"price_krw": price} if m == KO else {"price_usd": price})}
