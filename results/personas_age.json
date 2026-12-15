@@ -1,0 +1,150 @@
+{
+ "age20": {
+  "segment": "age20",
+  "segment_ko": "10·20대",
+  "n_reviews": 2120,
+  "avg_rating": 4.48,
+  "rating_dist": {
+   "1": 0.05,
+   "2": 0.03,
+   "3": 0.04,
+   "4": 0.13,
+   "5": 0.74
+  },
+  "recommend_rate": 0.866,
+  "top_topics": {
+   "여드름·트러블": 0.57,
+   "보습·건조": 0.51,
+   "모공·피부 결": 0.33,
+   "자극·민감": 0.32,
+   "주름·탄력": 0.29
+  },
+  "distinctive_topics": {
+   "여드름·트러블": 1.41,
+   "자극·민감": 1.06,
+   "유분·번들거림": 1.06
+  },
+  "sample_reviews_en": [
+   "staple product ! im in my 20’s and this is the perfect moisturizer for all ages. its so light yet hydrating and it doesnt break me out (i have sensitive acne-prone skin)",
+   "This product is one of my favorite on a lifetime. With this product you can see instant results. I’m 17 and I struggle with acne and this product is a life savior honestly.",
+   "I am 29 and for the past 3 months my face has erupted in hormonal acne. This has not helped at all. Instead my skin has become super itchy since I’ve started using this product for approx 3 weeks. No improvement in skin."
+  ],
+  "sample_reviews": [
+   "가벼운데 촉촉하고, 예민한 여드름 피부인데도 뒤집어지지 않아요.",
+   "여드름으로 고생 중인데 바로 효과가 보여서 정말 고마운 제품이에요.",
+   "석 달째 호르몬성 여드름이 났는데 전혀 도움이 안 됐고, 3주 쓰는 동안 오히려 가려워졌어요."
+  ],
+  "sample_reviews_kind": "번역·요약"
+ },
+ "age30": {
+  "segment": "age30",
+  "segment_ko": "30대",
+  "n_reviews": 2460,
+  "avg_rating": 4.51,
+  "rating_dist": {
+   "1": 0.04,
+   "2": 0.04,
+   "3": 0.04,
+   "4": 0.1,
+   "5": 0.77
+  },
+  "recommend_rate": 0.877,
+  "top_topics": {
+   "보습·건조": 0.53,
+   "여드름·트러블": 0.4,
+   "주름·탄력": 0.36,
+   "모공·피부 결": 0.36,
+   "자극·민감": 0.29
+  },
+  "distinctive_topics": {
+   "주름·탄력": 1.07,
+   "향": 1.04,
+   "유분·번들거림": 1.02
+  },
+  "sample_reviews_en": [
+   "I use this product to give my skin a smooth surface. I am in my early 30’s and this product has helped me with the fine lines around my mouth. It is hydrating and it gives the skin a quick pick me upper.",
+   "I am 39 with deep acne scaring and wrinkles. I am new to skincare and tried this on a whim.  I truly had instant results and my skin looks healthier after 8 long weeks battling the virus.",
+   "This does help with my dark circles but it also exaggerated all of my fine lines around my eyes which made me look significantly older. I am 30 years old and I have very good skin and I want to keep it that way."
+  ],
+  "sample_reviews": [
+   "입가 잔주름에 도움이 됐고, 촉촉하면서 피부에 바로 생기가 돌아요.",
+   "깊은 여드름 흉터와 주름이 있는데 바로 효과를 느꼈고 피부가 건강해 보여요.",
+   "다크서클엔 도움이 되는데 눈가 잔주름이 도드라져서 더 나이 들어 보였어요."
+  ],
+  "sample_reviews_kind": "번역·요약"
+ },
+ "age40": {
+  "segment": "age40",
+  "segment_ko": "40대",
+  "n_reviews": 1690,
+  "avg_rating": 4.6,
+  "rating_dist": {
+   "1": 0.03,
+   "2": 0.03,
+   "3": 0.03,
+   "4": 0.11,
+   "5": 0.79
+  },
+  "recommend_rate": 0.906,
+  "top_topics": {
+   "보습·건조": 0.52,
+   "모공·피부 결": 0.35,
+   "주름·탄력": 0.34,
+   "자극·민감": 0.28,
+   "여드름·트러블": 0.27
+  },
+  "distinctive_topics": {
+   "흡수·가벼움": 1.18,
+   "잡티·피부 톤": 1.11,
+   "향": 1.08
+  },
+  "sample_reviews_en": [
+   "I am in my late 40s and concerned about loss of elasticity; volume. Really enjoyed this creams. Texture is thick but fast absorbing. Skin feels sculpted and tighter. Not greasy. Substantial.",
+   "Lightweight, smells nice, and absorbs easily. I typically use anti-aging creams which have more of a firming effect. I didn’t feel that with this one; I think it’s designed for younger skin (I’m 40).",
+   "Got this as a sample. It hydrates well but it left a very shiny finish & it felt sticky on the skin. I’m 40 with skin prone to acne. Also the fragrance was too intense for me."
+  ],
+  "sample_reviews": [
+   "탄력이 걱정이었는데 제형은 도톰해도 빨리 흡수되고, 피부가 탄탄해진 느낌이에요.",
+   "가볍고 향도 좋고 잘 흡수되는데 탄력 효과는 못 느꼈어요. 더 어린 피부용 같아요.",
+   "보습은 되는데 번들거리고 끈적여요. 향도 저한텐 너무 강했어요."
+  ],
+  "sample_reviews_kind": "번역·요약"
+ },
+ "age50": {
+  "segment": "age50",
+  "segment_ko": "50대 이상",
+  "n_reviews": 1185,
+  "avg_rating": 4.64,
+  "rating_dist": {
+   "1": 0.03,
+   "2": 0.02,
+   "3": 0.03,
+   "4": 0.1,
+   "5": 0.82
+  },
+  "recommend_rate": 0.914,
+  "top_topics": {
+   "보습·건조": 0.46,
+   "모공·피부 결": 0.28,
+   "주름·탄력": 0.25,
+   "눈가": 0.2,
+   "자극·민감": 0.2
+  },
+  "distinctive_topics": {
+   "눈가": 1.21,
+   "보습·건조": 1.17,
+   "잡티·피부 톤": 1.14
+  },
+  "sample_reviews_en": [
+   "I LOVE this. I have only been using this for about a week. I can already see the difference.  I am 53. I wake up with puffy and it accents my fine lines that have started. I is this and poof in about 5 minutes i look human again.",
+   "This is great for an overall moisturizer.  I’m in my 50’s and  still needed an eye cream.   A little goes a long way.  Goes on like water - weighless - doesn’t interfere with my Bare Minerals makeup.",
+   "I am in my 60s and for the first time I have bags under my eyes. This product was not the successful on my bags. They were still visible by the time I got to work. I would guess this product would work on younger skin."
+  ],
+  "sample_reviews": [
+   "아침마다 눈가가 부어 잔주름이 도드라졌는데, 바르고 5분쯤이면 가라앉아요.",
+   "전체 보습용으로 좋고 물처럼 가벼워 화장도 안 밀려요. 그래도 아이크림은 따로 필요했어요.",
+   "눈 밑 처짐이 처음 생겼는데 효과를 못 봤어요. 더 젊은 피부에 맞을 것 같아요."
+  ],
+  "sample_reviews_kind": "번역·요약"
+ }
+}

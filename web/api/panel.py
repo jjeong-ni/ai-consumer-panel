@@ -14,6 +14,7 @@ class handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         if not passcode_ok(str(body.get("passcode", ""))):
             return self._send(401, {"error": "시연 비밀번호가 맞지 않아요"})
+        axis = "age" if body.get("axis") == "age" else "skin"   # 피부 타입별 / 나이대별 패널
         market = "ko"   # 12/15: 세포라판·한국판을 합친 패널 하나(한국어·원화)
         if market == "ko" and not PERSONAS_KO:
             return self._send(400, {"error": "페르소나(data/personas_ko.json)가 아직 없어요"})
@@ -30,12 +31,13 @@ class handler(BaseHTTPRequestHandler):
             k = max(1, min(10, int(body.get("k", 8))))
             t0 = time.time()
             try:
-                votes = compare_panel(plans, k, bool(body.get("with_control", True)), market)
+                votes = compare_panel(plans, k, bool(body.get("with_control", True)), market, axis)
             except Exception as e:
                 return self._send(502, {"error": f"AI 호출 실패: {type(e).__name__}"})
-            return self._send(200, {"mode": "compare", "plans": plans, "votes": votes, "seconds": round(time.time() - t0, 1)})
+            return self._send(200, {"mode": "compare", "axis": axis, "plans": plans, "votes": votes, "seconds": round(time.time() - t0, 1)})
         product = {
             "market": market,
+            "axis": axis,
             "product_name": str(body.get("product_name", ""))[:400],
             "brand_name": str(body.get("brand_name", ""))[:60],
         }
@@ -54,7 +56,7 @@ class handler(BaseHTTPRequestHandler):
         k = max(1, min(10, int(body.get("k", 8))))
         t0 = time.time()
         try:
-            results = run_panel(product, k, bool(body.get("with_control", True)), market)
+            results = run_panel(product, k, bool(body.get("with_control", True)), market, axis)
         except Exception as e:
             return self._send(502, {"error": f"AI 호출 실패: {type(e).__name__}"})
         saved = None

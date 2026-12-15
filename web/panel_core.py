@@ -31,6 +31,9 @@ if _KO_RAW.exists() and PERSONAS_KO:
     for _k, _v in json.loads(_KO_RAW.read_text(encoding="utf-8")).items():
         if _k in PERSONAS_KO:
             PERSONAS_KO[_k]["sample_reviews"] = _v["sample_reviews"]
+# 나이대 패널(12/15): 세포라 리뷰 본문에서 글쓴이가 스스로 밝힌 나이로 묶은 것 — tools/age_personas.py
+_AGE = DATA / "personas_age.json"
+PERSONAS_AGE = json.loads(_AGE.read_text(encoding="utf-8")) if _AGE.exists() else {}
 # 12/15 합치기: 한 패널이 세포라 리뷰(별점·관심사)와 한국 리뷰(말투·관심사)를 함께 근거로 쓴다. 민감성은 세포라에 분류가 없어 한국 리뷰만
 for _k, _v in PERSONAS_KO.items():
     if _k in PERSONAS:
@@ -89,7 +92,26 @@ def samples(card: dict) -> list[str]:
 CONTROL_SYSTEM_KO = "당신은 한국 온라인몰에서 화장품을 사는 소비자 패널입니다."
 
 
+def persona_system_age(card: dict) -> str:
+    return "\n".join([
+        f"당신은 한국 온라인몰에서 화장품을 사는 {card['segment_ko']} 소비자 패널입니다. 피부 타입은 패널마다 다릅니다.",
+        f"세포라 리뷰에서 자기 나이가 {card['segment_ko']}라고 밝힌 실제 리뷰 {card['n_reviews']:,}건의 특징을 따르세요.",
+        f"- 평균 별점: {card['avg_rating']} / 5, 별점 분포: {card['rating_dist']}, 추천 비율: {card['recommend_rate']:.0%}",
+        f"- 자주 말하는 주제(리뷰 중 언급 비율): {card['top_topics']}",
+        f"- 다른 나이대보다 더 많이 말하는 것(배수): {card['distinctive_topics']}",
+        "- 실제 리뷰 예시(영어):", *[f"  * {r}" for r in card["sample_reviews_en"]],
+        "이 사람들과 같은 관심사로, 한국어 구어체 짧은 문장으로 쓰세요. 나이를 일부러 내세우지 말고, 패널끼리 의견이 달라도 됩니다."])
+
+
+def jobs_of(market: str, axis: str) -> dict:
+    if axis == "age" and PERSONAS_AGE:
+        return dict(PERSONAS_AGE)
+    return dict(PERSONAS_KO if market == "ko" else PERSONAS)
+
+
 def persona_system_ko(card: dict) -> str:
+    if card["segment"].startswith("age"):
+        return persona_system_age(card)
     lines = [f"당신은 한국 온라인몰에서 화장품을 사는 {card['segment_ko']} 피부 소비자 패널입니다.",
              f"실제 {card['segment_ko']} 피부 리뷰에서 나온 특징을 따르세요.",
              f"[한국 리뷰 {card['n_reviews']:,}건]",
@@ -156,9 +178,9 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
     return reviews
 
 
-def run_panel(product: dict, k: int = 8, with_control: bool = True, market: str = "us") -> dict:
+def run_panel(product: dict, k: int = 8, with_control: bool = True, market: str = "us", axis: str = "skin") -> dict:
     client = anthropic.Anthropic()  # 키는 Vercel 환경변수 ANTHROPIC_API_KEY
-    jobs = dict(PERSONAS_KO if market == "ko" else PERSONAS)
+    jobs = jobs_of(market, axis)
     if with_control:
         jobs["control"] = None
     with ThreadPoolExecutor(max_workers=len(jobs)) as ex:  # 5개를 동시에 → 시연 대기 시간 단축
@@ -203,9 +225,9 @@ def ask_choice(client, plans: list, card: dict | None, k: int, market: str) -> l
     return json.loads("".join(b.text for b in resp.content if b.type == "text"))["votes"]
 
 
-def compare_panel(plans: list, k: int = 8, with_control: bool = True, market: str = "ko") -> dict:
+def compare_panel(plans: list, k: int = 8, with_control: bool = True, market: str = "ko", axis: str = "skin") -> dict:
     client = anthropic.Anthropic()
-    jobs = dict(PERSONAS_KO if market == "ko" else PERSONAS)
+    jobs = jobs_of(market, axis)
     if with_control:
         jobs["control"] = None
     with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
