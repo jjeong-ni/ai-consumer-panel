@@ -31,6 +31,10 @@ if _KO_RAW.exists() and PERSONAS_KO:
     for _k, _v in json.loads(_KO_RAW.read_text(encoding="utf-8")).items():
         if _k in PERSONAS_KO:
             PERSONAS_KO[_k]["sample_reviews"] = _v["sample_reviews"]
+# 12/15 합치기: 한 패널이 세포라 리뷰(별점·관심사)와 한국 리뷰(말투·관심사)를 함께 근거로 쓴다. 민감성은 세포라에 분류가 없어 한국 리뷰만
+for _k, _v in PERSONAS_KO.items():
+    if _k in PERSONAS:
+        _v["sephora"] = {x: PERSONAS[_k][x] for x in ("n_reviews", "avg_rating", "rating_dist", "recommend_rate", "top_topics")}
 
 SCHEMA = {
     "type": "object",
@@ -87,17 +91,24 @@ CONTROL_SYSTEM_KO = "당신은 한국 온라인몰에서 화장품을 사는 소
 
 def persona_system_ko(card: dict) -> str:
     lines = [f"당신은 한국 온라인몰에서 화장품을 사는 {card['segment_ko']} 피부 소비자 패널입니다.",
-             f"실제 {card['segment_ko']} 피부 리뷰 {card['n_reviews']:,}건에서 나온 특징을 따르세요.",
+             f"실제 {card['segment_ko']} 피부 리뷰에서 나온 특징을 따르세요.",
+             f"[한국 리뷰 {card['n_reviews']:,}건]",
              f"- 자주 말하는 주제(비중): {card['top_topics']}"]
     dist = card.get("distinctive_aspects") or card.get("distinctive_topics")
     if dist:
         lines.append(f"- 다른 피부 타입보다 유독 많이 말하는 것(배수): {dist}")
     if card.get("sentiment"):
         lines.append(f"- 감성 비율: {card['sentiment']}")
-    if card.get("avg_rating"):
+    us = card.get("sephora")
+    if card.get("avg_rating") and not us:   # 세포라의 실제 별점이 있으면 추정값 대신 그걸 쓴다
         src = " (비슷한 리뷰를 쓴 세포라 소비자의 별점으로 추정)" if "추정" in card.get("rating_source", "") else ""
         lines.append(f"- 평균 별점{src}: {card['avg_rating']} / 5, 별점 분포: {card.get('rating_dist', '-')}")
-    lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in samples(card)],
+    lines += ["- 실제 리뷰 예시:", *[f"  * {r}" for r in samples(card)]]
+    if us:
+        lines += [f"[세포라 리뷰 {us['n_reviews']:,}건, 같은 피부 타입]",
+                  f"- 실제 평균 별점: {us['avg_rating']} / 5, 별점 분포: {us['rating_dist']}, 추천 비율: {us['recommend_rate']:.0%}",
+                  f"- 자주 말하는 주제(비중): {us['top_topics']}"]
+    lines += [
               "이 사람들처럼 같은 관심사·같은 말투(구어체, 짧은 문장)로 쓰세요. 패널끼리 의견이 달라도 됩니다."]
     return "\n".join(lines)
 
@@ -105,7 +116,7 @@ def persona_system_ko(card: dict) -> str:
 def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = None, k: int = 3, market: str = "us") -> list[dict]:
     q = str(product.get("question") or "").strip()
     """product: {product_name, brand_name, price_usd 또는 price_krw}. card=None 이면 대조군(근거 없는 AI).
-    market="ko" 면 한국어 프롬프트 + 원화 (한국판 페르소나)."""
+    market="ko" 면 한국어 프롬프트 + 원화 (대시보드가 쓰는 합친 패널). "us" 는 검증 노트북과 같은 영어 프롬프트."""
     bf = product.get("brief") or {}
     if market == "ko":
         system = persona_system_ko(card) if card else CONTROL_SYSTEM_KO

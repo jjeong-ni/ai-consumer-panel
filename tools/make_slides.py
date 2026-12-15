@@ -10,7 +10,7 @@ import fitz  # PyMuPDF
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "slides"
 # 대시보드 화면 슬라이드 → (탭, 시장)
-DASH = {4: ("how", "us"), 7: ("live", "ko"), 8: ("live", "ko"), 10: ("valid", "ko"), 12: ("biz", "ko")}
+DASH = {4: ("how", "ko"), 7: ("live", "ko"), 8: ("live", "ko"), 10: ("valid", "ko"), 12: ("biz", "ko")}
 # PPT n장 바로 뒤에 끼워 넣는 대시보드 장 → (탭, 시장, 파일로 열 때 보일 캡처). 5장 페르소나 → 2 패널 소개
 EXTRA = {5: [("panel", "ko", "x_panel.jpg")]}
 

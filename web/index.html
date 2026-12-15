@@ -192,7 +192,6 @@
   <nav id="tabs" aria-label="시연 순서">
     <button data-t="how"><i>1</i>작동 원리</button><button data-t="panel"><i>2</i>패널 소개</button><button data-t="live"><i>3</i>라이브 테스트</button><button data-t="runs"><i>4</i>테스트 기록</button><button data-t="valid"><i>5</i>얼마나 맞나</button><button data-t="biz"><i>6</i>회사에서 쓰는 법</button>
   </nav>
-  <div class="mode" id="mode" role="group" aria-label="데이터 버전"><button data-m="us">세포라판 $</button><button data-m="ko">한국판 ₩</button></div>
 </header>
 <div id="mock" class="panelmsg" hidden>화면 확인용 가짜 데이터입니다. 실제 분석 결과가 아닙니다.</div>
 <main>
@@ -224,7 +223,13 @@
   <section id="runs"><div><div class="count" id="count"></div><h2>번의 테스트가<br>기록됐다</h2><p class="dim">한 번 돌릴 때마다 GitHub에 커밋 1개</p></div><div id="runs-out"></div></section>
 
   <section id="valid">
-    <div class="us-only">
+    <div>
+      <h2 id="ko-h"></h2>
+      <p class="lead">한국 리뷰에서 다른 피부 타입보다 유독 많이 말하는 것. 전체 리뷰가 1배, 15건 이상만.</p>
+      <div class="race" id="r-lift" style="--h:38px"></div>
+      <div class="duo" id="ko-rate"><div class="box"><h3>별점 추정이 맞나</h3><div class="dim" id="rk"></div><div class="race" id="r-knn"></div></div><div class="box"><h3>한국 리뷰에 붙여 보니</h3><div class="dim">표현별 추정 별점 (한국 공개 데이터에는 별점이 없다)</div><div class="race" id="r-ko"></div></div></div>
+    </div>
+    <div style="margin-top:72px">
       <h2>별점은 평균값이 이겼다</h2>
       <p class="lead" id="lead"></p>
       <div class="race" id="r-mae" aria-label="별점 오차"></div>
@@ -233,12 +238,6 @@
         <div class="box"><h3>무엇을 말하나</h3><div class="dim">토픽 분포 거리 평균, 짧을수록 가깝다</div><div class="race" id="r-js"></div></div>
         <div class="box" id="voice-card"><h3>말투가 닮았나</h3><div class="dim">실제 리뷰와의 유사도, 길수록 닮았다</div><div class="race" id="r-voice"></div></div>
       </div>
-    </div>
-    <div class="ko-only" hidden>
-      <h2 id="ko-h"></h2>
-      <p class="lead">다른 피부 타입보다 유독 많이 말하는 것. 전체 리뷰가 1배, 15건 이상만.</p>
-      <div class="race" id="r-lift" style="--h:38px"></div>
-      <div class="duo" id="ko-rate"><div class="box"><h3>별점 추정이 맞나</h3><div class="dim" id="rk"></div><div class="race" id="r-knn"></div></div><div class="box"><h3>한국 리뷰에 붙여 보니</h3><div class="dim">표현별 추정 별점 (한국 공개 데이터에는 별점이 없다)</div><div class="race" id="r-ko"></div></div></div>
     </div>
   </section>
 
@@ -259,15 +258,12 @@
     <label class="drop" id="drop"><input type="file" id="f-file" accept=".docx,.pptx,.pdf,.txt,.md" multiple hidden><b>기획안 파일 넣기</b><span>.docx · .pptx · .pdf · .txt — 끌어다 놓거나 눌러서 고르기(여러 개 넣으면 비교 테스트). 읽으면 아래 항목과 마케팅 질문이 자동으로 채워져요</span></label>
     <p class="samples">파일이 없으면 가상 기획안 예시를 받아 넣어 보세요: <a href="samples/가상기획안_01_주름_펩타이드표정주름세럼.docx" download>주름</a> · <a href="samples/가상기획안_02_리프팅_V라인리프팅괄사크림.docx" download>리프팅</a> · <a href="samples/가상기획안_03_수분_8중히알루론워터토너.docx" download>수분</a> · <a href="samples/가상기획안_04_보습_세라마이드장벽밤크림.docx" download>보습</a> · <a href="samples/가상기획안_05_탄력_PDRN콜라겐탄력앰플.docx" download>탄력</a> · <a href="samples/가상기획안_06_여드름_살리실산스팟진정젤.docx" download>여드름</a></p>
     <p class="readmsg" id="read-msg" role="status"></p>
-    <div class="lb">분석 대상 시장</div>
-    <div class="mk"><button type="button" data-m="ko">한국 시장 ₩</button><button type="button" data-m="us">글로벌 시장 $ <small>세포라</small></button></div>
     <label class="lb" for="f-name">제품명·한 줄 컨셉</label>
     <textarea name="product_name" id="f-name" rows="3" autocomplete="off" spellcheck="false" placeholder="예: 홈케어 디바이스 사용 후 피부 진정을 위한 아줄렌 앰플"></textarea>
     <div class="g3">
       <label class="lb">카테고리<input type="text" name="category" id="f-cat" list="cats" placeholder="앰플"></label>
       <label class="lb">용량<input type="text" name="volume" id="f-vol" placeholder="30ml"></label>
-      <label class="lb us-only">판매가 ($)<input type="number" name="price_usd" value="38" min="1" max="500"></label>
-      <label class="lb ko-only" hidden>판매가 (원)<input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000"></label>
+      <label class="lb">판매가 (원)<input type="number" name="price_krw" value="28000" min="1000" max="1000000" step="1000"></label>
     </div>
     <div class="g2">
       <label class="lb">타깃<input type="text" name="b_target" id="f-target" maxlength="150" placeholder="예: 20대 지성·트러블 피부"></label>
@@ -349,15 +345,13 @@ const OFF = window.__DATA || null;
 const get = async f => { const k = f.replace(/^data\//, "").replace(/\.json$/, ""); if (OFF) return OFF[k] ?? null;
   try { const r = await fetch(f); return r.ok ? await r.json() : null; } catch { return null; } };
 
-// 세포라판(달러) / 한국판(원화) — 주소에 ?m=ko 를 붙이면 한국판으로, #live 를 붙이면 그 화면으로 열린다
+// 세포라 리뷰 + 한국 리뷰를 합친 패널 하나(12/15). 주소에 #live 를 붙이면 그 화면으로 열린다
 const MODES = {
-  us: { name: "새 제품 컨셉 (리뷰 데이터가 영어라 영어 권장)", product: "Ceramide Barrier Gel Cream – lightweight, fragrance-free, 50ml", brand: "NewBrand",
-        limits: ["세포라 영어 리뷰어를 닮은 패널이다", "조사를 대체하지 않고, 조사 전에 거른다"] },
   ko: { name: "새 제품 컨셉", product: "지성·트러블 피부를 위한 가벼운 세라마이드 수분 젤 50ml", brand: "뉴브랜드",
         brief: { target: "20대 지성·트러블 피부", ingredients: "세라마이드 NP, 판테놀", texture: "끈적임 없는 워터 젤", claim: "유분 없이 속까지 촉촉", diff: "지성용인데 장벽 성분으로 속건조까지 잡음" },
-        limits: ["피부 타입을 리뷰에 밝힌 사람만 잡힌다", "별점은 세포라 기준 추정이다", "조사를 대체하지 않고, 조사 전에 거른다"] },
+        limits: ["피부 타입을 밝힌 리뷰어만 잡힌다", "브랜드·가격대 차이는 반영하지 않는다", "조사를 대체하지 않고, 조사 전에 거른다"] },
 };
-let MODE = new URLSearchParams(location.search).get("m") === "ko" ? "ko" : (localStorage.getItem("panel-mode") || "us");
+const MODE = "ko";   // 저장 결과·서버가 쓰는 값(한국어·원화)
 let liveDone; const LIVE_P = new Promise(r => liveDone = r);   // AI 호출 가능 여부 확인이 끝나면 풀린다
 let TAB = "home", LIVE = null, BUSY = false, SHOWN = null, PLAN = null;   // PLAN: 등록한 기획안(있어야 테스트 가능)   // LIVE: 이 주소에서 AI를 부를 수 있나 (null = 확인 중)
 let D = {};
@@ -378,29 +372,23 @@ function show(t) {
 }
 const go = (t, e) => { if ($(t) && t !== TAB) swap(() => show(t), e); };
 $$("[data-t]:not(body)").forEach(b => b.onclick = e => go(b.dataset.t, e));
-$$("#mode button").forEach(b => b.onclick = e => { if (b.dataset.m !== MODE && !BUSY) swap(() => setMode(b.dataset.m), e); });
 addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, dialog")) return; if (e.key === "0") return $$(".brand")[0].click(); const b = /^[1-6]$/.test(e.key) && $$("#tabs button")[e.key - 1]; if (b) return b.click();
   // → / ← : 홈 → 1 → … → 6 순서로 넘기기 (발표 슬라이드 안에 넣었을 때는 슬라이드 넘기기가 우선이라 끔)
   if (window.parent === window && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !document.querySelector("dialog[open]")) { const order = ["home", ...$$("#tabs button").map(x => x.dataset.t)], j = order.indexOf(TAB) + (e.key === "ArrowRight" ? 1 : -1); if (order[j]) { e.preventDefault(); go(order[j]); } } });
 
 const segsOf = P => ORDER.filter(s => s in P);
-const panelOf = () => MODE === "ko" ? D.PK : D.P;
+const panelOf = () => D.PK;   // 세포라 근거는 c.us 에 붙어 있다(시작할 때 합침)
+const nOf = c => c.n_reviews + (c.us ? c.us.n_reviews : 0);
 const liftOf = c => c.distinctive_aspects || c.distinctive_topics || {};
 const race = (el, rows, max, fmt = v => v.toFixed(2)) => $(el).innerHTML = rows.map((r, i) => `<div><span>${r.l}</span><i style="--w:${r.v / max * 100}%;--c:${r.c};--i:${i}${r.f ? `;color:${r.f}` : ""}">${fmt(r.v)}</i></div>`).join("");
-const homeCount = () => count($("home-n"), Object.values(panelOf()).reduce((a, p) => a + p.n_reviews, 0), 0, 1600, 300, "건");
+const homeCount = () => count($("home-n"), Object.values(panelOf()).reduce((a, p) => a + nOf(p), 0), 0, 1600, 300, "건");
 
 function setMode(m) {
-  if (m === "ko" && !D.PK) m = "us";
-  MODE = m; localStorage.setItem("panel-mode", m);
-  const u = new URL(location); m === "ko" ? u.searchParams.set("m", "ko") : u.searchParams.delete("m"); history.replaceState(null, "", u);
-  $$("#mode button").forEach(b => { b.classList.toggle("on", b.dataset.m === m); b.setAttribute("aria-pressed", b.dataset.m === m); });
-  $$(".us-only").forEach(e => e.hidden = m !== "us"); $$(".ko-only").forEach(e => e.hidden = m !== "ko");
-  $$(".us-only input, .ko-only input").forEach(i => i.disabled = i.closest("[hidden]") !== null);
   const M = MODES[m], P = panelOf(), segs = segsOf(P);
   $("f-name").value = M.product; $("f-brand").value = M.brand; $("f-q").value = ""; $("f-cat").value = ""; $("f-vol").value = ""; fillBrief(M.brief || {}); PLAN = null; $("run").disabled = true;
-  $$(".askd .mk button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); nowShow("아직 등록한 기획안이 없어요", ""); planShow(null); QS = []; PLANS = []; qsShow(null); if ($("plans")) plansShow(); picks();
+  nowShow("아직 등록한 기획안이 없어요", ""); planShow(null); QS = []; PLANS = []; qsShow(null); if ($("plans")) plansShow(); picks();
   $("limits").innerHTML = M.limits.map(x => `<li>${x}</li>`).join("");
-  $("mock").hidden = !(m === "us" && D.mock);
+  $("mock").hidden = !D.mock;
   $("crowd").innerHTML = [...segs, "control"].map((s, i) => `<div style="--i:${i}">${ch(s)}</div>`).join("");
   if (TAB === "home") homeCount();
   idle();
@@ -412,8 +400,8 @@ function setMode(m) {
       <div class="face"><div class="pic">${ch(s)}</div><div class="row"><h2>${NAME[s]}</h2><span>${SKIN[s]}</span></div>
         <div class="hero">${ko ? `<small>유독 많이 말한다, ${esc(lift[0][0])}</small>${lift[0][1].toFixed(1)}배` : `<small>실제 리뷰 평균 별점</small>${c.avg_rating.toFixed(2)}`}</div>
         <div class="bl">${list.map(([t, v]) => `<div style="--w:${v / mx * 100}%"><span>${topic(t)}</span><span>${ko ? v.toFixed(1) + "배" : Math.round(v * 100) + "%"}</span></div>`).join("")}</div>
-        <footer><span>리뷰 ${c.n_reviews.toLocaleString()}건 · 가상 인물</span><button>${h ? "고민·리뷰" : "리뷰 보기"}</button></footer></div>
-      <div class="face b" inert>${h ? `<h3>${NAME[s]}의 고민 <em>팀의 가정</em></h3><dl class="hyp"><dt>Pain</dt><dd>${h.pain}</dd><dt>Needs</dt><dd>${h.needs}</dd><dt>Wants</dt><dd>${h.wants}</dd><dt>톤</dt><dd>${h.tone}</dd></dl>` : ""}<h3>근거가 된 실제 리뷰${c.sample_reviews_kind ? ` <em>${c.sample_reviews_kind}</em>` : ""}</h3>${noPrice(c.sample_reviews).map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${m === "ko" ? `별점 ${c.avg_rating} (세포라 기준 추정)` : `추천률 ${Math.round(c.recommend_rate * 100)}%`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
+        <footer><span>리뷰 ${nOf(c).toLocaleString()}건 · 가상 인물</span><button>${h ? "고민·리뷰" : "리뷰 보기"}</button></footer></div>
+      <div class="face b" inert>${h ? `<h3>${NAME[s]}의 고민 <em>팀의 가정</em></h3><dl class="hyp"><dt>Pain</dt><dd>${h.pain}</dd><dt>Needs</dt><dd>${h.needs}</dd><dt>Wants</dt><dd>${h.wants}</dd><dt>톤</dt><dd>${h.tone}</dd></dl>` : ""}<h3>근거가 된 실제 리뷰${c.sample_reviews_kind ? ` <em>${c.sample_reviews_kind}</em>` : ""}</h3>${noPrice(c.sample_reviews).map(r => `<blockquote>${esc(r)}</blockquote>`).join("")}<footer><span>${c.us ? `세포라 ${c.us.n_reviews.toLocaleString()} + 한국 ${c.n_reviews.toLocaleString()}건` : `한국 ${c.n_reviews.toLocaleString()}건 (세포라엔 민감성 분류 없음)`}</span><button>앞면</button></footer></div></div></article>`; }).join("");
 
   if (m === "ko") {
     const rows = segs.flatMap(s => Object.entries(liftOf(P[s])).slice(0, 2).map(([t, v]) => ({ l: `${SKIN[s]} ${topic(t)}`, v, c: color(s) }))).sort((a, b) => b.v - a.v).slice(0, 6);
@@ -429,7 +417,7 @@ $("cards").onclick = e => { const b = e.target.closest(".badge"); if (!b) return
 const actor = (s, inner = "", foot = "", at = 0, cls = "", off = true) => `<button type="button" class="actor ${cls}" data-s="${s}" style="--c:${color(s)};--at:${at}s" ${off ? "disabled" : ""}>${inner}<span class="pic">${ch(s)}</span>${foot}<span class="nm">${SKIN[s]}<small>${NAME[s]}</small></span></button>`;
 const team = () => [...segsOf(panelOf()), ...($("concept").with_control.checked ? ["control"] : [])];
 function say(t, err) { $("live-msg").textContent = t; $("live-msg").classList.toggle("err", !!err); }
-function idle() { SHOWN = null; $("cmpbox").hidden = true; $("stage").hidden = false; $$(".picks button").forEach(b => b.classList.remove("on")); $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(PLAN ? "기획안이 등록됐어요. ‘패널 테스트 시작’을 눌러 주세요" : "‘기획안 작성’으로 신제품 기획안을 먼저 등록해 주세요"); }
+function idle() { SHOWN = null; $("cmpbox").hidden = true; $("stage").hidden = false; $$(".picks button").forEach(b => b.classList.remove("on")); $("stage").className = "stage idle"; $("stage").innerHTML = team().map(s => actor(s)).join(""); say(PLAN ? "기획안이 등록됐어요. ‘패널 테스트 시작’을 눌러 주세요" : "‘기획안 넣기’로 신제품 기획안을 먼저 등록해 주세요"); }
 const BRIEF = [["target", "타깃"], ["ingredients", "핵심 성분"], ["texture", "제형·사용감"], ["claim", "핵심 효능"], ["diff", "차별점"]];
 function fillBrief(b) { const F = $("concept"); BRIEF.forEach(([k]) => F["b_" + k].value = b[k] || ""); }
 function planShow(p) { $("plan").innerHTML = p ? [["가격", price(p)], ...BRIEF.map(([k, l]) => [l, (p.brief || {})[k]])].filter(([, v]) => v).map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join("") : ""; }
@@ -463,7 +451,7 @@ function renderResult(d, msg) {
   const list = ORDER.filter(s => d.results[s] && d.results[s].length), gap = CALM ? 0 : .42; SHOWN = d;
   $("f-name").value = d.product.product_name; $("f-brand").value = d.product.brand_name; const F = $("concept");   // 저장된 결과를 열면 입력칸도 그 제품으로 맞춘다(입력과 결과가 어긋나 보이지 않게)
   F.category.value = ""; F.volume.value = ""; F.question.value = d.product.question || ""; fillBrief(d.product.brief || {}); nowShow(d.product.product_name, d.product.question); planShow(d.product); qsShow(PLAN && PLAN.product_name === d.product.product_name ? PLAN : null);
-  if (d.product.price_krw != null) F.price_krw.value = Math.round(d.product.price_krw); if (d.product.price_usd != null) F.price_usd.value = d.product.price_usd;
+  if (d.product.price_krw != null) F.price_krw.value = Math.round(d.product.price_krw);
   $("cmpbox").hidden = true; $("stage").hidden = false; $("stage").className = "stage"; $("stage").innerHTML = list.map((s, i) => { const r = [...d.results[s]].sort((a, b) => a.rating - b.rating)[0];
     return actor(s, `<span class="say"><span>${esc(r.answer || r.review)}</span></span>`, `<span class="score">0</span>`, i * gap, "hop", false); }).join("");
   list.forEach((s, i) => { const a = $$(".actor")[i], avg = mean(d.results[s].map(r => r.rating)); a.setAttribute("aria-label", `${SKIN[s]} 평균 ${avg.toFixed(1)}점, 모든 답 보기`); count(a.querySelector(".score"), avg, 1, 700, i * gap * 1000); setTimeout(() => a.isConnected && setMood(a, moodOf(avg)), i * gap * 1000 + 250); });
@@ -550,7 +538,7 @@ async function readPlanFile(file) { FNAME = file.name;
     if (!o) o = ruleBrief(text);
     const F = $("concept"); if (!o.product_name) throw new Error("제품명을 찾지 못했어요. 직접 적어 주세요");
     F.product_name.value = o.product_name; F.category.value = o.category || ""; F.volume.value = o.volume || "";
-    const pr = parseFloat(String(o.price || "").replace(/[^\d.]/g, "")); if (pr) (MODE === "ko" ? F.price_krw : F.price_usd).value = pr;
+    const pr = parseFloat(String(o.price || "").replace(/[^\d.]/g, "")); if (pr) F.price_krw.value = pr;
     fillBrief(o); QS = (o.questions || []).filter(Boolean).slice(0, 3); F.question.value = QS[0] || "";
     msg(""); F.requestSubmit();   // 바로 등록 → 화면에 '테스트할 기획안'과 질문이 뜬다
   } catch (err) { msg(err.message, true); }
@@ -582,7 +570,7 @@ function renderCompare(d) {   // 하나만 산다면? → 패널 4팀 선호 점
     <div class="tw"><table class="cmp"><tr><th>피부 타입</th>${L.map(l => `<th>${l}</th>`).join("")}<th>없음</th><th>가장 많이 고른 안의 이유</th></tr>
     ${segs.map(s => { const vs = d.votes[s], n = l => vs.filter(v => v.choice === l).length, top = [...L, "none"].sort((a, b) => n(b) - n(a))[0], why = vs.find(v => v.choice === top);
       return `<tr class="${s === "control" ? "ctl" : ""}"><td><b>${SKIN[s]}</b></td>${L.map(l => `<td>${n(l)}</td>`).join("")}<td>${n("none")}</td><td class="why">${top === "none" ? "없음" : top}: ${esc(why?.reason || "")}</td></tr>`; }).join("")}</table></div>
-    <p class="vnote">가격은 비슷하다고 보고 피부에 맞는지·효과·사용감으로만 고르게 했어요. 점유율이 낮은 안부터 보완하거나 거르고, 남은 1~2안만 실제 설문·FGI로 갑니다. ${Math.round(d.seconds)}초 · 회색 행은 리뷰 근거 없는 AI</p>`;
+    <p class="vnote">가격은 비슷하다고 보고 피부에 맞는지·효과·사용감으로만 고르게 했어요. 전체 순위보다 피부 타입마다 어떤 안이 갈리는지, 왜 안 골랐는지를 보세요. 회색 행(근거 없는 AI)과 순위가 같다면 리뷰 덕분에 나온 순위라고 볼 수 없어요. 최종 판단은 실제 설문·FGI로 합니다. ${Math.round(d.seconds)}초 · 회색 행은 리뷰 근거 없는 AI</p>`;
 }
 $("run").onclick = () => { if (PLAN && !BUSY) runTest(PLAN); };
 async function runTest(body) {
@@ -623,7 +611,7 @@ async function loadRuns() {
   try { const d = OFF ? null : await get("api/runs"); runs = d && d.storage ? d.runs : await publicRuns(); }
   catch { $("count").textContent = "?"; $("runs-out").innerHTML = '<div class="panelmsg">기록을 불러오지 못했어요. 인터넷 연결을 확인하고 이 메뉴를 다시 눌러 주세요.</div>'; $$("#tabs button")[3].onclick = e => TAB === "runs" ? loadRuns() : go("runs", e); return; }
   count($("count"), runs.length, 0, 700);
-  $("runs-out").innerHTML = runs.map((r, i) => `<article class="run" style="--i:${i}"><div class="meta"><span>${kst(r.time)}</span><span>${r.market === "ko" ? "한국판" : "세포라판"} ${esc(price(r.product))}</span><span>${esc(r.tester || "")}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub에서 보기</a></div><h3>${esc(r.product.product_name)}</h3>
+  $("runs-out").innerHTML = runs.map((r, i) => `<article class="run" style="--i:${i}"><div class="meta"><span>${kst(r.time)}</span><span>${esc(price(r.product))}</span><span>${esc(r.tester || "")}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub에서 보기</a></div><h3>${esc(r.product.product_name)}</h3>
     <div class="sc">${ORDER.filter(s => r.summary[s]).map(s => `<div style="--c:${color(s)}">${SKIN[s]}<b>${r.summary[s].avg_rating.toFixed(1)}</b></div>`).join("")}</div></article>`).join("") || '<div class="panelmsg">아직 기록이 없어요. 라이브 테스트를 한 번 돌리면 여기에 쌓입니다.</div>';
 }
 
@@ -632,7 +620,7 @@ async function loadRuns() {
   const start = location.hash.slice(1);
   const [P, S, J, E, V, STEPS, PK, RK, demo, H] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "rating_check_ko", "demo_results", "persona_assumptions"].map(n => get(`data/${n}.json`)));
   D = { P, PK, RK, H, demo: demo || [], mock: OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false) };
-  if (!PK) $("mode").hidden = true;
+  if (P) Object.keys(PK).forEach(s => { if (P[s]) PK[s].us = P[s]; });   // 세포라 근거 붙이기 (민감성은 세포라에 분류가 없음)
 
   // 작동 원리
   const names = Object.keys(STEPS), step = i => { const s = STEPS[names[i]], [h, ...rows] = s.example;
@@ -642,10 +630,10 @@ async function loadRuns() {
     $("s-code").innerHTML = html.split("\n").map((l, n) => `<span class="l" style="--n:${n}">${l || " "}</span>`).join(""); $("s-code").parentElement.scrollTop = 0; $("s-code").parentElement.style.fontSize = s.code.split("\n").length < 12 ? "20px" : ""; };
   $("flow").innerHTML = names.map((x, j) => `<button><i>${j + 1}</i>${esc(x.replace(/^\S\s/, ""))}</button>`).join(""); $$("#flow button").forEach((b, j) => b.onclick = () => step(j)); step(0);
 
-  // 검증 (세포라판)
+  // 검증: 채점은 합치기 전 세포라 패널(팀당 3명)로 했다 → 화면에도 적는다
   const L = ["우리 패널", "근거 없는 AI", "평균값 찍기"], C = ["var(--mint)", "var(--control)", "var(--ink)"], F = [, , "var(--mint)"];
   if (S) { const rows = k => S.map((r, i) => ({ l: L[i], v: r[k], c: C[i], f: F[i] })); race("r-mae", rows("평점 MAE"), .7); race("r-rec", rows("추천률 오차"), .25); }
-  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 데</b> 쓴다.`; }
+  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 데</b> 쓴다. <span class="dim">(채점은 한국 리뷰를 합치기 전 세포라 패널, 팀당 3명 기준)</span>`; }
   const j = J && J.find(r => r.skin_type === "평균"), v = V && V.find(r => r.skin_type === "평균");
   if (j) race("r-js", [{ l: L[0], v: j.persona, c: C[0] }, { l: L[1], v: j.control, c: C[1] }], .4);
   $("voice-card").hidden = !v; if (v) race("r-voice", [{ l: L[0], v: v.persona, c: C[0] }, { l: L[1], v: v.control, c: C[1] }, { l: "실제 사람끼리", v: v["사람(나머지 절반)"], c: C[2], f: F[2] }], 1);
@@ -656,7 +644,6 @@ async function loadRuns() {
 
   $("open-ask").onclick = () => { $("ask-dlg").showModal(); $("f-name").focus(); $("f-name").select(); };
   $("ask-x").onclick = () => $("ask-dlg").close(); $("ask-dlg").onclick = e => { if (e.target === $("ask-dlg")) $("ask-dlg").close(); };
-  $$(".askd .mk button").forEach(b => b.onclick = () => { if (b.dataset.m !== MODE && !BUSY) setMode(b.dataset.m); });
   setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");
   const st = OFF ? null : await get("api/runs?only=live");
   LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; liveDone(); $("go").disabled = false;   // 내 노트북 시연판은 비밀번호가 필요 없다

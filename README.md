@@ -12,13 +12,13 @@
 | `조사가이드_나연.md` · `조사/` | 나연 | **조사 담당** — 선행연구·한국 시장·업계 사례·데이터 근거·한계 (나연 + 나연의 Claude) |
 | `results/` | | 노트북 03 결과물을 여기에 넣는다 (personas_auto.json, panel_*.csv) |
 | `web/` | 정은 | ✅ **Vercel 판 = 최종(발표·시연·제출)** — HTML 대시보드 + 파이썬 서버 함수(`api/`) · https://ai-consumer-panel.vercel.app |
-| ↳ 한국판·원화 모드 | 정은 | 대시보드 오른쪽 위 **세포라판 · $ / 한국판 · ₩** 전환 (주소 `?m=ko`로 바로 열기). 한국 페르소나 `web/data/personas_ko.json` = `results_ko/personas_ko.json` 복사(`tools/sync.py`가 함께 복사) |
+| ↳ 합친 패널(12/15) | 정은 | 세포라판·한국판 전환을 없애고 **패널 하나**로 합침(세포라 + 한국 리뷰를 함께 근거로, 한국어·원화). 한국 페르소나 `web/data/personas_ko.json` = `results_ko/personas_ko.json` 복사(`tools/sync.py`가 함께 복사) |
 | `hf/` | 정은 | (참고용) **Hugging Face/Streamlit 판** — 10주차 방식으로도 구현해 봤다는 정도. Streamlit Community Cloud에 올라가 있음. 새 기능은 넣지 않음 |
 | `presenter/presenter.html` | 정은 | 발표자 화면 (6분 타이머 · 대본 · 클릭 안내 · 플랜 B), 인터넷 불필요 |
 | `tools/sync.py` | | `results/` → `web/data`, `hf/src/data` 로 복사·변환 + 단계별 코드(code_steps.json) 생성 |
 | `tools/build_offline.py` | | `dist/` 에 USB용 파일 2개: 대시보드_오프라인.html, 발표자화면.html |
 
-## 세포라판 vs 한국판
+## 분석·검증 노트북: 세포라판 vs 한국판
 | | 세포라판 (메인 검증) | 한국판 (한국 적용) |
 |---|---|---|
 | 데이터 | 세포라 스킨케어 리뷰 80만 건, CC BY 4.0 | HF 공개 한국어 화장품 리뷰 4.5만 건(라이선스 표기 없음 → 수업 과제용) 또는 우리가 모은 CSV |

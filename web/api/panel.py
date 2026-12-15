@@ -14,9 +14,9 @@ class handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         if not passcode_ok(str(body.get("passcode", ""))):
             return self._send(401, {"error": "시연 비밀번호가 맞지 않아요"})
-        market = "ko" if body.get("market") == "ko" else "us"   # 한국판(원화) / 세포라판(달러)
+        market = "ko"   # 12/15: 세포라판·한국판을 합친 패널 하나(한국어·원화)
         if market == "ko" and not PERSONAS_KO:
-            return self._send(400, {"error": "한국판 페르소나(data/personas_ko.json)가 아직 없어요"})
+            return self._send(400, {"error": "페르소나(data/personas_ko.json)가 아직 없어요"})
         if body.get("mode") == "compare":   # 선택형 비교: 기획안 2~4개
             plans = []
             for pl in (body.get("plans") or [])[:4]:
@@ -48,10 +48,7 @@ class handler(BaseHTTPRequestHandler):
         q = str(body.get("question", "")).strip()[:200]
         if q:
             product["question"] = q
-        if market == "ko":
-            product["price_krw"] = int(float(body.get("price_krw", 0) or 0))
-        else:
-            product["price_usd"] = float(body.get("price_usd", 0) or 0)
+        product["price_krw"] = int(float(body.get("price_krw", 0) or 0))
         if not product["product_name"]:
             return self._send(400, {"error": "제품 컨셉을 입력하세요"})
         k = max(1, min(10, int(body.get("k", 8))))
