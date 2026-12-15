@@ -60,21 +60,21 @@
     "리뷰수",
     "평균평점",
     "추천률",
-    "자주 말하는 토픽"
+    "유독 많이 말하는 토픽"
    ],
    [
     "건성",
-    "12,400",
-    "4.31",
-    "84%",
-    "보습, 각질, 자극"
+    "35,504",
+    "4.24",
+    "82%",
+    "건조·민감 1.79배"
    ],
    [
     "지성",
-    "9,800",
-    "4.12",
-    "79%",
-    "끈적임, 트러블, 모공"
+    "31,200",
+    "4.24",
+    "82%",
+    "여드름·트러블 1.69배"
    ]
   ],
   "what": "피부 타입(건성·지성·복합성·중성)별로 평점·추천률·가격·자주 말하는 토픽을 모은다.",
@@ -92,11 +92,11 @@
    ],
    [
     "평균 평점 · 추천률",
-    "4.31 · 84%"
+    "4.24 · 82%"
    ],
    [
     "자주 말하는 토픽",
-    "보습 31%, 각질 12%"
+    "효과 체감 21%, 건조·민감 14%"
    ],
    [
     "실제 리뷰 3개",
@@ -107,7 +107,7 @@
   "why": "'건성 소비자처럼 말해줘'만으로는 AI의 상상일 뿐이다. 실제 숫자와 실제 문장을 근거로 주어 행동을 데이터에 묶는다.",
   "where": "03_가상패널_검증.ipynb · panel_core.py",
   "ref": "11주차 페르소나 에이전트",
-  "code": "rng = random.Random(SEED)\n\ndef pick_reviews(g, n=3):\n    # 긍정 1 · 중립/혼합 1 · 부정 1 — 한쪽으로 치우친 카드를 막기 위해\n    out = []\n    for cond in [g.rating >= 5, g.rating.between(3, 4), g.rating <= 2]:\n        pool = g[cond & (g.review_text.str.len().between(80, 400))]\n        if len(pool): out.append(pool.sample(1, random_state=SEED).review_text.iloc[0])\n    return out[:n]\n\ndef build_card(skin, g):\n    topics = g.topic_label.value_counts(normalize=True).head(5)\n    return {\n        \"segment\": skin,\n        \"n_reviews\": int(len(g)),\n        \"avg_rating\": round(float(g.rating.mean()), 2),\n        \"recommend_rate\": round(float(g.is_recommended.mean()), 2),\n        \"avg_price_usd\": round(float(g.price_usd.mean()), 1),\n        \"rating_dist\": {int(k): round(float(v), 2) for k, v in g.rating.value_counts(normalize=True).sort_index().items()},\n        \"top_topics\": {k: round(float(v), 2) for k, v in topics.items()},\n        \"sample_reviews\": pick_reviews(g),\n    }\n\nif os.path.exists(\"personas.json\"):\n    PERSONAS = json.load(open(\"personas.json\", encoding=\"utf-8\"))\n    print(\"나연 카드 사용\")\nelse:\n    PERSONAS = {s: build_card(s, g) for s, g in train.groupby(\"skin_type\")}\n    json.dump(PERSONAS, open(\"personas_auto.json\", \"w\", encoding=\"utf-8\"), ensure_ascii=False, indent=2)\n    print(\"자동 카드 생성 → personas_auto.json\")\n\npd.DataFrame(PERSONAS).T[[\"n_reviews\", \"avg_rating\", \"recommend_rate\", \"avg_price_usd\", \"top_topics\"]]\n\n# ── 카드 → 시스템 프롬프트 (panel_core.py) ──\ndef persona_system(card: dict) -> str:\n    lines = [\n        f\"You are a simulated panel of Sephora shoppers with {card['segment']} skin.\",\n        f\"Your behaviour must follow this data from {card['n_reviews']:,} real reviews written by people with {card['segment']} skin:\",\n        f\"- average rating they give: {card['avg_rating']} / 5, rating distribution: {card['rating_dist']}\",\n        f\"- share who recommend the product they reviewed: {card['recommend_rate']:.0%}\",\n        f\"- average price of products they review: ${card['avg_price_usd']}\",\n        f\"- what they talk about most (topic: share): {card['top_topics']}\",\n        \"- real example reviews:\",\n        *[f\"  * {r}\" for r in card[\"sample_reviews\"]],\n        \"Write like these people: same concerns, same tone, same strictness. Different panel members may disagree.\",\n    ]\n    return \"\\n\".join(lines)\n"
+  "code": "rng = random.Random(SEED)\n\ndef pick_reviews(g, n=3):\n    # 긍정 1 · 중립/혼합 1 · 부정 1 — 한쪽으로 치우친 카드를 막기 위해\n    out = []\n    for cond in [g.rating >= 5, g.rating.between(3, 4), g.rating <= 2]:\n        pool = g[cond & (g.review_text.str.len().between(80, 400))]\n        if len(pool): out.append(pool.sample(1, random_state=SEED).review_text.iloc[0])\n    return out[:n]\n\ndef build_card(skin, g):\n    topics = g.topic_label.value_counts(normalize=True).head(5)\n    return {\n        \"segment\": skin,\n        \"n_reviews\": int(len(g)),\n        \"avg_rating\": round(float(g.rating.mean()), 2),\n        \"recommend_rate\": round(float(g.is_recommended.mean()), 2),\n        \"avg_price_usd\": round(float(g.price_usd.mean()), 1),\n        \"rating_dist\": {int(k): round(float(v), 2) for k, v in g.rating.value_counts(normalize=True).sort_index().items()},\n        \"top_topics\": {k: round(float(v), 2) for k, v in topics.items()},\n        \"sample_reviews\": pick_reviews(g),\n    }\n\nif os.path.exists(\"personas.json\"):\n    PERSONAS = json.load(open(\"personas.json\", encoding=\"utf-8\"))\n    print(\"나연 카드 사용\")\nelse:\n    PERSONAS = {s: build_card(s, g) for s, g in train.groupby(\"skin_type\")}\n    json.dump(PERSONAS, open(\"personas_auto.json\", \"w\", encoding=\"utf-8\"), ensure_ascii=False, indent=2)\n    print(\"자동 카드 생성 → personas_auto.json\")\n\npd.DataFrame(PERSONAS).T[[\"n_reviews\", \"avg_rating\", \"recommend_rate\", \"avg_price_usd\", \"top_topics\"]]\n\n# ── 카드 → 시스템 프롬프트 (panel_core.py) ──\ndef persona_system(card: dict) -> str:\n    lines = [\n        f\"You are a simulated panel of Sephora shoppers with {card['segment']} skin.\",\n        f\"Your behaviour must follow this data from {card['n_reviews']:,} real reviews written by people with {card['segment']} skin:\",\n        f\"- average rating they give: {card['avg_rating']} / 5, rating distribution: {card['rating_dist']}\",\n        f\"- share who recommend the product they reviewed: {card['recommend_rate']:.0%}\",\n        f\"- average price of products they review: ${card['avg_price_usd']}\",\n        f\"- what they talk about most (topic: share): {card['top_topics']}\",\n        \"- real example reviews:\",\n        *[f\"  * {r}\" for r in samples(card)],\n        \"Write like these people: same concerns, same tone, same strictness. Different panel members may disagree.\",\n    ]\n    return \"\\n\".join(lines)\n"
  },
  "⑤ 패널에게 묻기": {
   "easy": "배우들에게 처음 보는 신제품을 건네고, 각자 별점과 한 줄 평을 받아 온다.",
@@ -137,22 +137,22 @@
    ],
    [
     "페르소나 패널",
-    "작을수록 ✓",
+    "0.62",
     "리뷰 근거를 준 AI"
    ],
    [
     "대조군 AI",
-    "비교용",
-    "근거 없이 상상만 한 AI"
+    "0.65",
+    "근거 없이 답한 AI"
    ],
    [
     "기준선",
-    "비교용",
+    "0.29",
     "AI 없이 평균값만 찍기"
    ]
   ],
   "what": "숨겨 둔 실제 리뷰와 비교: 평점 오차(MAE), 추천률 오차, 토픽 분포 거리(JS). 근거 없는 AI(대조군)와 평균값 찍기(기준선)도 같이 잰다.",
-  "why": "'그럴듯하다'가 아니라 '실제와 얼마나 맞는가'를 숫자로 보여 주기 위해서. 대조군보다 나아야 리뷰 데이터를 쓴 의미가 있다.",
+  "why": "'그럴듯하다'가 아니라 '실제와 얼마나 맞는가'를 숫자로 보여 주기 위해서. 대조군과의 차이가 리뷰 데이터를 준 효과다. 별점은 평균값이 가장 정확했고, 그래서 패널은 걱정을 듣는 데 쓴다.",
   "where": "03_가상패널_검증.ipynb",
   "ref": "우리 팀 추가 (검증 설계)",
   "code": "agg = (syn.groupby([\"product_id\", \"skin_type\", \"mode\"])\n          .agg(syn_rating=(\"rating\", \"mean\"), syn_rec=(\"recommend\", \"mean\")).reset_index())\nev = agg.merge(cells[[\"product_id\", \"skin_type\", \"real_rating\", \"real_rec\", \"product_name\"]], on=[\"product_id\", \"skin_type\"])\nev[\"rating_err\"] = (ev.syn_rating - ev.real_rating).abs()\nev[\"rec_err\"] = (ev.syn_rec - ev.real_rec).abs()\n\nbase = cells.copy()\nbase[\"rating_err\"] = (base.skin_type.map({s: p[\"avg_rating\"] for s, p in PERSONAS.items()}) - base.real_rating).abs()\nbase[\"rec_err\"] = (base.skin_type.map({s: p[\"recommend_rate\"] for s, p in PERSONAS.items()}) - base.real_rec).abs()\n\nsummary = pd.DataFrame({\n    \"평점 MAE\": [ev[ev[\"mode\"] == \"persona\"].rating_err.mean(), ev[ev[\"mode\"] == \"control\"].rating_err.mean(), base.rating_err.mean()],\n    \"추천률 오차\": [ev[ev[\"mode\"] == \"persona\"].rec_err.mean(), ev[ev[\"mode\"] == \"control\"].rec_err.mean(), base.rec_err.mean()],\n}, index=[\"페르소나 패널\", \"대조군 AI\", \"기준선(평균값)\"]).round(3)\nsummary\n\n# ── 토픽 분포 비교 ──\nfrom sentence_transformers import SentenceTransformer\nfrom scipy.spatial.distance import jensenshannon\n\nemb = SentenceTransformer(\"all-MiniLM-L6-v2\")\ntr = train[~train.topic_label.astype(str).str.contains(\"Outlier|-1\", case=False)]\ntr = tr.groupby(\"topic_label\").head(300)   # 토픽당 최대 300개로 중심점 계산 (속도)\nE = emb.encode(tr.review_text.tolist(), normalize_embeddings=True, show_progress_bar=False)\nlabels = sorted(tr.topic_label.unique())\ncentroids = np.stack([E[(tr.topic_label == l).values].mean(0) for l in labels])\ncentroids /= np.linalg.norm(centroids, axis=1, keepdims=True)\n\ndef assign(texts):\n    v = emb.encode(list(texts), normalize_embeddings=True, show_progress_bar=False)\n    return [labels[i] for i in (v @ centroids.T).argmax(1)]\n\nreal = hold.merge(cells[[\"product_id\", \"skin_type\"]], on=[\"product_id\", \"skin_type\"])\nreal = real.assign(topic=assign(real.review_text), mode=\"real\")\nsyn[\"topic\"] = assign(syn.review)\n\ndef dist(d):\n    return d.topic.value_counts(normalize=True).reindex(labels, fill_value=0).values\n\njs = []\nfor skin in cells.skin_type.unique():\n    r = dist(real[real.skin_type == skin])\n    for mode in [\"persona\", \"control\"]:\n        js.append({\"skin_type\": skin, \"mode\": mode,\n                   \"JS거리\": jensenshannon(r, dist(syn[(syn.skin_type == skin) & (syn[\"mode\"] == mode)]), base=2)})\njs = pd.DataFrame(js).pivot(index=\"skin_type\", columns=\"mode\", values=\"JS거리\").round(3)\njs.loc[\"평균\"] = js.mean()\njs"

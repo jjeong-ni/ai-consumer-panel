@@ -644,15 +644,15 @@ async function loadRuns() {
   // 작동 원리
   const names = Object.keys(STEPS), step = i => { const s = STEPS[names[i]], [h, ...rows] = s.example;
     $$("#flow button").forEach((b, j) => { b.className = j === i ? "on" : j < i ? "past" : ""; j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
-    $("txt").innerHTML = `<h2 class="easy">${esc(s.easy)}</h2><p><b>하는 일</b>${esc(s.what)}</p><p><b>왜 이렇게 했나</b>${esc(s.why)}</p><p><span class="tag">${esc(s.where)}</span><span class="tag">${esc(s.ref)}</span></p><div><b>데이터가 이렇게 바뀐다</b> <span class="dim">(모양 예시)</span><table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    $("txt").innerHTML = `<h2 class="easy">${esc(s.easy)}</h2><p><b>하는 일</b>${esc(s.what)}</p><p><b>왜 이렇게 했나</b>${esc(s.why)}</p><p><span class="tag">${esc(s.where)}</span><span class="tag">${esc(s.ref)}</span></p><div><b>데이터가 이렇게 바뀐다</b> <span class="dim">(${/^[③④⑥]/.test(names[i]) ? "실제 값" : "모양 예시"})</span><table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
     const html = window.hljs ? hljs.highlight(s.code, { language: "python" }).value : esc(s.code);
     $("s-code").innerHTML = html.split("\n").map((l, n) => `<span class="l" style="--n:${n}">${l || " "}</span>`).join(""); $("s-code").parentElement.scrollTop = 0; $("s-code").parentElement.style.fontSize = s.code.split("\n").length < 12 ? "20px" : ""; };
   $("flow").innerHTML = names.map((x, j) => `<button><i>${j + 1}</i>${esc(x.replace(/^\S\s/, ""))}</button>`).join(""); $$("#flow button").forEach((b, j) => b.onclick = () => step(j)); step(0);
 
-  // 검증: 채점은 합치기 전 세포라 패널(팀당 3명)로 했다 → 화면에도 적는다
+  // 검증: 채점은 합치기 전 세포라 패널(팀당 5명)로 했다 → 화면에도 적는다
   const L = ["우리 패널", "근거 없는 AI", "평균값 찍기"], C = ["var(--mint)", "var(--control)", "var(--ink)"], F = [, , "var(--mint)"];
   if (S) { const rows = k => S.map((r, i) => ({ l: L[i], v: r[k], c: C[i], f: F[i] })); race("r-mae", rows("평점 MAE"), .7); race("r-rec", rows("추천률 오차"), .25); }
-  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 데</b> 쓴다. <span class="dim">(채점은 피부 타입 패널, 한국 리뷰를 합치기 전 세포라 기준, 팀당 3명)</span>`; }
+  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 데</b> 쓴다. <span class="dim">(채점은 피부 타입 패널, 한국 리뷰를 합치기 전 세포라 기준, 팀당 5명)</span>`; }
   const j = J && J.find(r => r.skin_type === "평균"), v = V && V.find(r => r.skin_type === "평균");
   if (j) race("r-js", [{ l: L[0], v: j.persona, c: C[0] }, { l: L[1], v: j.control, c: C[1] }], .4);
   $("voice-card").hidden = !v; if (v) race("r-voice", [{ l: L[0], v: v.persona, c: C[0] }, { l: L[1], v: v.control, c: C[1] }, { l: "실제 사람끼리", v: v["사람(나머지 절반)"], c: C[2], f: F[2] }], 1);
