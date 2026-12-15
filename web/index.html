@@ -175,7 +175,7 @@
   /* 6 활용 */
   #biz h2 { font-size: clamp(40px, 5.9vw, 92px); letter-spacing: -.055em; margin: 8px 0 24px; } .six { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .six li { background: rgba(255,255,255,.5); border-radius: 22px; padding: 18px; min-height: 226px; display: flex; flex-direction: column; animation: card .7s var(--out) backwards; animation-delay: calc(.05s + var(--i) * .09s); } .six li.us { background: var(--ink); color: #fff; --k: var(--mint); } .six h3 { font-size: 24px; margin-bottom: 6px; }
   .pile { margin-top: auto; display: grid; grid-template-columns: repeat(6, 14px); gap: 6px; } .pile i { width: 14px; height: 14px; border-radius: 50%; background: var(--k, var(--ink)); animation: pop .5s var(--spring) backwards; animation-delay: calc(.5s + var(--i) * .14s + var(--j) * .02s); } .pile i.off { opacity: .2; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .cols h3 { font-size: 22px; } .cols ul { margin: 8px 0 0; padding-left: 18px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .cols h3 { font-size: 22px; } .cols ul { margin: 8px 0 0; padding-left: 18px; } #biz .cols h3 { font-size: clamp(22px, 1.9vw, 32px); } #biz .cols li { font-size: clamp(16px, 1.4vw, 24px); line-height: 1.5; margin-bottom: 6px; }
   .panelmsg { background: var(--ink); color: #fff; border-radius: 22px; padding: 22px; font-size: 18px; }
 
   @media (max-width: 1180px) { .bar { padding: 0 20px; } nav button { padding: 0 9px; font-size: 14px; } .mode button { padding: 0 10px; font-size: 14px; } .brand { font-size: 17px; } }
@@ -247,8 +247,8 @@
     <h2>약한 컨셉부터 거른다</h2>
     <ol class="six" id="biz-flow"></ol>
     <div class="cols">
-      <div><h3>돌아가는 순서</h3><ul><li>화면 → 서버 함수 → Claude → GitHub 기록</li><li>API 키는 화면 코드에 없다</li></ul></div>
-      <div><h3>왜 GitHub에 쌓나</h3><ul><li>누가 어떤 조건으로 테스트했는지 남는다</li><li>출시 후 실제 성과와 비교할 수 있다</li></ul></div>
+      <div><h3>문서 제출 후 발전한 점</h3><ul><li>한 줄 컨셉 → <b>기획안 파일</b>을 넣으면 마케팅 질문까지</li><li>한 안씩 → <b>최대 4안</b> 비교 테스트</li><li>미국·한국 따로 → <b>리뷰를 합친 패널</b> 하나</li><li>피부 타입 → <b>나이대</b>까지 (아직 검증 전)</li></ul></div>
+      <div><h3>마케팅에 쓰는 법</h3><ul><li><b>타깃</b> 걱정이 적은 피부 타입부터 공략</li><li><b>카피</b> 문구만 바꾼 안끼리 비교</li><li><b>상세페이지</b> 나온 걱정을 FAQ로 먼저 해소</li><li><b>다음 단계</b> 자사 리뷰로 바꿔 우리 브랜드 패널로</li></ul></div>
       <div><h3>한계</h3><ul id="limits"></ul></div>
     </div>
   </section>
@@ -658,7 +658,7 @@ async function loadRuns() {
   $("voice-card").hidden = !v; if (v) race("r-voice", [{ l: L[0], v: v.persona, c: C[0] }, { l: L[1], v: v.control, c: C[1] }, { l: "실제 사람끼리", v: v["사람(나머지 절반)"], c: C[2], f: F[2] }], 1);
 
   // 활용: 점 = 컨셉 후보 (예시 12안)
-  $("biz-flow").innerHTML = [["컨셉 작성", "문구와 가격을 적는다 (예시 12안)", 12], ["패널 테스트", "피부 타입별 또는 나이대별 4팀이 1분 안에 반응", 12, 1], ["자동 기록", "누가 무엇을 돌렸는지 GitHub에", 12, 1], ["컨셉 비교", "약한 안을 탈락시킨다", 2], ["실제 조사", "남은 1~2안만 설문과 FGI", 2], ["다시 검증", "출시 후 실제 리뷰로 매달", 1]]
+  $("biz-flow").innerHTML = [["기획안 넣기", "파일을 넣으면 항목과 질문이 채워진다", 12], ["패널 테스트", "피부 타입별 또는 나이대별 4팀이 1분 안에 반응", 12, 1], ["자동 기록", "누가 무엇을 돌렸는지 GitHub에", 12, 1], ["컨셉 비교", "약한 안을 탈락시킨다", 2], ["실제 조사", "남은 1~2안만 설문과 FGI", 2], ["다시 검증", "출시 후 실제 리뷰로 매달", 1]]
     .map(([t, d, n, us], i) => `<li class="${us ? "us" : ""}" style="--i:${i}"><h3>${t}</h3>${d}<div class="pile" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i class="${k < n ? "" : "off"}" style="--j:${k}"></i>`).join("")}</div></li>`).join("");
 
   $("open-ask").onclick = () => { $("ask-dlg").showModal(); $("f-name").focus(); $("f-name").select(); };
