@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 소비자 패널</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css">
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css" media="print" onload="this.media='all'">
+<!-- 인터넷이 느려도 화면이 멈추지 않게: 글꼴·코드 색칠은 기다리지 않고 나중에 입힌다 -->
+<script id="hl" async src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js"></script>
 <style>
   /* 무대 콘셉트: 화면마다 배경이 통째로 바뀌고(민트·흰색·잉크), 피부 타입 캐릭터가 화면 사이를 이어서 움직인다.
      라이브러리 없이 CSS + View Transitions API. 제목 Paperlogy(OFL), 본문 Pretendard */
@@ -647,7 +648,7 @@ async function loadRuns() {
     $("txt").innerHTML = `<h2 class="easy">${esc(s.easy)}</h2><p><b>하는 일</b>${esc(s.what)}</p><p><b>왜 이렇게 했나</b>${esc(s.why)}</p><p><span class="tag">${esc(s.where)}</span><span class="tag">${esc(s.ref)}</span></p><div><b>데이터가 이렇게 바뀐다</b> <span class="dim">(${/^[③④⑥]/.test(names[i]) ? "실제 값" : "모양 예시"})</span><table><tr>${h.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
     const html = window.hljs ? hljs.highlight(s.code, { language: "python" }).value : esc(s.code);
     $("s-code").innerHTML = html.split("\n").map((l, n) => `<span class="l" style="--n:${n}">${l || " "}</span>`).join(""); $("s-code").parentElement.scrollTop = 0; $("s-code").parentElement.style.fontSize = s.code.split("\n").length < 12 ? "20px" : ""; };
-  $("flow").innerHTML = names.map((x, j) => `<button><i>${j + 1}</i>${esc(x.replace(/^\S\s/, ""))}</button>`).join(""); $$("#flow button").forEach((b, j) => b.onclick = () => step(j)); step(0);
+  $("flow").innerHTML = names.map((x, j) => `<button><i>${j + 1}</i>${esc(x.replace(/^\S\s/, ""))}</button>`).join(""); $$("#flow button").forEach((b, j) => b.onclick = () => step(j)); step(0); if (!window.hljs) $("hl").addEventListener("load", () => step(Math.max(0, [...$$("#flow button")].findIndex(b => b.className === "on"))));
 
   // 검증: 채점은 합치기 전 세포라 패널(팀당 5명)로 했다 → 화면에도 적는다
   const L = ["우리 패널", "근거 없는 AI", "평균값 찍기"], C = ["var(--mint)", "var(--control)", "var(--ink)"], F = [, , "var(--mint)"];
@@ -665,7 +666,7 @@ async function loadRuns() {
   $("ask-x").onclick = () => $("ask-dlg").close(); $("ask-dlg").onclick = e => { if (e.target === $("ask-dlg")) $("ask-dlg").close(); };
   if (!PA) $("axis").hidden = true;
   $$("#axis button").forEach(b => b.onclick = e => { if (b.dataset.a !== AXIS && !BUSY) swap(() => setAxis(b.dataset.a), e); });
-  setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");
+  setMode(MODE); show($(start) && $(start).tagName === "SECTION" ? start : "home");  document.body.dataset.ready = 1;   // 발표 슬라이드는 이 표시가 생긴 뒤에 메뉴를 맞춘다
   const st = OFF ? null : await get("api/runs?only=live");
   LIVE = !!(st && st.live); $("passcode").hidden = !LIVE || location.hostname === "localhost"; liveDone(); $("go").disabled = false;   // 내 노트북 시연판은 비밀번호가 필요 없다
 

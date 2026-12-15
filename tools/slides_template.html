@@ -31,7 +31,7 @@ SLIDES.forEach(s => { new Image().src = s.img; });      // 미리 불러오기
 
 function dashDoc() { try { return $("dash").contentDocument; } catch { return null; } }
 function syncDash(s) {                                   // 대시보드를 슬라이드에 맞는 탭·시장으로
-  const d = dashDoc(); if (!d || !d.querySelector("#tabs")) return setTimeout(() => SLIDES[cur] === s && syncDash(s), 300);
+  const d = dashDoc(); if (!d || !d.body?.dataset.ready) return setTimeout(() => SLIDES[cur] === s && syncDash(s), 300);
   const m = d.querySelector("#mode button.on");
   if (s.mode && (!m || m.dataset.m !== s.mode)) d.querySelector(`#mode button[data-m="${s.mode}"]`)?.click();
   if (d.body.dataset.t !== s.tab) d.querySelector(`#tabs button[data-t="${s.tab}"]`)?.click();
@@ -65,8 +65,8 @@ addEventListener("hashchange", () => goTo((parseInt(location.hash.slice(1)) || 1
 $("slide").oncontextmenu = e => { e.preventDefault(); goTo(cur - 1); };
 $("dash").onload = () => { const d = dashDoc(); if (d) d.addEventListener("keydown", e => onKey(e, true), true); };
 
-if (!FILE) $("dash").src = "../index.html";
 cur = Math.max(0, Math.min(SLIDES.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+if (!FILE) $("dash").src = "../index.html#" + (SLIDES[cur].tab || SLIDES.find(x => x.tab)?.tab || "");   // 첫 대시보드 장의 메뉴로 미리 열어 둔다
 render();
 if (FILE) hint("파일로 열어서 대시보드 대신 화면 캡처를 보여 줘요. 발표시작.bat으로 열면 실제 대시보드가 들어가요");
 else hint("F = 전체 화면 · →/← = 넘기기 · D = 대시보드↔캡처");
