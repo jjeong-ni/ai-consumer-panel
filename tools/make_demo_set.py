@@ -76,7 +76,7 @@ CONCEPTS = [   # (시장, 컨셉, 카테고리, 용량, 가격, 질문)
 ]
 
 data = json.load(open(OUT, encoding="utf-8")) if OUT.exists() else []
-key = lambda p: (p.get("market", "us"), p["product_name"], p.get("question", ""))
+key = lambda p: (p.get("market", "us"), p["product_name"], p.get("question", ""), p.get("axis") or "skin")
 have = {key(d["product"]) for d in data}
 done = 0
 if args.redo:   # 기존 저장 결과(12/10 것 포함)를 같은 제품·질문으로 다시 돌린다
@@ -94,8 +94,8 @@ if args.plans or args.age:   # 가상 기획안 6개: 화면에서 파일을 넣
     for pl in PLANS:
         product = {"market": KO, "product_name": f"{pl['name']} ({pl['cat']} {pl['vol']})", "brand_name": "뉴브랜드", "question": pl["hyp"][0], "price_krw": pl["price"],
                    "brief": {"target": pl["target"], "ingredients": pl["ingredients"], "texture": pl["texture"], "claim": pl["claim"], "diff": pl["diff"]}}
+        product["axis"] = "age" if args.age else "skin"   # axis 가 있으면 합친 패널(12/15 이후) 결과 → 근거 리뷰 수를 합친 수로 보여 준다
         if args.age:
-            product["axis"] = "age"
             if any(d["product"].get("axis") == "age" and d["product"]["product_name"].startswith(pl["name"]) for d in data): continue
         elif key(product) in have: continue
         t = time.time(); print(f"- (기획안) {pl['theme']} {pl['name']} …", flush=True)
@@ -104,7 +104,7 @@ if args.plans or args.age:   # 가상 기획안 6개: 화면에서 파일을 넣
         data.append({"product": product, "results": results, "time": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "model": panel_core.MODEL})
         json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         have.add(key(product)); print(f"   저장 ({time.time() - t:.0f}초)", flush=True)
-if args.age: sys.exit(f"끝: {len(data)}개")
+if args.age or args.plans: print("끝:", len(data), "개"); sys.exit()
 for m, idea, cat, vol, price, q in CONCEPTS:
     product = {"market": m, "product_name": f"{idea} ({cat} {vol})", "brand_name": "뉴브랜드" if m == KO else "NewBrand", "question": q,
                **({"price_krw": price} if m == KO else {"price_usd": price})}

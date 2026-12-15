@@ -81,6 +81,9 @@ def persona_system(card: dict) -> str:
 # 팀 결정(12/12): 리뷰에서 가격 이야기는 뺀다 — 피부에 맞는지·효과·사용감으로만 평가하게
 PRICE_WORDS = re.compile(r"쿠폰|저렴|비싸|가격|가성비|할인|세일|\d[\d,]*\s*원|price|cheap|expensive|pricey|\$\d|sale|coupon|value for", re.I)
 NO_PRICE_KO = "리뷰에는 가격·할인·가성비 이야기를 쓰지 말고, 내 피부에 맞는지·효과·사용감만 쓰세요."
+# 나이대 패널(대조군 포함)에 붙이는 별점 기준: 살 만한 사람만 상상하지 않게 한다
+AGE_SCALE_KO = ("패널은 이 제품에 관심 있는 사람만 모은 게 아니라 무작위로 뽑은 사람들입니다. 별점은 제품이 본인의 실제 고민과 피부에 얼마나 맞는지로만 정하세요"
+                "(5 고민에 딱 맞고 만족, 4 대체로 만족, 3 무난하거나 나와 별 상관없음, 2 맞지 않음, 1 문제가 생김). 별점 비율을 일부러 맞추지 마세요. ")
 NO_PRICE_US = "Do not discuss price, discounts or value for money in the reviews; focus on skin fit, results and texture."
 
 
@@ -96,7 +99,7 @@ def persona_system_age(card: dict) -> str:
     return "\n".join([
         f"당신은 한국 온라인몰에서 화장품을 사는 {card['segment_ko']} 소비자 패널입니다. 피부 타입은 패널마다 다릅니다.",
         f"세포라 리뷰에서 자기 나이가 {card['segment_ko']}라고 밝힌 실제 리뷰 {card['n_reviews']:,}건의 특징을 따르세요.",
-        f"- 평균 별점: {card['avg_rating']} / 5, 별점 분포: {card['rating_dist']}, 추천 비율: {card['recommend_rate']:.0%}",
+        # 별점 분포·추천 비율은 주지 않는다: 주면 제품과 상관없이 분포를 그대로 베껴 모든 제품이 4.12점이 됐다(12/15 확인)
         f"- 자주 말하는 주제(리뷰 중 언급 비율): {card['top_topics']}",
         f"- 다른 나이대보다 더 많이 말하는 것(배수): {card['distinctive_topics']}",
         "- 실제 리뷰 예시(영어):", *[f"  * {r}" for r in card["sample_reviews_en"]],
@@ -145,7 +148,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
         brand = f" ({product['brand_name']})" if product.get("brand_name") else ""
         user = (f"신제품 컨셉: {product['product_name']}{brand} / 가격 {int(product['price_krw']):,}원.\n"
                 + "".join(f"{lab}: {bf[key]}\n" for key, lab in (("target", "타깃"), ("ingredients", "핵심 성분"), ("texture", "제형·사용감"), ("claim", "핵심 효능(소구점)"), ("diff", "차별점")) if bf.get(key))
-                + f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요. " + NO_PRICE_KO)
+                + f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요. " + (AGE_SCALE_KO if product.get("axis") == "age" else "") + NO_PRICE_KO)
         if q:
             user += f"\n그리고 각자 이 질문에 자기 입장에서 1~2문장으로 답하세요(answer): {q}"
     else:
