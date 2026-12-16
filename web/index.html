@@ -241,6 +241,15 @@
         <div class="box"><h3>무엇을 말하나</h3><div class="dim">토픽 분포 거리 평균, 짧을수록 가깝다</div><div class="race" id="r-js"></div></div>
         <div class="box" id="voice-card"><h3>말투가 닮았나</h3><div class="dim">실제 리뷰와의 유사도, 길수록 닮았다</div><div class="race" id="r-voice"></div></div>
       </div>
+      <div id="live-check" hidden>
+        <h2 style="margin-top:72px">지금 쓰는 패널도 채점했다</h2>
+        <p class="lead">12월 16일, 대시보드와 같은 조건으로 다시 물었다(팀당 5명). 별점은 이번에도 평균값이 가장 정확했고, <b>말하는 주제의 비중은 근거 없는 AI보다 실제에 가깝지 않았다.</b> 그래서 패널의 답은 결론이 아니라 <b>실제 조사에서 확인할 걱정 후보</b>로만 쓴다.</p>
+        <div class="duo">
+          <div class="box"><h3>리뷰를 합친 패널</h3><div class="dim" id="lc-skin"></div><b>별점 오차</b><div class="race" id="r-lc-skin"></div><b>주제 비중 차이</b><div class="race" id="r-lj-skin"></div></div>
+          <div class="box"><h3>나이대 패널</h3><div class="dim" id="lc-age"></div><b>별점 오차</b><div class="race" id="r-lc-age"></div><b>주제 비중 차이</b><div class="race" id="r-lj-age"></div></div>
+        </div>
+        <p class="lead" style="margin-top:14px">나이대 패널의 별점 오차가 큰 이유: 무작위로 뽑은 사람이라고 상상하게 해서 3점대를 주는데, 실제 리뷰는 제품을 골라 산 사람이 써서 4점대 중후반이다.</p>
+      </div>
     </div>
   </section>
 
@@ -248,7 +257,7 @@
     <h2>약한 컨셉부터 거른다</h2>
     <ol class="six" id="biz-flow"></ol>
     <div class="cols">
-      <div><h3>문서 제출 후 발전한 점</h3><ul><li>한 줄 컨셉 → <b>기획안 파일</b>을 넣으면 마케팅 질문까지</li><li>한 안씩 → <b>최대 4안</b> 비교 테스트</li><li>미국·한국 따로 → <b>리뷰를 합친 패널</b> 하나</li><li>피부 타입 → <b>나이대</b>까지 (아직 검증 전)</li></ul></div>
+      <div><h3>문서 제출 후 발전한 점</h3><ul><li>한 줄 컨셉 → <b>기획안 파일</b>을 넣으면 마케팅 질문까지</li><li>한 안씩 → <b>최대 4안</b> 비교 테스트</li><li>미국·한국 따로 → <b>리뷰를 합친 패널</b> 하나</li><li>피부 타입 → <b>나이대</b>까지, 둘 다 실제 리뷰로 채점</li></ul></div>
       <div><h3>마케팅에 쓰는 법</h3><ul><li><b>타깃</b> 걱정이 적은 피부 타입부터 공략</li><li><b>카피</b> 문구만 바꾼 안끼리 비교</li><li><b>상세페이지</b> 나온 걱정을 FAQ로 먼저 해소</li><li><b>다음 단계</b> 자사 리뷰로 바꿔 우리 브랜드 패널로</li></ul></div>
       <div><h3>한계</h3><ul id="limits"></ul></div>
     </div>
@@ -358,7 +367,7 @@ const get = async f => { const k = f.replace(/^data\//, "").replace(/\.json$/, "
 const MODES = {
   ko: { name: "새 제품 컨셉", product: "지성·트러블 피부를 위한 가벼운 세라마이드 수분 젤 50ml", brand: "뉴브랜드",
         brief: { target: "20대 지성·트러블 피부", ingredients: "세라마이드 NP, 판테놀", texture: "끈적임 없는 워터 젤", claim: "유분 없이 속까지 촉촉", diff: "지성용인데 장벽 성분으로 속건조까지 잡음" },
-        limits: ["피부 타입을 밝힌 리뷰어만 잡힌다", "브랜드·가격대 차이는 반영하지 않는다", "조사를 대체하지 않고, 조사 전에 거른다"] },
+        limits: ["피부 타입을 밝힌 리뷰어만 잡힌다", "브랜드·가격대 차이는 반영하지 않는다", "주제 비중은 근거 없는 AI보다 낫지 않았다", "조사를 대체하지 않고, 조사 전에 거른다"] },
 };
 const MODE = "ko";   // 저장 결과·서버가 쓰는 값(한국어·원화)
 let AXIS = new URLSearchParams(location.search).get("a") === "age" ? "age" : "skin";   // 패널 나누는 기준. 항상 피부 타입별로 열린다(?a=age 면 나이대별)
@@ -427,7 +436,7 @@ function setAxis(a) {   // 기준만 바꾼다: 넣어 둔 기획안은 그대�
     race("r-lift", rows, rows[0].v, v => v.toFixed(age ? 2 : 1) + "배");
     $("ko-h").textContent = `${rows[0].l}, ${rows[0].v.toFixed(1)}배`;
     $("ko-rate").hidden = !D.RK || age;
-    $("lift-lead").textContent = age ? "세포라에서 나이를 밝힌 리뷰끼리 비교했을 때 더 많이 말하는 주제(말한 주제 중 비중). 나이를 밝힌 리뷰 전체가 1배, 15건 이상만. 나이대 패널은 실제 리뷰로 채점하지 않았다." : "한국 리뷰에서 다른 피부 타입보다 유독 많이 말하는 것. 전체 리뷰가 1배, 15건 이상만.";
+    $("lift-lead").textContent = age ? "세포라에서 나이를 밝힌 리뷰끼리 비교했을 때 더 많이 말하는 주제(말한 주제 중 비중). 나이를 밝힌 리뷰 전체가 1배, 15건 이상만. 나이대 패널 채점 결과는 맨 아래에 있다." : "한국 리뷰에서 다른 피부 타입보다 유독 많이 말하는 것. 전체 리뷰가 1배, 15건 이상만.";
     if (D.RK) { $("rk").textContent = `세포라에서 비슷한 리뷰 ${D.RK.k}개로 맞혀 본 오차, 짧을수록 정확`; race("r-knn", [{ l: "우리 방법", v: D.RK.mae_knn, c: "var(--mint)" }, { l: "평균값 찍기", v: D.RK.mae_mean, c: "var(--control)" }], 1); race("r-ko", [{ l: "인생템·강추", v: D.RK.pos, c: "var(--mint)" }, { l: "최악·환불", v: D.RK.neg, c: "var(--control)" }], 5); }
   }
 }
@@ -638,7 +647,7 @@ async function loadRuns() {
 // ---------- 시작 ----------
 (async () => {
   const start = location.hash.slice(1);
-  const [P, S, J, E, V, STEPS, PK, RK, demo, H, PA] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "rating_check_ko", "demo_results", "persona_assumptions", "personas_age"].map(n => get(`data/${n}.json`)));
+  const [P, S, J, E, V, STEPS, PK, RK, demo, H, PA, LC] = await Promise.all(["personas", "panel_summary", "panel_topic_js", "panel_eval_by_cell", "panel_voice_similarity", "code_steps", "personas_ko", "rating_check_ko", "demo_results", "persona_assumptions", "personas_age", "panel_live_summary"].map(n => get(`data/${n}.json`)));
   D = { P, PK, PA, RK, H, demo: demo || [], mock: OFF ? !!OFF.MOCK : await fetch("data/MOCK", { method: "HEAD" }).then(r => r.ok).catch(() => false) };
   if (P) Object.keys(PK).forEach(s => { if (P[s]) PK[s].us = P[s]; });   // 세포라 근거 붙이기 (민감성은 세포라에 분류가 없음)
 
@@ -653,10 +662,15 @@ async function loadRuns() {
   // 검증: 채점은 합치기 전 세포라 패널(팀당 5명)로 했다 → 화면에도 적는다
   const L = ["우리 패널", "근거 없는 AI", "평균값 찍기"], C = ["var(--mint)", "var(--control)", "var(--ink)"], F = [, , "var(--mint)"];
   if (S) { const rows = k => S.map((r, i) => ({ l: L[i], v: r[k], c: C[i], f: F[i] })); race("r-mae", rows("평점 MAE"), .7); race("r-rec", rows("추천률 오차"), .25); }
-  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정을 미리 듣는 데</b> 쓴다. <span class="dim">(채점은 피부 타입 패널, 한국 리뷰를 합치기 전 세포라 기준, 팀당 5명)</span>`; }
+  if (E) { const p = E.filter(r => r.mode === "persona"), f = a => mean(a).toFixed(2); $("lead").innerHTML = `숨겨 둔 실제 리뷰로 채점한 별점 오차다. 짧을수록 정확하다. 실제 소비자는 <b>${f(p.map(r => r.real_rating))}점</b>, 우리 패널은 <b>${f(p.map(r => r.syn_rating))}점</b>으로 AI가 더 짰다. 그래서 별점 예측이 아니라 <b>피부 타입별 걱정 후보를 미리 찾는 데</b> 쓴다. <span class="dim">(채점은 피부 타입 패널, 한국 리뷰를 합치기 전 세포라 기준, 팀당 5명)</span>`; }
   const j = J && J.find(r => r.skin_type === "평균"), v = V && V.find(r => r.skin_type === "평균");
   if (j) race("r-js", [{ l: L[0], v: j.persona, c: C[0] }, { l: L[1], v: j.control, c: C[1] }], .4);
   $("voice-card").hidden = !v; if (v) race("r-voice", [{ l: L[0], v: v.persona, c: C[0] }, { l: L[1], v: v.control, c: C[1] }, { l: "실제 사람끼리", v: v["사람(나머지 절반)"], c: C[2], f: F[2] }], 1);
+
+  $("live-check").hidden = !LC; if (LC) for (const a of ["skin", "age"]) { const x = LC[a];   // tools/panel_check_live.py
+    $(`lc-${a}`).textContent = `${a === "age" ? "제품 6개 × 나이대 4개" : "제품 × 피부 타입"} ${x.cells}칸, 실제 리뷰 ${x.n_real}건. 모두 짧을수록 실제와 가깝다`;
+    race(`r-lc-${a}`, ["panel", "control", "average"].map((k, i) => ({ l: L[i], v: x.mae[k], c: C[i], f: F[i] })), 1.4);
+    race(`r-lj-${a}`, ["panel", "control"].map((k, i) => ({ l: L[i], v: x.topic_js[k], c: C[i] })), .4); }
 
   // 활용: 점 = 컨셉 후보 (예시 12안)
   $("biz-flow").innerHTML = [["기획안 넣기", "파일을 넣으면 항목과 질문이 채워진다", 12], ["패널 테스트", "피부 타입별 또는 나이대별 4팀이 1분 안에 반응", 12, 1], ["자동 기록", "누가 무엇을 돌렸는지 GitHub에", 12, 1], ["컨셉 비교", "약한 안을 탈락시킨다", 2], ["실제 조사", "남은 1~2안만 설문과 FGI", 2], ["다시 검증", "출시 후 실제 리뷰로 매달", 1]]

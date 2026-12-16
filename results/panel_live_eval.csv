@@ -1,0 +1,42 @@
+﻿axis,product_id,product_name,segment,n_real,real,panel,control,average,err_panel,err_control,err_average
+skin,P302103,Sugar Advanced Lip Balm Intense Hydration Treatment,dry,34,4.382,4.2,3.8,4.24,0.182,0.582,0.142
+skin,P302103,Sugar Advanced Lip Balm Intense Hydration Treatment,oily,34,4.471,3.8,3.8,4.24,0.671,0.671,0.231
+skin,P379510,Advanced Génifique Radiance Boosting Face Serum,oily,38,4.316,3.8,3.6,4.24,0.516,0.716,0.076
+skin,P405599,SEA drink of H2O hydrating boost moisturizer,oily,34,4.676,3.8,3.6,4.24,0.876,1.076,0.436
+skin,P415771,The Essence Skincare Boosting Treatment,combination,34,4.706,3.8,3.6,4.26,0.906,1.106,0.446
+skin,P415777,T.L.C. Sukari Babyfacial AHA + BHA Mask,oily,33,3.97,4.2,3.6,4.24,0.23,0.37,0.27
+skin,P416816,Balancing Force Oil Control Toner,oily,34,4.294,3.6,3.6,4.24,0.694,0.694,0.054
+skin,P419222,Umbra Sheer Physical Daily Defense SPF 30,oily,34,3.441,3.8,3.8,4.24,0.359,0.359,0.799
+skin,P422536,Original Skin Matte Moisturizer with Willowherb,dry,34,4.324,3.2,3.6,4.24,1.124,0.724,0.084
+skin,P422905,Moisturizing Eye Bomb with Squalane,combination,34,4.324,3.8,3.8,4.26,0.524,0.524,0.064
+skin,P427421,Protini Polypeptide Firming Refillable Moisturizer,dry,36,3.917,3.8,3.6,4.24,0.117,0.317,0.323
+skin,P428416,Honey Butter Beeswax Lip Balm,dry,34,3.971,4.2,3.6,4.24,0.229,0.371,0.269
+skin,P443563,Lip Glowy Balm,combination,34,4.5,3.8,3.6,4.26,0.7,0.9,0.24
+skin,P443845,Hyaluronic Acid Hydrating Serum,combination,36,4.556,3.8,4.2,4.26,0.756,0.356,0.296
+skin,P466164,15% Vitamin C + Clean Caffeine Energy Serum,combination,34,4.441,3.6,3.6,4.26,0.841,0.841,0.181
+skin,P474832,Sugar Recovery Lip Mask Advanced Therapy,combination,39,4.641,3.8,3.8,4.26,0.841,0.841,0.381
+skin,P476414,5 Stars Retinol + Niacinamide Eye Serum,dry,34,4.676,3.8,3.6,4.24,0.876,1.076,0.436
+age,P309308,Good Genes All-In-One AHA Lactic Acid Treatment,age20,71,4.437,3.6,3.4,4.48,0.837,1.037,0.043
+age,P309308,Good Genes All-In-One AHA Lactic Acid Treatment,age30,71,4.62,3.6,3.4,4.5,1.02,1.22,0.12
+age,P309308,Good Genes All-In-One AHA Lactic Acid Treatment,age40,46,4.63,3.6,3.4,4.6,1.03,1.23,0.03
+age,P309308,Good Genes All-In-One AHA Lactic Acid Treatment,age50,26,4.885,3.0,3.4,4.63,1.885,1.485,0.255
+age,P269122,Alpha Beta Extra Strength Daily Peel Pads,age20,45,4.689,3.6,3.0,4.48,1.089,1.689,0.209
+age,P269122,Alpha Beta Extra Strength Daily Peel Pads,age30,67,4.731,3.6,3.0,4.5,1.131,1.731,0.231
+age,P269122,Alpha Beta Extra Strength Daily Peel Pads,age40,44,4.886,3.0,3.0,4.6,1.886,1.886,0.286
+age,P269122,Alpha Beta Extra Strength Daily Peel Pads,age50,24,4.833,3.0,3.0,4.63,1.833,1.833,0.203
+age,P393718,Luna Sleeping Retinoid Night Oil,age20,42,4.476,3.0,3.0,4.48,1.476,1.476,0.004
+age,P393718,Luna Sleeping Retinoid Night Oil,age30,41,4.585,3.0,3.0,4.5,1.585,1.585,0.085
+age,P393718,Luna Sleeping Retinoid Night Oil,age40,24,4.25,3.2,3.0,4.6,1.05,1.25,0.35
+age,P393718,Luna Sleeping Retinoid Night Oil,age50,20,4.4,3.6,3.0,4.63,0.8,1.4,0.23
+age,P218700,100 percent Pure Argan Oil,age20,32,4.812,3.4,3.4,4.48,1.412,1.412,0.332
+age,P218700,100 percent Pure Argan Oil,age30,34,4.971,3.6,3.4,4.5,1.371,1.571,0.471
+age,P218700,100 percent Pure Argan Oil,age40,20,4.8,3.6,3.4,4.6,1.2,1.4,0.2
+age,P218700,100 percent Pure Argan Oil,age50,29,4.897,3.6,3.4,4.63,1.297,1.497,0.267
+age,P427421,Protini Polypeptide Firming Refillable Moisturizer,age20,26,4.308,3.0,3.4,4.48,1.308,0.908,0.172
+age,P427421,Protini Polypeptide Firming Refillable Moisturizer,age30,45,4.2,3.0,3.4,4.5,1.2,0.8,0.3
+age,P427421,Protini Polypeptide Firming Refillable Moisturizer,age40,30,4.433,3.6,3.4,4.6,0.833,1.033,0.167
+age,P427421,Protini Polypeptide Firming Refillable Moisturizer,age50,12,4.5,3.4,3.4,4.63,1.1,1.1,0.13
+age,P421277,GENIUS Liquid Collagen Serum,age20,20,4.65,3.2,3.4,4.48,1.45,1.25,0.17
+age,P421277,GENIUS Liquid Collagen Serum,age30,17,4.471,3.0,3.4,4.5,1.471,1.071,0.029
+age,P421277,GENIUS Liquid Collagen Serum,age40,12,4.667,3.4,3.4,4.6,1.267,1.267,0.067
+age,P421277,GENIUS Liquid Collagen Serum,age50,13,4.769,3.4,3.4,4.63,1.369,1.369,0.139

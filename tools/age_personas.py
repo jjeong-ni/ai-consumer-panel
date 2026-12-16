@@ -67,15 +67,8 @@ def load():
     return d[~inc]
 
 
-if __name__ == "__main__":
-    d = load()
-    hit = d.review_text.map(age_of); d = d[hit.notna()].copy()
-    d["age"] = hit.dropna().map(lambda x: x[0]); d["ctx"] = hit.dropna().map(lambda x: x[1]); d["seg"] = d.age.map(group)
-    print("나이를 밝힌 리뷰", len(d), d.seg.value_counts().to_dict())
-    if "--show" in sys.argv:
-        for s in GROUPS:
-            print("==", s); [print("  ", a, "|", c.replace("\n", " ")) for a, c in d[d.seg == s].sample(22, random_state=3)[["age", "ctx"]].values]
-        sys.exit()
+def build_cards(d):
+    """나이를 밝힌 리뷰(seg 열 포함) → 나이대 카드. tools/panel_check_live.py 가 시험 제품을 뺀 카드를 만들 때도 쓴다."""
     A = pd.DataFrame({k: d.review_text.str.contains(v, case=False, regex=True) for k, v in ASPECTS.items()})
     base, out = A.mean(), {}
     for s, (ko, _, _) in GROUPS.items():
@@ -92,7 +85,20 @@ if __name__ == "__main__":
                   "top_topics": {k: round(float(v), 2) for k, v in share.sort_values(ascending=False).head(5).items()},
                   "distinctive_topics": {k: round(float(v), 2) for k, v in lift.head(3).items()},
                   "sample_reviews_en": ex}
-        print(s, json.dumps(out[s], ensure_ascii=False, indent=1))
+    return out
+
+
+if __name__ == "__main__":
+    d = load()
+    hit = d.review_text.map(age_of); d = d[hit.notna()].copy()
+    d["age"] = hit.dropna().map(lambda x: x[0]); d["ctx"] = hit.dropna().map(lambda x: x[1]); d["seg"] = d.age.map(group)
+    print("나이를 밝힌 리뷰", len(d), d.seg.value_counts().to_dict())
+    if "--show" in sys.argv:
+        for s in GROUPS:
+            print("==", s); [print("  ", a, "|", c.replace("\n", " ")) for a, c in d[d.seg == s].sample(22, random_state=3)[["age", "ctx"]].values]
+        sys.exit()
+    out = build_cards(d)
+    print(json.dumps(out, ensure_ascii=False, indent=1))
     for p in ("results", "web/data"):
         f = ROOT / p / "personas_age.json"; old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         for s in out:   # 사람이 쓴 한국어 요약은 원문이 그대로일 때만 이어 쓴다
