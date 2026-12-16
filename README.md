@@ -15,7 +15,7 @@
 | ↳ 합친 패널(12/15) | 정은 | 세포라판·한국판 전환을 없애고 **패널 하나**로 합침(세포라 + 한국 리뷰를 함께 근거로, 한국어·원화). 한국 페르소나 `web/data/personas_ko.json` = `results_ko/personas_ko.json` 복사(`tools/sync.py`가 함께 복사) |
 | ↳ 나이대 패널(12/15) | 정은 | 피부 타입별 / **나이대별** 전환. 세포라 리뷰 중 본문에 자기 나이를 밝힌 7,455건으로 10·20대/30대/40대/50대 이상 페르소나(`tools/age_personas.py` → `web/data/personas_age.json`, API 안 씀). 12/16 채점(`tools/panel_check_live.py`, 구독 63회, `results/panel_live_summary.json`): 합친 패널 별점 오차 0.61(근거 없는 AI 0.68, 평균값 0.28), 나이대 1.29(1.35, 0.19). 주제 비중 차이는 합친 0.27(근거 없는 AI 0.21), 나이대 0.24(0.23)로 근거 없는 AI보다 낫지 않음 → 결과는 '조사에서 확인할 우려 후보'로만 쓴다 |
 | `hf/` | 정은 | (참고용) **Hugging Face/Streamlit 판** — 10주차 방식으로도 구현해 봤다는 정도. Streamlit Community Cloud에 올라가 있음. 새 기능은 넣지 않음 |
-| `presenter/presenter.html` | 정은 | 발표자 화면 (6분 30초 타이머 · 대본 · 클릭 안내 · 플랜 B), 인터넷 불필요 |
+| `presenter/presenter.html` | 정은 | 발표자 화면 (6분 45초 타이머 · 대본 · 클릭 안내 · 플랜 B), 인터넷 불필요 |
 | `tools/sync.py` | | `results/` → `web/data`, `hf/src/data` 로 복사·변환 + 단계별 코드(code_steps.json) 생성 |
 | `tools/build_offline.py` | | `dist/` 에 USB용 파일 2개: 대시보드_오프라인.html, 발표자화면.html |
 
