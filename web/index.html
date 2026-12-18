@@ -193,7 +193,7 @@
 <header class="bar">
   <button class="brand" data-t="home">AI 소비자 패널</button>
   <nav id="tabs" aria-label="시연 순서">
-    <button data-t="how"><i>1</i>작동 원리</button><button data-t="panel"><i>2</i>패널 소개</button><button data-t="live"><i>3</i>라이브 테스트</button><button data-t="runs"><i>4</i>테스트 기록</button><button data-t="valid"><i>5</i>얼마나 맞나</button><button data-t="biz"><i>6</i>실무 활용 방법</button>
+    <button data-t="how"><i>1</i>작동 원리</button><button data-t="panel"><i>2</i>패널 소개</button><button data-t="live"><i>3</i>라이브 테스트</button><button data-t="runs"><i>4</i>테스트 기록</button><button data-t="valid"><i>5</i>정확도 검증</button><button data-t="biz"><i>6</i>실무 활용 방법</button>
   </nav>
   <div class="mode" id="axis" role="group" aria-label="패널 나누는 기준"><button data-a="skin">피부 타입별</button><button data-a="age">나이대별</button></div>
 </header>
@@ -231,22 +231,22 @@
       <h2 id="ko-h"></h2>
       <p class="lead" id="lift-lead"></p>
       <div class="race" id="r-lift" style="--h:38px"></div>
-      <div class="duo" id="ko-rate"><div class="box"><h3>별점 추정이 맞나</h3><div class="dim" id="rk"></div><div class="race" id="r-knn"></div></div><div class="box"><h3>한국 리뷰에 붙여 보니</h3><div class="dim">표현별 추정 별점 (한국 공개 데이터에는 별점이 없다)</div><div class="race" id="r-ko"></div></div></div>
+      <div class="duo" id="ko-rate"><div class="box"><h3>별점 오차 검증(세포라 리뷰 기준)</h3><div class="dim" id="rk"></div><div class="race" id="r-knn"></div></div><div class="box"><h3>한국 리뷰 적용 시</h3><div class="dim">표현별 추정 별점 (한국 공개 데이터에는 별점이 없다)</div><div class="race" id="r-ko"></div></div></div>
     </div>
     <div style="margin-top:72px">
-      <h2>별점은 평균값이 이겼다</h2>
+      <h2 id="mae-h">별점 추정 정확도</h2>
       <p class="lead" id="lead"></p>
       <div class="race" id="r-mae" aria-label="별점 오차"></div>
       <div class="tri">
         <div class="box"><h3>추천률 오차</h3><div class="dim">짧을수록 실제와 가깝다</div><div class="race" id="r-rec"></div></div>
-        <div class="box"><h3>무엇을 말하나</h3><div class="dim">토픽 분포 거리 평균, 짧을수록 가깝다</div><div class="race" id="r-js"></div></div>
-        <div class="box" id="voice-card"><h3>말투가 닮았나</h3><div class="dim">실제 리뷰와의 유사도, 길수록 닮았다</div><div class="race" id="r-voice"></div></div>
+        <div class="box"><h3>리뷰 주제 오차</h3><div class="dim">토픽 분포 거리 평균, 짧을수록 가깝다</div><div class="race" id="r-js"></div></div>
+        <div class="box" id="voice-card"><h3>말투 유사도</h3><div class="dim">실제 리뷰와의 유사도, 길수록 닮았다</div><div class="race" id="r-voice"></div></div>
       </div>
       <div id="live-check" hidden>
-        <h2 style="margin-top:72px">지금 쓰는 패널도 채점했다</h2>
+        <h2 style="margin-top:72px">현재 대시보드 패널 재검증</h2>
         <p class="lead">12월 16일, 대시보드와 같은 지시문에 제품명·브랜드·가격만 주고 다시 물었다(팀당 5명). 별점은 이번에도 평균값이 가장 정확했고, <b>말하는 주제의 비중은 근거 없는 AI보다 실제에 가깝지 않았다.</b> 그래서 패널의 답은 결론이 아니라 <b>실제 조사에서 확인할 걱정 후보</b>로만 쓴다.</p>
         <div class="duo">
-          <div class="box"><h3>리뷰를 합친 패널</h3><div class="dim" id="lc-skin"></div><b>별점 오차</b><div class="race" id="r-lc-skin"></div><b>주제 비중 차이</b><div class="race" id="r-lj-skin"></div></div>
+          <div class="box"><h3>피부 타입 패널</h3><div class="dim" id="lc-skin"></div><b>별점 오차</b><div class="race" id="r-lc-skin"></div><b>주제 비중 차이</b><div class="race" id="r-lj-skin"></div></div>
           <div class="box"><h3>나이대 패널</h3><div class="dim" id="lc-age"></div><b>별점 오차</b><div class="race" id="r-lc-age"></div><b>주제 비중 차이</b><div class="race" id="r-lj-age"></div></div>
         </div>
         <p class="lead" style="margin-top:14px">나이대 패널의 별점 오차가 큰 이유: 무작위로 뽑은 사람이라고 상상하게 해서 3점대를 주는데, 실제 리뷰는 제품을 골라 산 사람이 써서 4점대 중후반이다.</p>
@@ -349,7 +349,7 @@ addEventListener("pointermove", e => { if (raf || CALM) return; raf = requestAni
 const PRICE_WORDS = /쿠폰|저렴|비싸|가격|가성비|할인|세일|\d[\d,]*\s*원|price|cheap|expensive|pricey|\$\d|sale|coupon|value for/i;
 const noPrice = a => { const k = a.filter(r => !PRICE_WORDS.test(r)); return k.length ? k : a.slice(0, 1); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const price = p => p.price_krw != null ? Math.round(p.price_krw).toLocaleString("ko-KR") + "원" : "$" + p.price_usd;
+const price = p => p.price_krw ? Math.round(p.price_krw).toLocaleString("ko-KR") + "원" : p.price_usd ? "$" + p.price_usd : "가격 미입력";
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const topic = t => esc(t.replace(/^T\d+\s/, "").replace(/\(.*\)$/, ""));
 // 숫자 올라가기 (끝값은 화면이 숨겨져 있어도 반드시 맞춘다)
@@ -435,7 +435,7 @@ function setAxis(a) {   // 기준만 바꾼다: 넣어 둔 기획안은 그대�
   if (m === "ko") {
     const rows = segs.flatMap(s => Object.entries(liftOf(P[s])).slice(0, 2).map(([t, v]) => ({ l: `${SKIN[s]} ${topic(t)}`, v, c: color(s) }))).sort((a, b) => b.v - a.v).slice(0, 6);
     race("r-lift", rows, rows[0].v, v => v.toFixed(age ? 2 : 1) + "배");
-    $("ko-h").textContent = `${rows[0].l}, ${rows[0].v.toFixed(1)}배`;
+    $("ko-h").textContent = age ? "나이대별 주요 키워드" : "피부 타입별 주요 키워드"; $("mae-h").textContent = age ? "별점 오차" : "별점 추정 정확도";
     $("ko-rate").hidden = !D.RK || age;
     $("lift-lead").textContent = age ? "세포라에서 나이를 밝힌 리뷰끼리 비교했을 때 더 많이 말하는 주제(말한 주제 중 비중). 나이를 밝힌 리뷰 전체가 1배, 15건 이상만. 나이대 패널 채점 결과는 맨 아래에 있다." : "한국 리뷰에서 전체 리뷰보다 유독 많이 말하는 것. 전체 리뷰가 1배, 15건 이상만.";
     if (D.RK) { $("rk").textContent = `세포라에서 비슷한 리뷰 ${D.RK.k}개로 맞혀 본 오차, 짧을수록 정확`; race("r-knn", [{ l: "우리 방법", v: D.RK.mae_knn, c: "var(--mint)" }, { l: "평균값 찍기", v: D.RK.mae_mean, c: "var(--control)" }], 1); race("r-ko", [{ l: "인생템·강추", v: D.RK.pos, c: "var(--mint)" }, { l: "최악·환불", v: D.RK.neg, c: "var(--control)" }], 5); }
@@ -504,7 +504,7 @@ $("concept").onsubmit = async e => {
   body.product_name = idea + (extra ? ` (${extra})` : ""); delete body.category; delete body.volume; body.question = String(body.question || "").trim();
   body.brief = Object.fromEntries(BRIEF.map(([k]) => [k, String(body["b_" + k] || "").trim()]).filter(([, v]) => v)); BRIEF.forEach(([k]) => delete body["b_" + k]);
   body._cat = String(f.get("category") || "").trim();
-  PLAN = body; $("ask-dlg").close(); SHOWN = null; nowShow(body.product_name, body.question); body._qs = QS.slice(); { const j = PLANS.findIndex(p => p.product_name === body.product_name); j < 0 ? PLANS.push(body) : PLANS[j] = body; if (PLANS.length > 4) PLANS.shift(); } if (body.question && !body._qs.includes(body.question)) body._qs.unshift(body.question); planShow(body); qsShow(body); $("run").disabled = false; idle(); plansShow();
+  PLAN = body; $("ask-dlg").close(); SHOWN = null; nowShow(body.product_name, body.question); body._qs = QS.slice(); { const sig = b => JSON.stringify([b.product_name, b.price_krw, b.brief]), j = PLANS.findIndex(p => sig(p) === sig(body)); j < 0 ? PLANS.push(body) : PLANS[j] = body; if (PLANS.length > 4) PLANS.shift(); } if (body.question && !body._qs.includes(body.question)) body._qs.unshift(body.question); planShow(body); qsShow(body); $("run").disabled = false; idle(); plansShow();
   $("run").focus();
 };
 // ---------- 기획안 파일 → 글자 → 항목 ----------
@@ -568,7 +568,7 @@ async function readPlanFile(file) { FNAME = file.name;
     if (!o) o = ruleBrief(text);
     const F = $("concept"); if (!o.product_name) throw new Error("제품명을 찾지 못했어요. 직접 적어 주세요");
     F.product_name.value = o.product_name; F.category.value = o.category || ""; F.volume.value = o.volume || "";
-    const pr = parseFloat(String(o.price || "").replace(/[^\d.]/g, "")); if (pr) F.price_krw.value = pr;
+    const pr = parseFloat(String(o.price || "").replace(/[^\d.]/g, "")); F.price_krw.value = pr || "";   // 가격이 없으면 이전 제품 가격을 비운다
     fillBrief(o); QS = (o.questions || []).filter(Boolean).slice(0, 3); F.question.value = QS[0] || "";
     msg(""); F.requestSubmit();   // 바로 등록 → 화면에 '테스트할 기획안'과 질문이 뜬다
   } catch (err) { msg(err.message, true); }

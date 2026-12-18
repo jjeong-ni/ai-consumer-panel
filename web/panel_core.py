@@ -146,7 +146,7 @@ def ask_panel(client: anthropic.Anthropic, product: dict, card: dict | None = No
     if market == "ko":
         system = persona_system_ko(card) if card else CONTROL_SYSTEM_KO
         brand = f" ({product['brand_name']})" if product.get("brand_name") else ""
-        user = (f"신제품 컨셉: {product['product_name']}{brand} / 가격 {int(product['price_krw']):,}원.\n"
+        user = (f"신제품 컨셉: {product['product_name']}{brand}" + (f" / 가격 {int(product['price_krw']):,}원" if product.get('price_krw') else "") + ".\n"
                 + "".join(f"{lab}: {bf[key]}\n" for key, lab in (("target", "타깃"), ("ingredients", "핵심 성분"), ("texture", "제형·사용감"), ("claim", "핵심 효능(소구점)"), ("diff", "차별점")) if bf.get(key))
                 + f"패널 {k}명이 출시 후 몇 주 써 봤다고 상상하고, 각자 별점(1~5)·추천 여부·1~3문장 한국어 리뷰를 주세요. " + (AGE_SCALE_KO if product.get("axis") == "age" else "") + NO_PRICE_KO)
         if q:
