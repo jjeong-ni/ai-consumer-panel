@@ -22,6 +22,9 @@ if args.fake and OUT == ROOT / "results":
 
 # API 키·다른 세션의 설정을 물려받지 않게 지운다 → API 요금이 나갈 길을 막는다
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
+_DEMO_DIR = os.path.join(os.path.expanduser("~"), ".claude-demo")   # 시연 전용 계정(jjeongni1241) 로그인 폴더
+if os.path.isdir(_DEMO_DIR):
+    ENV["CLAUDE_CONFIG_DIR"] = _DEMO_DIR
 CLAUDE = shutil.which("claude")
 EMPTY = tempfile.mkdtemp(prefix="panel_")   # 프로젝트 파일·CLAUDE.md가 섞이지 않게 빈 폴더에서 실행
 

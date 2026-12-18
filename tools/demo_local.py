@@ -23,6 +23,9 @@ args = ap.parse_args()
 
 # API 키를 물려받지 않게 지운다 → 구독으로만 돈다
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
+_DEMO_DIR = os.path.join(os.path.expanduser("~"), ".claude-demo")   # 시연 전용 계정(jjeongni1241) 로그인 폴더
+if os.path.isdir(_DEMO_DIR):
+    ENV["CLAUDE_CONFIG_DIR"] = _DEMO_DIR
 CLAUDE, GH = shutil.which("claude"), shutil.which("gh")
 EMPTY = tempfile.mkdtemp(prefix="panel_")
 REPO = "jjeong-ni/ai-consumer-panel"
@@ -39,6 +42,7 @@ def check_login():
         st = json.loads(run([CLAUDE, "auth", "status"], 30).stdout)
     except Exception as e:
         return f"로그인 확인 실패: {type(e).__name__}"
+    print(f"[시연 계정] {st.get('email')}  (로그인 폴더: {ENV.get('CLAUDE_CONFIG_DIR', '기본')})", flush=True)
     return None if st.get("authMethod") == "claude.ai" else "구독 로그인이 안 됨 → 터미널에서  claude auth login --claudeai"
 
 
